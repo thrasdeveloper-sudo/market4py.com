@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market4.py — Tienda de Electrónica</title>
+    <style>
+        :root { --negro:#0a0a0a; --rojo:#cc0000; --gris-fondo:#f5f6f8; --blanco:#fff; --texto:#2b2b2b; --texto-suave:#6b7280; --borde:#e5e7eb; --exito:#16a34a; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:var(--gris-fondo); color:var(--texto); line-height:1.5; }
+        a { text-decoration:none; color:inherit; } button { font-family:inherit; cursor:pointer; border:none; }
+
+        .top-bar { background:var(--negro); color:#fff; padding:8px 16px; font-size:13.5px; letter-spacing:.4px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+
+.header { background:var(--blanco); padding:16px 30px; display:flex; align-items:center; gap:24px; box-shadow:0 2px 8px rgba(0,0,0,.05); position:sticky; top:0; z-index:50; }
+        .logo-container { display:flex; align-items:center; white-space:nowrap; }
+        .logo-container img { height:85px; width:auto; object-fit:contain; }
+
+        .search-box { flex-grow:1; max-width:520px; position:relative; margin-left:auto; }
+        .search-box input { width:100%; background:#f3f4f6; border:1.5px solid var(--borde); padding:11px 14px 11px 40px; font-size:14.5px; color:var(--texto); border-radius:8px; outline:none; transition:.2s; }
+        .search-box input:focus { border-color:var(--negro); background:#fff; box-shadow:0 0 0 3px rgba(10,10,10,.06); }
+        .search-box::before { content:"🔍"; position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:14px; opacity:.6; pointer-events:none; }
+
+        .header-cart { background:var(--negro); color:#fff; padding:10px 18px; border-radius:8px; font-weight:700; display:flex; align-items:center; gap:8px; transition:transform .15s, box-shadow .2s; }
+        .header-cart:hover { transform:translateY(-2px); box-shadow:0 6px 14px rgba(0,0,0,.2); }
+        .cart-count { background:var(--rojo); color:#fff; font-size:12px; min-width:20px; height:20px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; padding:0 5px; }
+
+        .container { max-width:1240px; margin:28px auto; padding:0 16px; }
+        .page-head { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+        h1 { font-size:24px; color:#222; }
+
+        .filters { display:flex; gap:8px; flex-wrap:wrap; }
+        .chip { background:var(--blanco); border:1.5px solid var(--borde); padding:7px 16px; border-radius:999px; font-size:13.5px; color:var(--texto-suave); transition:.2s; }
+        .chip:hover { border-color:#bbb; color:var(--negro); }
+        .chip.active { background:var(--negro); color:#fff; border-color:var(--negro); font-weight:600; }
+
+        .product-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+        @media (max-width:980px){.product-grid{grid-template-columns:repeat(3,1fr);}}
+        @media (max-width:760px){.product-grid{grid-template-columns:repeat(2,1fr);}}
+
+        .card { background:var(--blanco); border-radius:12px; padding:14px; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,.05); transition:transform .3s ease, box-shadow .3s ease; position:relative; display:flex; flex-direction:column; border:1.5px solid transparent; }
+        .card:hover { transform:translateY(-6px); box-shadow:0 14px 28px rgba(0,0,0,.14); border-color:#eee; }
+        .badge-cat { position:absolute; top:12px; left:12px; background:rgba(255,255,255,.92); color:var(--texto-suave); font-size:11px; padding:4px 10px; border-radius:999px; letter-spacing:.3px; text-transform:uppercase; box-shadow:0 1px 3px rgba(0,0,0,.12); }
+        .card img { width:100%; height:260px; object-fit:contain; margin-bottom:14px; pointer-events:none; background:#fafafa; border-radius:8px; padding:8px; }
+        .card h3 { font-size:15px; line-height:1.4; color:var(--texto); min-height:62px; margin:0 auto 10px; font-weight:600; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+        .price { font-size:20px; font-weight:800; color:var(--rojo); margin-bottom:14px; letter-spacing:-.5px; display:block; }
+
+        .btn-add { background-color:var(--negro); color:#fff !important; padding:12px 20px; border-radius:8px; font-weight:700; width:92%; margin:auto auto 0; display:block; text-align:center; transition:.2s; }
+        .btn-add:hover { background-color:#333; transform:translateY(-1px); box-shadow:0 6px 14px rgba(0,0,0,.25); }
+
+        .empty-state { text-align:center; padding:70px 20px; color:var(--texto-suave); grid-column:1/-1; }
+        .empty-state span { font-size:48px; display:block; margin-bottom:12px; opacity:.5; }
+
+        .overlay { position:fixed; inset:0; background:rgba(0,0,0,.5); opacity:0; visibility:hidden; transition:.3s; z-index:90; }
+        .overlay.open { opacity:1; visibility:visible; }
+        .drawer { position:fixed; top:0; right:-420px; width:400px; max-width:92vw; height:100%; background:var(--blanco); z-index:100; transition:right .35s cubic-bezier(.4,0,.2,1); display:flex; flex-direction:column; box-shadow:-8px 0 30px rgba(0,0,0,.2); }
+        .drawer.open { right:0; }
+
+        .drawer-head { padding:20px; border-bottom:1.5px solid var(--borde); display:flex; align-items:center; justify-content:space-between; }
+        .drawer-head h2 { font-size:18px; }
+        .close-btn { background:#f3f4f6; width:34px; height:34px; border-radius:50%; font-size:18px; display:flex; align-items:center; justify-content:center; transition:.2s; }
+        .close-btn:hover { background:#e5e7eb; transform:rotate(90deg); }
+
+        .drawer-body { flex-grow:1; overflow-y:auto; padding:16px 20px; display:flex; flex-direction:column; gap:14px; }
+        .cart-empty { text-align:center; color:var(--texto-suave); margin-top:50px; }
+        .cart-empty span { font-size:44px; display:block; opacity:.4; margin-bottom:10px; }
+
+        .cart-item { display:flex; gap:12px; align-items:center; background:#fafafa; padding:10px; border-radius:10px; }
+        .cart-item img { width:64px; height:64px; object-fit:contain; background:#fff; border-radius:8px; flex-shrink:0; }
+        .ci-info { flex-grow:1; min-width:0; }
+        .ci-name { font-size:13.5px; font-weight:600; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-bottom:4px; }
+        .ci-price { color:var(--rojo); font-weight:700; font-size:14.5px; }
+
+        .qty-controls { display:flex; align-items:center; gap:8px; background:#fff; border-radius:999px; padding:3px; box-shadow:inset 0 0 0 1px var(--borde); }
+        .qty-btn { width:26px; height:26px; border-radius:50%; background:#f3f4f6; font-size:16px; display:flex; align-items:center; justify-content:center; transition:.15s; }
+        .qty-btn:hover { background:var(--negro); color:#fff; }
+        .qty-val { min-width:20px; text-align:center; font-weight:700; font-size:14px; }
+        .remove-item { background:none; color:#9ca3af; font-size:18px; padding:4px; transition:.2s; flex-shrink:0; }
+        .remove-item:hover { color:var(--rojo); transform:scale(1.15); }
+
+        .drawer-foot { border-top:1.5px solid var(--borde); padding:20px; background:#fafafa; }
+        .total-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:14.5px; color:var(--texto-suave); }
+        .grand-total { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:16px; padding-top:8px; border-top:1px dashed #d1d5db; }
+        .grand-total strong { font-size:24px; color:var(--negro); letter-spacing:-.5px; }
+
+        .btn-checkout { width:100%; background-color:var(--exito); color:#fff !important; padding:15px; border-radius:8px; font-weight:700; font-size:16px; display:flex; align-items:center; justify-content:center; gap:8px; transition:.2s; }
+        .btn-checkout:hover { background-color:#15803d; transform:translateY(-1px); box-shadow:0 6px 14px rgba(22,163,74,.3); }
+
+        .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(80px); background:var(--negro); color:#fff; padding:13px 26px; border-radius:999px; font-size:14.5px; z-index:200; opacity:0; transition:.3s cubic-bezier(.4,0,.2,1); box-shadow:0 8px 24px rgba(0,0,0,.3); }
+        .toast.show { transform:translateX(-50%) translateY(0); opacity:1; }
+
+        footer { background:var(--negro); color:#9ca3af; text-align:center; padding:26px 16px; margin-top:48px; font-size:13.5px; }
+        footer strong { color:#fff; }
+
+        @media (max-width:700px){ .header{flex-wrap:wrap;padding:12px 16px;gap:14px;} .search-box{order:3;max-width:none;width:100%;margin-left:0;} .logo-container img{height:38px;} }
+
+        /* ===== LAYOUT ALIEXPRESS ===== */
+        .aliexpress-layout { display:grid; grid-template-columns: 1fr 1fr; gap:32px; max-width:1240px; margin:auto; padding:0 16px; }
+        .ali-gallery-col {}
+        .ali-info-col {}
+        
+        /* Galería principal */
+        .ali-main-image { width:100%; aspect-ratio:1/1; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.06); display:flex; align-items:center; justify-content:center; }
+        .ali-main-image img { width:100%; height:100%; object-fit:contain; transition:transform .3s ease; cursor:zoom-in; }
+        .ali-main-image:hover img { transform:scale(1.05); }
+
+        /* Thumbnails */
+        .ali-thumbs { display:flex; gap:8px; margin-top:12px; overflow-x:auto; padding-bottom:4px; }
+        .thumb { width:64px; height:64px; border-radius:8px; overflow:hidden; cursor:pointer; border:3px solid transparent; opacity:.5; transition:.2s; flex-shrink:0; background:#f9fafb; display:flex; align-items:center; justify-content:center; }
+        .thumb:hover { opacity:.8; }
+        .thumb.active { border-color:#e64500; opacity:1; box-shadow:0 0 0 2px rgba(230,69,0,.2); }
+        .thumb img { width:100%; height:100%; object-fit:cover; }
+
+        /* Botones AliExpress */
+        .ali-btn-cart { background:linear-gradient(135deg,#ff7a3d,#e64500) !important; color:white !important; font-weight:700 !important; font-size:16px !important; padding:16px 24px !important; border-radius:28px !important; border:none !important; cursor:pointer !important; display:flex !important; align-items:center !important; justify-content:center !important; gap:10px !important; transition:all .2s !important; box-shadow:0 4px 12px rgba(230,69,0,.3) !important; }
+        .ali-btn-cart:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(230,69,0,.4) !important; background:linear-gradient(135deg,#ff8a52,#f05a1a) !important; }
+        .ali-btn-cart:active { transform:translateY(0); }
+
+        .ali-btn-wa { background:#16a34a !important; color:white !important; font-weight:700 !important; font-size:16px !important; padding:16px 24px !important; border-radius:28px !important; text-decoration:none !important; cursor:pointer !important; display:flex !important; align-items:center !important; justify-content:center !important; gap:10px !important; transition:all .2s !important; box-shadow:0 4px 12px rgba(22,163,74,.2) !important; }
+        .ali-btn-wa:hover { background:#15803d !important; transform:translateY(-2px); box-shadow:0 6px 20px rgba(22,163,74,.3) !important; }
+
+        /* Tabs */
+        .tab-content { display:none; }
+        .tab-content.active { display:block; }
+
+        @media (max-width:900px){ .aliexpress-layout{grid-template-columns:1fr;} .ali-main-image{aspect-ratio:4/3;} }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <span>Bienvenido a <strong>Market4.py</strong></span>
+    <span>🚚 Envíos a todo Paraguay</span>
+</div>
+
+<header class="header">
+    <a href="#" class="logo-container" aria-label="Market4.py inicio" onclick="showHome();return false;">
+        <img src="logo_market4.png" alt="Market4.py Logo">
+    </a>
+    <div class="search-box"><input type="text" id="searchInput" placeholder="Buscar productos..." aria-label="Buscar productos"></div>
+    <button class="header-cart" onclick="toggleCart(true)" aria-label="Abrir carrito">🛒 Carrito <span class="cart-count" id="cartCount">0</span></button>
+</header>
+
+<div class="container">
+    <div id="homePage">
+        <div class="page-head"><h1>Nuestros productos</h1><div class="filters" id="filters"></div></div>
+        <div class="product-grid" id="productGrid"></div>
+        <div id="paginationControls"></div>
+    </div>
+
+    <!-- PÁGINA DE DETALLE (SPA) -->
+    <div id="detailPage" style="display:none;">
+        <nav id="breadcrumb" style="max-width:1240px;margin:auto;padding:16px;font-size:14px;color:#6b7280;"></nav>
+        <div class="container"></div>
+    </div>
+
+    <!-- PRODUCTOS RELACIONADOS -->
+    <section id="relatedSection" style="display:none;max-width:1240px;margin:48px auto 0;padding:0 16px;">
+        <h2 style="font-size:22px;font-weight:700;color:#1a1a1a;margin-bottom:20px;">Productos relacionados</h2>
+        <div class="product-grid" id="relatedGrid"></div>
+    </section>
+</div>
+
+<footer>© 2026 <strong>Market4.py</strong> — Tienda de productos electrónicos · Asunción, Paraguay 🇵🇾</footer>
+
+<div class="overlay" id="overlay" onclick="toggleCart(false)"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Carrito de compras">
+    <div class="drawer-head"><h2>Tu carrito 🛒</h2><button class="close-btn" onclick="toggleCart(false)" aria-label="Cerrar">×</button></div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot">
+        <div class="total-row"><span>Subtotal</span><span id="subtotalText">Gs 0</span></div>
+        <div class="grand-total"><span>Total</span><strong id="totalText">Gs 0</strong></div>
+        <a href="#" class="btn-checkout" id="checkoutBtn" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
+    </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ====== CONFIGURACIÓN (editá el número de WhatsApp acá) ======
+const WHATSAPP_NUMBER = "595976588626"; // formato internacional sin "+" ni espacios
+
+// ====== PRODUCTOS ======
+// ====== PRODUCTOS ======
+const PRODUCTS = [
+    { 
+        id: 1, name: "2025 Motorcycle Diagnostic Scanner JDiag M100 Pro", price: 2400000, category: "Automotriz", img: "https://market4py.com/wp-content/uploads/2025/04/kf-S4cfce4b535e74f10a413fb1207f320a3R-600x600.webp",
+        gallery: [
+            "https://market4py.com/wp-content/uploads/2025/04/kf-S4cfce4b535e74f10a413fb1207f320a3R-600x600.webp",
+            "https://market4py.com/wp-content/uploads/2025/04/jdiag-m100-pro-front-600x600.jpg",
+            "https://market4py.com/wp-content/uploads/2025/04/jdiag-m100-pro-side-600x600.jpg"
+        ],
+        desc: "Scanner de diagnóstico automotriz JDiag M100 Pro 2025. Compatible con todos los vehículos OBD2/EOBD desde 1996.\n\n• Soporte para TODOS los sistemas: Motor, Transmisión, ABS, SRS Airbag, SAS, DPF, DPB\n• Funciones completas: Reset aceite, EPB, SAS, BMS, DPF, TPMS, inyección diesel\n• Comunicación ultrarrápida con chip ODBPRO y USB 2.0 de alta velocidad\n• Actualizaciones gratuitas online para siempre\n• Idiomas multilingües incluyendo español\n• Diseño portátil y resistente",
+        features: ["Todos los sistemas (Motor/ABS/SRS)", "Funciones EOBD/EOBP completas", "Actualización gratuita online", "Chip ODBPRO ultrarrápido", "Multilenguaje incluido"],
+        specs: [["Año", "2025 (última versión)"],["Sistemas", "Motor, Transmisión, ABS, SRS, SAS, DPF"],["Conexión", "USB 2.0 Alta Velocidad"]],
+        related: [4, 5]
+    },
+    { 
+        id: 2, name: '4.3″ LCD Endoscope Camera con Luz HD 1080P', price: 550000, category: "Cámaras", img: "https://market4py.com/wp-content/uploads/2025/02/kf-Sdba7fd2a096d453bad586c98110890cde-600x600.webp",
+        gallery: [
+            "https://market4py.com/wp-content/uploads/2025/02/kf-Sdba7fd2a096d453bad586c98110890cde-600x600.webp",
+            "https://market4py.com/wp-content/uploads/2025/02/endoscope-camera-screen-600x600.jpg",
+            "https://market4py.com/wp-content/uploads/2025/02/endoscope-cable-tip-600x600.jpg"
+        ],
+        desc: "Endoscopio industrial con pantalla LCD 4.3 pulgadas y resolución HD 1080P.\n\n• Pantalla táctil LCD 4.3\" de alta calidad\n• Cámara HD 1080P con iluminación LED ajustable (7 luces LED)\n• Cable flexible resistente al agua de 5m/10m\n• Función grabación de video y captura de fotos\n• Ideal para mecánica, plomería, construcción",
+        features: ["Pantalla LCD 4.3\" táctil", "Resolución HD 1080P", "7 luces LED ajustables", "Cable resistente al agua", "Grabación de video"],
+        specs: [["Pantalla", "LCD 4.3 pulgadas"],["Resolución", "HD 1080P"],["LEDs", "7 luces ajustables"],["Longitud cable", "5m / 10m opcional"],["Función", "Video + Fotos"]],
+        related: [6]
+    },
+    { 
+        id: 3, name: "433MHz Control remoto clonación para automóvil y garaje", price: 80000, category: "Automotriz", img: "https://market4py.com/wp-content/uploads/2023/08/llavero-principal-1-600x600.jpg",
+        gallery: [
+            "https://market4py.com/wp-content/uploads/2023/08/llavero-principal-1-600x600.jpg",
+            "https://market4py.com/wp-content/uploads/2023/08/remote-control-display-600x600.jpg",
+            "https://market4py.com/wp-content/uploads/2023/08/remote-cloning-process-600x600.jpg"
+        ],
+        desc: "Clonador de mandos a distancia 433MHz. Copia y clona controles de garaje, puertas automáticas y más.\n\n• Frecuencia: 433.92 MHz\n• Clona hasta 100 códigos fijo/fixed code remotes\n• Pantalla LCD para visualización\n• Batería incluida\n• Programación sencilla con un botón",
+        features: ["Frecuencia 433MHz", "Clonación de hasta 100 controles", "Pantalla LCD", "Programación con un botón"],
+        specs: [["Frecuencia", "433.92 MHz"],["Memoria", "Hasta 100 códigos"],["Display", "LCD"],["Alimentación", "Batería incluida"]],
+        related: [1, 5]
+    },
+    { 
+        id: 4, name: "A+++ Full Chip MB STAR C4 SD Connect Compact C4", price: 8500000, category: "Automotriz", img: "https://market4py.com/wp-content/uploads/2025/04/kf-S85b16508eace47d9a90d851ba752694eN-600x600.webp",
+        gallery: [
+            "https://market4py.com/wp-content/uploads/2025/04/kf-S85b16508eace47d9a90d851ba752694eN-600x600.webp",
+            "https://market4py.com/wp-content/uploads/2025/04/star-c4-device-front-600x600.jpg",
+            "https://market4py.com/wp-content/uploads/2025/04/star-c4-software-screen-600x600.jpg"
+        ],
+        desc: "Diagnóstico completo Mercedes-Benz MB STAR C4 SD Connect Compact 4. Full Chip A+++.\n\n• Diagnóstico completo para Mercedes-Benz (todos los modelos)\n• Soporte SRS, ABS, ESP, Motor, Transmisión, Airbag\n• Codificación de módulos y programación de claves\n• Actualizaciones online gratuitas\n• Full chip original Xilinx FPGA\n• Compatible con Windows 7/10/11",
+        features: ["Full Chip Xilinx FPGA A+++", "Diagnóstico completo Mercedes", "Todos los sistemas (SRS, ABS, Motor...)", "Actualización gratuita online", "Compatible Win 7/10/11"],
+        specs: [["Chip", "Xilinx FPGA Original"],["Versión", "SD Connect Compact C4"],["Compatibilidad", "Mercedes-Benz todos los modelos"],["SO", "Windows 7/10/11"]],
+        related: [1, 5, 7]
+    },
+    { 
+        id: 5, name: "Adaptador de diagnóstico para Mercedes Benz", price: 250000, category: "Automotriz", img: "https://market4py.com/wp-content/uploads/2023/08/mercedez1-1-600x600.jpg",
+        gallery: [
+            "https://market4py.com/wp-content/uploads/2023/08/mercedez1-1-600x600.jpg",
+            "https://market4py.com/wp-content/uploads/2023/08/mb-star-adaptor-front-600x600.jpg",
+            "https://market4py.com/wp-content/uploads/2023/08/mb-star-adaptor-connector-600x600.jpg"
+        ],
+        desc: "Adaptador de diagnóstico OBD para vehículos Mercedes-Benz.\n\n• Conexión directa a puerto OBD2 Mercedes\n• Compatible con todos los scanners MB STAR C4/C5\n• Material resistente de alta calidad\n• Plug & Play - sin configuración adicional",
+        features: ["Conexión directa Mercedes", "Compatible MB STAR", "Plug & Play", "Alta resistencia"],
+        specs: [["Tipo", "Adaptador OBD2"],["Compatibilidad", "Mercedes-Benz"],["Conexión", "Directa OBD2"],["Material", "Plástico de alta calidad"]],
+        related: [1, 4]
+    },
+    { 
+        id: 6, name: "Axisflying Manta 5 SE FPV Drone Kit", price: 4000000, category: "Drones", img: "https://market4py.com/wp-content/uploads/2025/04/kf-S36f10b0b09fd40e6bbbea212a8c383adk-600x600.webp",
+        gallery: [
+            "https://market4py.com/wp-content/uploads/2025/04/kf-S36f10b0b09fd40e6bbbea212a8c383adk-600x600.webp",
+            "https://market4py.com/wp-content/uploads/2025/04/fpv-drone-top-view-600x600.jpg",
+            "https://market4py.com/wp-content/uploads/2025/04/fpv-drone-controller-600x600.jpg"
+        ],
+        desc: "Drone FPV Axisflying Manta 5 SE. Kit completo con todo lo necesario para volar.\n\n• Tamaño compacto ideal para interiores y exteriores\n• Cámara HD para grabación en primera persona (FPV)\n• Motor brushless de alto rendimiento\n• Estabilización inteligente de vuelo\n• Control por radio frecuencia estable\n• Batería incluida + cargador",
+        features: ["Cámara FPV HD en tiempo real", "Motor brushless potente", "Estabilización inteligente", "Kit completo listo para volar"],
+        specs: [["Tipo", "FPV Drone"],["Cámara", "HD FPV"],["Motor", "Brushless"],["Control", "Radio frecuencia"],["Incluye", "Drone + RC + Batería + Cargador"]],
+        related: [2]
+    },
+    { 
+        id: 7, name: "Adaptador Voltage OBD2 24V a 12V vol", price: 350000, category: "Automotriz", img: "https://market4py.com/wp-content/uploads/2023/08/adapta1-1-600x600.webp",
+        gallery: [
+            "https://market4py.com/wp-content/uploads/2023/08/adapta1-1-600x600.webp",
+            "https://market4py.com/wp-content/uploads/2023/08/obd-voltage-adaptor-front-600x600.jpg",
+            "https://market4py.com/wp-content/uploads/2023/08/obd-voltage-adaptor-pins-600x600.jpg"
+        ],
+        desc: "Adaptador de voltaje OBD2 para convertir señal 24V a 12V. Ideal para vehículos pesados.\n\n• Convierte conector OBD2 25 pines (24V) a 16 pines (12V)\n• Compatible con camiones y vehículos industriales\n• Conexión segura y estable\n• Compacto y portátil",
+        features: ["Adaptador 24V a 12V", "OBD2 25 pins → 16 pins", "Para camiones e industriales", "Conexión segura"],
+        specs: [["Entrada", "24V OBD2 25 pins"],["Salida", "12V OBD2 16 pins"],["Aplicación", "Camiones/Industriales"],["Material", "Metal + Plástico"]],
+        related: [1, 4]
+    },
+    { 
+        id: 8, name: "Cable adaptador para BMW serie 20 pines", price: 250000, category: "Automotriz", img: "https://market4py.com/wp-content/uploads/2023/08/obd1-1-600x600.jpg",
+        gallery: [
+            "https://market4py.com/wp-content/uploads/2023/08/obd1-1-600x600.jpg",
+            "https://market4py.com/wp-content/uploads/2023/08/bmw-obd-cable-front-600x600.jpg",
+            "https://market4py.com/wp-content/uploads/2023/08/bmw-obd-cable-pins-600x600.jpg"
+        ],
+        desc: "Cable adaptador de diagnóstico para BMW con conector de 20 pines.\n\n• Compatible con BMW serie E36, E34, E39, E46 (con conector 20 pins)\n• Para uso con ISTA/D, INPA, EDIABAS y otros software BMW\n• Chip ID codificado para comunicación estable\n• Alta calidad en conectores y cable",
+        features: ["Compatible BMW E-series", "Chip ID integrado", "ISTA/INPA/EDIABAS compatible", "Alta calidad"],
+        specs: [["Conector", "20 pins"],["Compatibilidad", "BMW E36/E34/E39/E46"],["Software", "ISTA/D, INPA, EDIABAS"],["Chip", "ID codificado"]],
+        related: [1, 4]
+    }
+];
+
+// ====== ESTADO ======
+let cart = [];          // [{id, qty}]
+let activeCategory = "Todos";
+let searchTerm = "";
+let currentPage = 1;
+const ITEMS_PER_PAGE = 6;
+
+const fmtGs = n => "Gs " + Math.round(n).toLocaleString("es-PY");
+const getProduct = id => PRODUCTS.find(p => p.id === id);
+
+// ====== NAVEGACIÓN SPA ======
+function showHome() {
+    document.getElementById("homePage").style.display = "";
+    document.getElementById("detailPage").style.display = "none";
+    var relSec = document.getElementById("relatedSection");
+    if (relSec) {
+        relSec.style.display = "none";
+        relSec.innerHTML = '';
+    }
+    document.getElementById("breadcrumb").innerHTML = '<strong>Nuestros productos</strong>';
+    currentPage = 1;
+    renderProducts();
+}
+
+function showDetail(id) {
+    const p = getProduct(id); if (!p) return;
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("detailPage").style.display = "";
+    
+    // Breadcrumb
+    const catLabel = activeCategory === "Todos" ? `Nuestros productos` : `<a onclick="setCategory('${activeCategory}');return false;">${escapeHtml(activeCategory)}</a>`;
+    document.getElementById("breadcrumb").innerHTML = `<button onclick="showHome()" style="background:none;border:none;color:#e64500;font-size:15px;font-weight:700;cursor:pointer;padding:4px 0;margin-right:8px;">← Volver</button> <span style="color:#9ca3af;">›</span> ${catLabel} <span style="opacity:.4">›</span> <strong style="color:#374151;">${escapeHtml(p.name.substring(0,40))}${p.name.length>40?"…":""}</strong>`;
+
+    // Render detail page
+    const gallery = p.gallery || [p.img];
+    
+    var thumbsHtml = "";
+    if (gallery.length > 1) {
+        for (var i = 0; i < gallery.length; i++) {
+            var g = gallery[i];
+            var activeClass = (i === 0) ? "active" : "";
+            thumbsHtml += '<div class="thumb ' + activeClass + '" onclick="changeMainImage(\'' + g.replace(/'/g, "\\'") + '\',this)">';
+            thumbsHtml += '<img src="' + g + '" alt="">';
+            thumbsHtml += '</div>';
+        }
+        // 2 casillas vacías placeholder para agregar fotos después
+        for (var j = 0; j < 2; j++) {
+            thumbsHtml += '<div class="thumb" style="border:3px dashed #d1d5db;background:#f9fafb;display:flex;align-items:center;justify-content:center;">';
+            thumbsHtml += '<span style="font-size:24px;color:#9ca3af;">+</span>';
+            thumbsHtml += '</div>';
+        }
+    } else {
+        // Si solo hay 1 foto, mostrarla + 2 placeholders
+        var firstG = gallery[0] || p.img;
+        thumbsHtml += '<div class="thumb active" onclick="changeMainImage(\'' + firstG.replace(/'/g, "\\'") + '\',this)">';
+        thumbsHtml += '<img src="' + firstG + '" alt="">';
+        thumbsHtml += '</div>';
+        for (var k = 0; k < 2; k++) {
+            thumbsHtml += '<div class="thumb" style="border:3px dashed #d1d5db;background:#f9fafb;display:flex;align-items:center;justify-content:center;">';
+            thumbsHtml += '<span style="font-size:24px;color:#9ca3af;">+</span>';
+            thumbsHtml += '</div>';
+        }
+    }
+
+    document.querySelector("#detailPage .container").innerHTML = `
+    <!-- LAYOUT ALIEXPRESS: FOTO IZQ / COMPRA DER -->
+    <div class="aliexpress-layout">
+        <!-- COLUMNA IZQUIERDA - GALERÍA DE FOTOS -->
+        <div class="ali-gallery-col">
+            <div class="ali-main-image" id="mainImgContainer">
+                <img id="mainImg" src="${p.img}" alt="${escapeHtml(p.name)}">
+            </div>
+            ${thumbsHtml ? '<div class="ali-thumbs">' + thumbsHtml + '</div>' : ""}
+        </div>
+
+        <!-- COLUMNA DERECHA - INFO + BOTONES -->
+        <div class="ali-info-col">
+            <!-- PRECIO DESTACADO -->
+            <div style="background:linear-gradient(135deg,#fff7ed,#ffedd5);border-radius:12px;padding:20px;margin-bottom:16px;border:2px solid #fed7aa;">
+                <span style="font-size:14px;color:#ea580c;font-weight:600;letter-spacing:.5px;display:block;margin-bottom:4px;">OFERTA ESPECIAL</span>
+                <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:6px;">
+                    <span style="font-size:36px;font-weight:800;color:#c2410c;letter-spacing:-1.5px;">${fmtGs(p.price)}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+                    <span style="font-size:13px;color:#9ca3af;text-decoration:line-through;">Gs ${Math.round(p.price*1.5).toLocaleString('es-PY')}</span>
+                    <span style="background:#dc2626;color:white;font-size:11px;padding:3px 8px;border-radius:4px;font-weight:700;">-33% OFF</span>
+                </div>
+                <div style="font-size:13px;color:#9a3412;font-weight:600;">🔥 Quedan pocas unidades · 150+ vendidos</div>
+            </div>
+
+            <!-- TÍTULO -->
+            <h1 style="font-size:18px;line-height:1.4;margin-bottom:12px;color:#1a1a1a;font-weight:600;">${escapeHtml(p.name)}</h1>
+
+            <!-- RATING -->
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:#fafafa;border-radius:8px;margin-bottom:16px;font-size:13.5px;">
+                <span style="color:#f59e0b;font-size:16px;">★★★★★</span>
+                <span style="color:#ea580c;font-weight:700;">4.8/5.0</span>
+                <span style="color:#9ca3af;">|</span>
+                <span style="color:#6b7280;">150 vendidos</span>
+                <span style="color:#9ca3af;">|</span>
+                <span style="color:#16a34a;font-weight:600;">✓ 98.5% compradores satisfechos</span>
+            </div>
+
+            <!-- CANTIDAD -->
+            <div style="margin-bottom:16px;">
+                <label style="font-size:14px;color:#6b7280;font-weight:600;display:block;margin-bottom:8px;">Cantidad:</label>
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <div style="display:inline-flex;border-radius:8px;overflow:hidden;border:1.5px solid #e5e7eb;background:white;">
+                        <button class="qty-btn-sm" onclick="changeDetailQty(-1)" style="width:40px;height:36px;border:none;background:#f9fafb;font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#374151;">−</button>
+                        <span id="detailQtyVal" style="min-width:48px;text-align:center;font-weight:700;font-size:16px;padding:6px 0;background:white;border-left:1.5px solid #e5e7eb;border-right:1.5px solid #e5e7eb;">1</span>
+                        <button class="qty-btn-sm" onclick="changeDetailQty(1)" style="width:40px;height:36px;border:none;background:#f9fafb;font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#374151;">+</button>
+                    </div>
+                    <span style="font-size:13px;color:#9ca3af;">(máx. 10 unidades por pedido)</span>
+                </div>
+            </div>
+
+            <!-- BOTONES DE ACCIÓN -->
+            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">
+                <button onclick="addToCart(${p.id}); showToast('✅ Añadido al carrito')" class="ali-btn-cart" style="background:#e64500;color:white;font-weight:700;font-size:16px;padding:16px;border-radius:28px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s;">
+                    <span style="font-size:20px;">🛒</span> AÑADIR AL CARRITO
+                </button>
+                <a href="#" id="waProductBtn" target="_blank" rel="noopener" onclick="updateWaLink(${p.id})" class="ali-btn-wa" style="background:#16a34a;color:white;font-weight:700;font-size:16px;padding:16px;border-radius:28px;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;">
+                    <span style="font-size:20px;">💬</span> CONSULTAR POR WHATSAPP
+                </a>
+            </div>
+
+            <!-- INFO ENVÍO -->
+            <div style="border:1.5px solid #e5e7eb;border-radius:12px;overflow:hidden;margin-bottom:24px;">
+                <div style="padding:16px 20px;background:#f9fafb;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;gap:12px;">
+                    <span style="font-size:20px;">🚚</span>
+                    <div>
+                        <div style="font-weight:600;font-size:14px;color:#374151;">Envío a todo Paraguay</div>
+                        <div style="font-size:12.5px;color:#6b7280;margin-top:2px;">Entrega en 24-72hs hábiles · Gratis en compras mayores a Gs 2.000.000</div>
+                    </div>
+                </div>
+                <div style="padding:16px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #e5e7eb;">
+                    <span style="font-size:20px;">🔒</span>
+                    <div>
+                        <div style="font-weight:600;font-size:14px;color:#374151;">Pago Seguro</div>
+                        <div style="font-size:12.5px;color:#6b7280;margin-top:2px;">Efectivo, transferencia o tarjeta</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARACTERÍSTICAS -->
+            ${p.features ? `
+            <div style="margin-bottom:24px;">
+                <h2 style="font-size:16px;font-weight:700;color:#374151;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #e5e7eb;">Características principales</h2>
+                <ul style="padding-left:20px;line-height:2;font-size:14.5px;color:#374151;">
+                    ${p.features.map(f => '<li>' + escapeHtml(f) + '</li>').join("")}
+                </ul>
+            </div>` : ""}
+
+        </div>
+    </div>`;
+
+    // TABS ABAJO - DESCRIPCIÓN Y ESPECIFICACIONES
+    document.getElementById("relatedSection").innerHTML = `
+    <section style="max-width:1240px;margin:48px auto 0;padding:0 16px;">
+        <!-- TABS DE DESCRIPCIÓN EN COLUMNA -->
+        <div style="background:white;border-radius:16px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,.08);">
+
+            <!-- DESCRIPCIÓN DEL PRODUCTO -->
+            <div style="margin-bottom:24px;">
+                <h2 style="font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #e64500;display:inline-block;">📝 Descripción del Producto</h2>
+                ${p.desc ? `
+                    <div style="line-height:1.85;font-size:15px;color:#374151;white-space:pre-wrap;">${escapeHtml(p.desc)}</div>
+                ` : `
+                    <div style="text-align:center;padding:30px;background:#f9fafb;border-radius:12px;">
+                        <span style="font-size:48px;display:block;margin-bottom:12px;">📦</span>
+                        <p style="color:#6b7280;font-weight:600;margin-bottom:8px;">Descripción del producto</p>
+                        <p style="color:#9ca3af;font-size:14px;">Información detallada disponible próximamente. Consulte por WhatsApp para más detalles.</p>
+                    </div>
+                `}
+            </div>
+
+            <!-- ESPECIFICACIONES TÉCNICAS -->
+            ${p.specs && p.specs.length ? `
+            <div style="margin-bottom:24px;">
+                <h2 style="font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #e64500;display:inline-block;">⚙️ Especificaciones Técnicas</h2>
+                <table style="width:100%;border-collapse:collapse;font-size:14.5px;">
+                    ${p.specs.map(function(s){return '<tr style="border-bottom:1px solid #f3f4f6;"><td style="padding:10px 16px;background:#fafafa;width:35%;font-weight:600;color:#6b7280;font-size:13.5px;">'+escapeHtml(s[0])+'</td><td style="padding:10px 16px;font-weight:500;color:#374151;">'+escapeHtml(s[1])+'</td></tr>';}).join("")}
+                </table>
+            </div>` : ''}
+
+            <!-- RESEÑAS DE CLIENTES -->
+            <div style="margin-bottom:8px;">
+                <h2 style="font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #e64500;display:inline-block;">⭐ Reseñas de Clientes</h2>
+                <div style="display:flex;gap:24px;margin-bottom:24px;padding:20px;background:#f9fafb;border-radius:12px;">
+                    <div style="text-align:center;min-width:120px;">
+                        <div style="font-size:48px;font-weight:800;color:#ea580c;">4.8</div>
+                        <div style="color:#f59e0b;font-size:20px;margin-top:4px;">★★★★★</div>
+                        <div style="font-size:13px;color:#6b7280;margin-top:4px;">Basado en 24 reseñas</div>
+                    </div>
+                    <div style="flex:1;">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span style="font-size:13px;color:#6b7280;width:50px;">5 estrellas</span><div style="flex:1;height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;"><div style="width:85%;height:100%;background:linear-gradient(90deg,#f59e0b,#ea580c);border-radius:999px;"></div></div><span style="font-size:13px;color:#6b7280;width:40px;text-align:right;">85%</span></div>
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span style="font-size:13px;color:#6b7280;width:50px;">4 estrellas</span><div style="flex:1;height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;"><div style="width:10%;height:100%;background:#fbbf24;border-radius:999px;"></div></div><span style="font-size:13px;color:#6b7280;width:40px;text-align:right;">10%</span></div>
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span style="font-size:13px;color:#6b7280;width:50px;">3 estrellas</span><div style="flex:1;height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;"><div style="width:3%;height:100%;background:#fbbf24;border-radius:999px;"></div></div><span style="font-size:13px;color:#6b7280;width:40px;text-align:right;">3%</span></div>
+                        <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:13px;color:#6b7280;width:50px;">2-1 estrellas</span><div style="flex:1;height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;"><div style="width:2%;height:100%;background:#fbbf24;border-radius:999px;"></div></div><span style="font-size:13px;color:#6b7280;width:40px;text-align:right;">2%</span></div>
+                    </div>
+                </div>
+
+                <!-- REVIEWS -->
+                <div style="display:flex;flex-direction:column;gap:16px;">
+                    <div style="border:1.5px solid #e5e7eb;border-radius:12px;padding:16px;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-weight:600;font-size:14px;color:#374151;">Carlos M.</span><span style="color:#f59e0b;font-size:12px;">★★★★★</span></div>
+                            <span style="font-size:12px;color:#9ca3af;">Hace 3 días</span>
+                        </div>
+                        <p style="font-size:14px;color:#37415;line-height:1.6;">Excelente producto, llegó rápido y bien empaquetado. Muy recomendable para usar en Paraguay.</p>
+                    </div>
+                    <div style="border:1.5px solid #e5e7eb;border-radius:12px;padding:16px;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-weight:600;font-size:14px;color:#374151;">María L.</span><span style="color:#f59e0b;font-size:12px;">★★★★★</span></div>
+                            <span style="font-size:12px;color:#9ca3af;">Hace 1 semana</span>
+                        </div>
+                        <p style="font-size:14px;color:#37415;line-height:1.6;">Muy buena calidad por el precio. El envío llegó antes de lo esperado. Volvería a comprar.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCTOS RELACIONADOS -->
+            ${p.related && p.related.length ? `
+            <div style="margin-top:32px;padding-top:24px;border-top:2px solid #e5e7eb;">
+                <h2 style="font-size:20px;font-weight:700;color:#1a1a1a;margin-bottom:20px;padding-bottom:10px;border-bottom:3px solid #e64500;display:inline-block;">Productos relacionados</h2>
+                <div class="product-grid" id="relatedGrid">${p.related.map(function(rid){var rp=getProduct(rid);return rp?'<article class="card" onclick="showDetail('+rp.id+')"><span class="badge-cat">'+escapeHtml(rp.category)+'</span><img src="'+rp.img+'" alt="'+escapeHtml(rp.name)+'" loading="lazy"><h3>'+escapeHtml(rp.name)+'</h3><span style="font-size:20px;font-weight:800;color:#cc0000;margin-bottom:14px;letter-spacing:-.5px;display:block;">'+fmtGs(rp.price)+'</span></article>':''}).join("")}</div>
+            </div>` : ''}
+        </div>
+    </section>`;
+
+    // Render related products (grid fill) - ya está en el HTML, solo setear WhatsApp link
+    const waSection = document.createElement("div");
+    waSection.style.cssText = "text-align:center;padding:32px 16px;margin-top:24px;border-top:2px solid #e5e7eb;";
+    waSection.innerHTML = `
+        <p style="font-size:16px;font-weight:700;color:#1a1a1a;margin-bottom:8px;">¿Tenés consultas sobre este producto?</p>
+        <p style="font-size:14px;color:#6b7280;margin-bottom:20px;">Escribinos por WhatsApp y te respondemos al instante</p>
+        <a href="#" id="waProductBtn" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#fff;font-size:17px;font-weight:700;padding:14px 32px;border-radius:50px;text-decoration:none;box-shadow:0 4px 14px rgba(37,211,102,.35);transition:.2s;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Consultar por WhatsApp
+        </a>`;
+    document.getElementById("relatedSection").appendChild(waSection);
+
+    // Set WhatsApp link with product info
+    const msg = `¡Hola Market4.py! 👋 Me interesa el producto:\n\n*${p.name}*\nPrecio: ${fmtGs(p.price)}\n\n¿Me confirman disponibilidad y envío? 🙏`;
+    document.getElementById("waProductBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+    window.scrollTo({top:0,behavior:"smooth"});
+    
+    // Mostrar sección relacionada
+    var relSec = document.getElementById("relatedSection");
+    if (relSec) relSec.style.display = "";
+}
+
+function changeMainImage(src) { document.getElementById("mainImg").src = src; document.querySelectorAll(".thumb").forEach(t => t.classList.remove("active")); var thumbEl = event?.target?.closest?.(".thumb"); if(thumbEl && !thumbEl.querySelector('span')){ thumbEl.classList.add("active"); } else if (thumbEl) { showToast('📷 Haz clic para agregar una foto'); } }
+function switchTab(tabId, btnEl) { document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active")); document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active")); btnEl.classList.add("active"); const el = document.getElementById(`tab-${tabId}`); if(el)el.classList.add("active"); }
+function changeDetailQty(delta) { let el=document.getElementById("detailQtyVal"); if(!el)return; let v=parseInt(el.textContent)+delta; if(v<1)v=1; el.textContent=v; }
+
+// WhatsApp link
+let currentWaProductId = null;
+function updateWaLink(id) {
+    const p = getProduct(id); if (!p) return true;
+    let qtyEl = document.getElementById("detailQtyVal");
+    let qty = qtyEl ? parseInt(qtyEl.textContent)||1 : 1;
+    let msg = `¡Hola! 👋 Me interesa el producto:\n\n`;
+    msg += `📦 ${p.name}\n💰 Precio: ${fmtGs(p.price)}\n`;
+    if (qty > 1) msg += `Cantidad: ${qty}\n`;
+    msg += `\n¿Tienen disponibilidad? ¿Hacen envíos a todo Paraguay? 🙏`;
+    document.getElementById("waProductBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    return true;
+}
+
+// ====== RENDER PRODUCTOS ======
+function renderFilters() {
+    const cats = ["Todos", ...new Set(PRODUCTS.map(p => p.category))];
+    document.getElementById("filters").innerHTML = cats.map(c => `<button class="chip ${c===activeCategory?"active":""}" onclick="setCategory('${c}')">${c}</button>`).join("");
+}
+
+function setCategory(cat) { activeCategory = cat; currentPage = 1; renderFilters(); renderProducts(); }
+
+function getVisible() {
+    return PRODUCTS.filter(p => (activeCategory==="Todos" || p.category===activeCategory) && (!searchTerm || p.name.toLowerCase().includes(searchTerm) || (p.description||'').toLowerCase().includes(searchTerm)));
+}
+
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);}
+
+// ====== PAGINACIÓN ======
+const getTotalPages = () => Math.max(1, Math.ceil(getVisible().length / ITEMS_PER_PAGE));
+
+function setPage(page) {
+    currentPage = page;
+    renderProducts();
+}
+
+function getPaginated() {
+    const visible = getVisible();
+    const start = (currentPage - 1) * ITEMS_PER_PAGE;
+    return visible.slice(start, start + ITEMS_PER_PAGE);
+}
+
+// ====== RENDERIZADO DE PRODUCTOS ======
+function renderProducts() {
+    currentPage = Math.min(currentPage, getTotalPages());
+    if (!getVisible().length) { 
+        document.getElementById("productGrid").innerHTML = `<div class="empty-state"><span>🔍</span>No encontramos productos con esos criterios.<br>Probá con otra búsqueda.</div>`; 
+        document.getElementById("paginationControls") && (document.getElementById("paginationControls").innerHTML = "");
+        return; 
+    }
+
+    const items = getPaginated();
+    document.getElementById("productGrid").innerHTML = items.map(p => `
+        <article class="card" onclick="showDetail(${p.id})">
+            <span class="badge-cat">${escapeHtml(p.category)}</span>
+            <img src="${p.img}" alt="${escapeHtml(p.name)}" loading="lazy">
+            <h3>${escapeHtml(p.name)}</h3>
+            <span class="price">${fmtGs(p.price)}</span>
+            <button class="btn-add" onclick="addToCart(${p.id})">AÑADIR AL CARRITO</button>
+        </article>`).join("");
+
+    // Render pagination controls
+    const totalPages = getTotalPages();
+    if (totalPages <= 1) {
+        document.getElementById("paginationControls") && (document.getElementById("paginationControls").innerHTML = "");
+        return;
+    }
+    
+    let pagHtml = `<div style="display:flex;justify-content:center;align-items:center;gap:8px;padding:24px 0;">`;
+    // Previous button
+    if (currentPage > 1) {
+        pagHtml += `<button onclick="setPage(${currentPage - 1})" style="padding:8px 16px;border-radius:8px;border:1.5px solid #d1d5db;background:#fff;cursor:pointer;font-size:14px;">← Anterior</button>`;
+    }
+    // Page numbers
+    for (let i = 1; i <= totalPages; i++) {
+        if (i === currentPage) {
+            pagHtml += `<span style="padding:8px 14px;border-radius:8px;background:#cc0000;color:#fff;font-weight:700;font-size:14px;">${i}</span>`;
+        } else {
+            pagHtml += `<button onclick="setPage(${i})" style="padding:8px 14px;border-radius:8px;border:1.5px solid #d1d5db;background:#fff;cursor:pointer;font-size:14px;">${i}</button>`;
+        }
+    }
+    // Next button
+    if (currentPage < totalPages) {
+        pagHtml += `<button onclick="setPage(${currentPage + 1})" style="padding:8px 16px;border-radius:8px;border:1.5px solid #d1d5db;background:#fff;cursor:pointer;font-size:14px;">Siguiente →</button>`;
+    }
+    pagHtml += `</div>`;
+    
+    const pagCtrl = document.getElementById("paginationControls");
+    if (pagCtrl) {
+        pagCtrl.innerHTML = pagHtml;
+    } else {
+        // Insert pagination controls after product grid
+        const grid = document.getElementById("productGrid");
+        if (grid) {
+            const wrapper = document.createElement("div");
+            wrapper.id = "paginationControls";
+            grid.parentNode.insertBefore(wrapper, grid.nextSibling);
+            wrapper.innerHTML = pagHtml;
+        }
+    }
+}
+
+// ====== CARRITO ======
+function addToCart(id, qtyOverride) {
+    let qty = qtyOverride || 1;
+    // Si estamos en página de detalle, leer cantidad del selector
+    if (document.getElementById("detailPage").style.display !== "none") {
+        const qtyEl = document.getElementById("detailQtyVal");
+        if (qtyEl) qty = parseInt(qtyEl.textContent)||1;
+    }
+    let it = cart.find(i=>i.id===id);
+    if (it) it.qty += qty; else cart.push({id, qty});
+    updateCart();
+    const p = getProduct(id);
+    showToast(`✅ ${qty}x ${p?p.name.substring(0,25)+"…":""} añadido al carrito`);
+}
+function changeQty(id,d){const it=cart.find(i=>i.id===id);if(!it)return;it.qty+=d;if(it.qty<=0)cart=cart.filter(i=>i.id!==id);updateCart();}
+function removeItem(id){cart=cart.filter(i=>i.id!==id);updateCart();}
+function cartTotal(){return cart.reduce((s,i)=>s+getProduct(i.id).price*i.qty,0);}
+function cartCount(){return cart.reduce((n,i)=>n+i.qty,0);}
+
+function updateCart() {
+    document.getElementById("cartCount").textContent = cartCount();
+    const body = document.getElementById("cartBody");
+    if (!cart.length) { body.innerHTML = `<div class="cart-empty"><span>🛒</span>Tu carrito está vacío.<br>Agregá productos para empezar.</div>`; }
+    else {
+        body.innerHTML = cart.map(i => { const p=getProduct(i.id); return `
+            <div class="cart-item">
+                <img src="${p.img}" alt="">
+                <div class="ci-info"><div class="ci-name">${escapeHtml(p.name)}</div><div class="ci-price">${fmtGs(p.price*i.qty)}</div></div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+                    <button class="remove-item" onclick="removeItem(${p.id})" aria-label="Quitar">×</button>
+                    <div class="qty-controls"><button class="qty-btn" onclick="changeQty(${p.id},-1)">−</button><span class="qty-val">${i.qty}</span><button class="qty-btn" onclick="changeQty(${p.id},1)">+</button></div>
+                </div>
+            </div>`; }).join("");
+    }
+    const total = cartTotal();
+    document.getElementById("subtotalText").textContent = fmtGs(total);
+    document.getElementById("totalText").textContent = fmtGs(total);
+
+    if (cart.length) {
+        let msg = "¡Hola Market4.py! 👋 Quiero hacer este pedido:\n\n";
+        cart.forEach(i => { const p=getProduct(i.id); msg += `• ${i.qty} x ${p.name}\n   ${fmtGs(p.price*i.qty)}\n`; });
+        msg += `\n*Total: ${fmtGs(total)}*\n\n¿Me confirman disponibilidad y envío? 🙏`;
+        document.getElementById("checkoutBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    } else { document.getElementById("checkoutBtn").href = "#"; }
+}
+
+function toggleCart(open){document.getElementById("cartDrawer").classList.toggle("open",open);document.getElementById("overlay").classList.toggle("open",open);document.body.style.overflow=open?"hidden":"";}
+
+// ====== BÚSQUEDA EN VIVO ======
+document.getElementById("searchInput").addEventListener("input", e => { searchTerm = e.target.value.trim().toLowerCase(); currentPage = 1; renderProducts(); });
+window.addEventListener("keydown", e => { if (e.key === "Escape") toggleCart(false); });
+
+// ====== TOAST ======
+let toastTimer;
+function showToast(text){const t=document.getElementById("toast");t.textContent=text;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2000);}
+
+// ====== INIT ======
+renderFilters(); renderProducts(); updateCart();
+</script>
+
+</body>
+</html>
