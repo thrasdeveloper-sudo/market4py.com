@@ -179,16 +179,16 @@
 
         /* ===== LAYOUT ALIEXPRESS ===== */
         .aliexpress-layout { display:grid; grid-template-columns: 1fr 1fr; gap:32px; max-width:1240px; margin:auto; padding:0 16px; }
-        .ali-gallery-col {}
-        .ali-info-col {}
+        .ali-gallery-col { min-width:0; }
+        .ali-info-col { min-width:0; }
         
         /* Galería principal */
         .ali-main-image { width:100%; aspect-ratio:1/1; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.06); display:flex; align-items:center; justify-content:center; }
-        .ali-main-image img { width:100%; height:100%; object-fit:contain; transition:transform .3s ease; cursor:zoom-in; }
+        .ali-main-image img { width:100%; height:100%; max-width:100%; object-fit:contain; transition:transform .3s ease; cursor:zoom-in; }
         .ali-main-image:hover img { transform:scale(1.05); }
 
         /* Thumbnails */
-        .ali-thumbs { display:flex; gap:8px; margin-top:12px; overflow-x:auto; padding-bottom:4px; }
+        .ali-thumbs { display:flex; gap:8px; margin-top:12px; overflow-x:auto; overflow-y:hidden; padding-bottom:4px; max-width:100%; min-width:0; contain:paint; }
         .thumb { width:64px; height:64px; border-radius:8px; overflow:hidden; cursor:pointer; border:3px solid transparent; opacity:.5; transition:.2s; flex-shrink:0; background:#f9fafb; display:flex; align-items:center; justify-content:center; }
         .thumb:hover { opacity:.8; }
         .thumb.active { border-color:#e64500; opacity:1; box-shadow:0 0 0 2px rgba(230,69,0,.2); }
@@ -205,8 +205,26 @@
         /* Tabs */
         .tab-content { display:none; }
         .tab-content.active { display:block; }
+        .tab-content table { display:block; width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; border-collapse:collapse; }
 
-        @media (max-width:900px){ .aliexpress-layout{grid-template-columns:1fr;} .ali-main-image{aspect-ratio:4/3;} }
+        /* ===== RESPONSIVE GLOBAL (evita overflow horizontal en móvil) ===== */
+        html, body { overflow-x:clip; }
+        #relatedSection { overflow-x:clip; }
+        #relatedSection img, .blog-article img { max-width:100%; height:auto; }
+
+        @media (max-width:900px){ .aliexpress-layout{grid-template-columns:minmax(0,1fr);gap:20px;} .ali-main-image{aspect-ratio:4/3;} .ali-thumbs{justify-content:flex-start;} }
+        @media (max-width:480px){
+            .container{padding:0 12px;}
+            .aliexpress-layout{padding:0 12px;gap:16px;}
+            .ali-btn-cart,.ali-btn-wa{font-size:15px !important;padding:14px 18px !important;width:100%;}
+            .thumb{width:56px;height:56px;}
+            .blog-article{padding:20px 16px;}
+            .blog-article h1{font-size:22px;}
+            .blog-article h2{font-size:17px;}
+            .product-grid{grid-template-columns:1fr 1fr;gap:12px;}
+            .rv-proscons{grid-template-columns:1fr;}
+            .sf-grid{grid-template-columns:1fr 1fr;}
+        }
 
         /* ===== NAV PRINCIPAL (Tienda / Herramientas / Blog) ===== */
         .main-nav { background:var(--blanco); border-top:1px solid var(--borde); position:sticky; top:0; z-index:49; box-shadow:0 2px 8px rgba(0,0,0,.04); }
@@ -1105,7 +1123,7 @@ function showDetail(id) {
             <div style="margin-bottom:24px;">
                 <h2 style="font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #e64500;display:inline-block;">⚙️ Especificaciones Técnicas</h2>
                 <table style="width:100%;border-collapse:collapse;font-size:14.5px;">
-                    ${p.specs.map(function(s){return '<tr style="border-bottom:1px solid #f3f4f6;"><td style="padding:10px 16px;background:#fafafa;width:35%;font-weight:600;color:#6b7280;font-size:13.5px;">'+escapeHtml(s[0])+'</td><td style="padding:10px 16px;font-weight:500;color:#374151;">'+escapeHtml(s[1])+'</td></tr>';}).join("")}
+                    ${p.specs.map(function(s){return '<tr style="border-bottom:1px solid #f3f4f6;"><td style="padding:10px 12px;background:#fafafa;width:35%;font-weight:600;color:#6b7280;font-size:13px;word-break:break-word;overflow-wrap:anywhere;">'+escapeHtml(s[0])+'</td><td style="padding:10px 12px;font-weight:500;color:#374151;word-break:break-word;overflow-wrap:anywhere;">'+escapeHtml(s[1])+'</td></tr>';}).join("")}
                 </table>
             </div>` : ''}
 
