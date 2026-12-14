@@ -3,7 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Market4.py — Tienda de Electrónica</title>
+    <title>Market4.py — Herramientas de diagnóstico OBD2 y electrónica automotriz en Paraguay</title>
+    <meta name="description" content="Escáneres OBD2, herramientas de diagnóstico, programadores ECU y electrónica automotriz al mejor precio en Paraguay. Pedís por WhatsApp, envíos a todo el país.">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Market4.py">
+    <meta property="og:title" content="Market4.py — Herramientas de diagnóstico y electrónica automotriz">
+    <meta property="og:description" content="Escáneres OBD2, programadores ECU, cámaras y drones. Pedís por WhatsApp, envíos a todo Paraguay.">
+    <meta property="og:image" content="https://market4py.com/logo_market4.png">
+    <meta property="og:locale" content="es_PY">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a0a0a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23cc0000' font-family='Arial' font-weight='bold'>M4</text></svg>">
     <style>
         :root { --negro:#0a0a0a; --rojo:#cc0000; --gris-fondo:#f5f6f8; --blanco:#fff; --texto:#2b2b2b; --texto-suave:#6b7280; --borde:#e5e7eb; --exito:#16a34a; }
         * { box-sizing:border-box; margin:0; padding:0; }
@@ -91,6 +100,77 @@
 
         footer { background:var(--negro); color:#9ca3af; text-align:center; padding:26px 16px; margin-top:48px; font-size:13.5px; }
         footer strong { color:#fff; }
+
+        /* ===== FOOTER COMPLETO ===== */
+        .site-footer { background:var(--negro); color:#9ca3af; margin-top:56px; font-size:14px; }
+        .sf-grid { max-width:1240px; margin:0 auto; padding:40px 20px 28px; display:grid; grid-template-columns:2fr 1fr 1fr 1.4fr; gap:32px; }
+        @media (max-width:900px){ .sf-grid{ grid-template-columns:1fr 1fr; } }
+        @media (max-width:560px){ .sf-grid{ grid-template-columns:1fr; } }
+        .sf-grid h3 { color:#fff; font-size:15px; margin-bottom:14px; letter-spacing:.4px; }
+        .sf-grid p { line-height:1.65; }
+        .sf-grid a { color:#9ca3af; display:block; padding:3px 0; transition:color .15s; }
+        .sf-grid a:hover { color:#fff; }
+        .sf-bottom { border-top:1px solid #27272a; padding:16px; text-align:center; font-size:12.5px; }
+        .sf-wa { display:inline-flex; align-items:center; gap:8px; background:#16a34a; color:#fff !important; padding:10px 20px; border-radius:999px; font-weight:700; margin-top:10px; }
+        .sf-wa:hover { background:#15803d; }
+
+        /* ===== HERO ===== */
+        .hero { background:linear-gradient(135deg,#0a0a0a 0%,#1f1f23 60%,#3a0d0d 100%); border-radius:16px; padding:48px 40px; margin-bottom:32px; color:#fff; position:relative; overflow:hidden; }
+        .hero::after { content:"🔧"; position:absolute; right:-20px; bottom:-30px; font-size:190px; opacity:.07; transform:rotate(-15deg); pointer-events:none; }
+        .hero h1 { font-size:32px; line-height:1.25; color:#fff; margin-bottom:12px; max-width:640px; }
+        .hero h1 em { color:#ff5a3c; font-style:normal; }
+        .hero p { color:#d4d4d8; font-size:16px; max-width:560px; margin-bottom:22px; }
+        .hero-badges { display:flex; gap:10px; flex-wrap:wrap; }
+        .hero-badge { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); padding:7px 16px; border-radius:999px; font-size:13px; font-weight:600; }
+        @media (max-width:640px){ .hero{ padding:30px 22px; } .hero h1{ font-size:24px; } }
+
+        /* ===== BARRA DE CONFIANZA ===== */
+        .trust-bar { background:#fff; border-bottom:1px solid var(--borde); display:flex; justify-content:center; gap:36px; flex-wrap:wrap; padding:9px 16px; font-size:13px; color:var(--texto-suave); font-weight:500; position:sticky; top:117px; z-index:48; }
+        @media (max-width:700px){ .trust-bar{ display:none; } }
+        .trust-bar span { display:inline-flex; align-items:center; gap:6px; }
+
+        /* ===== WHATSAPP FLOTANTE ===== */
+        .wa-float { position:fixed; right:20px; bottom:20px; z-index:80; width:58px; height:58px; border-radius:50%; background:#25d366; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 18px rgba(37,211,102,.45); transition:transform .2s; }
+        .wa-float:hover { transform:scale(1.1); }
+        .wa-float svg { width:30px; height:30px; fill:#fff; }
+
+        /* ===== SKELETON LOADING ===== */
+        .skeleton-card { background:#fff; border-radius:12px; padding:14px; }
+        .sk { background:linear-gradient(90deg,#eee 25%,#f7f7f7 50%,#eee 75%); background-size:200% 100%; animation:sk 1.2s infinite; border-radius:8px; }
+        @keyframes sk { to { background-position:-200% 0; } }
+        .sk-img { height:260px; margin-bottom:14px; }
+        .sk-line { height:14px; margin-bottom:10px; }
+        .sk-line.short { width:55%; }
+        .sk-btn { height:44px; margin-top:6px; }
+
+        /* ===== ORDENAR / CONTADOR ===== */
+        .toolbar-row { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:16px; }
+        .result-count { font-size:13.5px; color:var(--texto-suave); }
+        .sort-select { background:#fff; border:1.5px solid var(--borde); border-radius:8px; padding:8px 12px; font-size:13.5px; color:var(--texto); font-family:inherit; cursor:pointer; outline:none; }
+        .sort-select:focus { border-color:var(--negro); }
+
+        /* ===== BOTÓN WHATSAPP (detalle) ===== */
+        .btn-wa { background:#25d366; color:#fff !important; padding:13px 20px; border-radius:8px; font-weight:700; width:100%; display:flex; align-items:center; justify-content:center; gap:8px; transition:.2s; font-size:15px; }
+        .btn-wa:hover { background:#1fb457; transform:translateY(-1px); box-shadow:0 6px 16px rgba(37,211,102,.35); }
+
+        /* ===== COMPARADOR ===== */
+        .cmp-checkbox { position:absolute; top:10px; right:10px; z-index:2; display:flex; align-items:center; gap:4px; background:rgba(255,255,255,.95); border:1px solid var(--borde); border-radius:999px; padding:4px 10px 4px 6px; font-size:11.5px; color:var(--texto-suave); cursor:pointer; user-select:none; }
+        .cmp-checkbox input { cursor:pointer; accent-color:#e64500; }
+        .cmp-bar { position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:85; background:var(--negro); color:#fff; border-radius:999px; padding:10px 12px 10px 22px; display:none; align-items:center; gap:14px; box-shadow:0 10px 30px rgba(0,0,0,.35); font-size:14px; max-width:94vw; }
+        .cmp-bar.show { display:flex; }
+        .cmp-bar button { background:#e64500; color:#fff; font-weight:700; padding:8px 18px; border-radius:999px; font-size:13.5px; }
+        .cmp-bar .cmp-clear { background:transparent; color:#9ca3af; padding:8px 6px; font-weight:600; }
+        .cmp-table-wrap { overflow-x:auto; background:#fff; border-radius:12px; border:1.5px solid var(--borde); }
+        .cmp-table { width:100%; border-collapse:collapse; font-size:13.5px; min-width:520px; }
+        .cmp-table th, .cmp-table td { padding:12px 14px; border-bottom:1px solid var(--borde); text-align:left; vertical-align:top; }
+        .cmp-table thead th { background:#fafafa; font-size:13px; }
+        .cmp-table img { width:74px; height:74px; object-fit:contain; background:#fafafa; border-radius:8px; padding:4px; display:block; margin-bottom:8px; }
+        .cmp-table .cmp-price { color:var(--rojo); font-weight:800; font-size:15px; }
+
+        /* ===== PÁGINA DE COMPARACIÓN ===== */
+        .cmp-product-name { display:block; cursor:pointer; color:var(--texto); font-weight:600; font-size:13px; line-height:1.35; }
+        .cmp-product-name:hover { color:#e64500; }
+        .cmp-row-label { color:var(--texto-suave); font-weight:600; white-space:nowrap; width:150px; }
 
         @media (max-width:700px){ .header{flex-wrap:wrap;padding:12px 16px;gap:14px;} .search-box{order:3;max-width:none;width:100%;margin-left:0;} .logo-container img{height:38px;} }
 
@@ -205,9 +285,34 @@
     </div>
 </nav>
 
+<div class="trust-bar">
+    <span>💬 Pedidos por WhatsApp</span>
+    <span>🚚 Envíos a todo Paraguay</span>
+    <span>✅ Equipos verificados</span>
+    <span>🔧 Soporte post-venta</span>
+</div>
+
 <div class="container">
     <div id="homePage">
-        <div class="page-head"><h1>Nuestros productos</h1><div class="filters" id="filters"></div></div>
+        <div class="hero">
+            <h1>Herramientas de diagnóstico <em>profesionales</em> para tu taller, al precio correcto</h1>
+            <p>Escáneres OBD2, programadores ECU, cámaras y más. Equipos que probamos y recomend: consultanos y te asesoramos antes de comprar.</p>
+            <div class="hero-badges">
+                <span class="hero-badge">💬 Respuesta por WhatsApp</span>
+                <span class="hero-badge">📦 Stock real confirmado</span>
+                <span class="hero-badge">🇵🇾 Envíos a todo el país</span>
+            </div>
+        </div>
+        <div class="page-head"><h2 style="font-size:24px;color:#222;">Nuestros productos</h2><div class="filters" id="filters"></div></div>
+        <div class="toolbar-row">
+            <span class="result-count" id="resultCount"></span>
+            <select class="sort-select" id="sortSelect" onchange="setSort(this.value)" aria-label="Ordenar productos">
+                <option value="default">Ordenar: relevancia</option>
+                <option value="price-asc">Precio: menor a mayor</option>
+                <option value="price-desc">Precio: mayor a menor</option>
+                <option value="rating">Mejor valorados</option>
+            </select>
+        </div>
         <div class="product-grid" id="productGrid"></div>
         <div id="paginationControls"></div>
     </div>
@@ -226,14 +331,14 @@
 
     <!-- PÁGINA DE HERRAMIENTAS POR CATEGORÍA -->
     <div id="toolsPage" style="display:none;">
-        <div class="page-head"><h1>Herramientas por tipo</h1></div>
+        <div class="page-head"><h2 style="font-size:24px;color:#222;">Herramientas por tipo</h2></div>
         <p style="color:var(--texto-suave);font-size:14.5px;margin-bottom:20px;max-width:720px;">Elegí la categoría que buscás: desde un escáner OBD2 para el auto de todos los días hasta programadores ECU de taller. Cada categoría muestra su intro y los equipos que tenemos.</p>
         <div class="tool-cats" id="toolCatsGrid"></div>
     </div>
 
     <!-- PÁGINA DE BLOG -->
     <div id="blogPage" style="display:none;">
-        <div class="page-head"><h1>Blog &amp; Reviews</h1><div class="filters" id="blogFilters"></div></div>
+        <div class="page-head"><h2 style="font-size:24px;color:#222;">Blog &amp; Reviews</h2><div class="filters" id="blogFilters"></div></div>
         <p style="color:var(--texto-suave);font-size:14.5px;margin-bottom:20px;max-width:720px;">Guías prácticas y reseñas escritas por nosotros: probamos cada herramienta antes de recomendarla. Sin copiar y pegar de fabrica — opinión real y datos que podes verificar.</p>
         <div class="blog-grid" id="blogGrid"></div>
     </div>
@@ -242,9 +347,52 @@
     <div id="articlePage" style="display:none;">
         <div class="blog-article" id="articleBody"></div>
     </div>
+
+    <!-- COMPARADOR DE PRODUCTOS -->
+    <div id="comparePage" style="display:none;">
+        <div class="page-head"><h2 style="font-size:24px;color:#222;">Comparar productos ⚖️</h2></div>
+        <div id="compareBody"></div>
+    </div>
 </div>
 
-<footer>© 2026 <strong>Market4.py</strong> — Tienda de productos electrónicos · Asunción, Paraguay 🇵🇾</footer>
+<footer class="site-footer">
+    <div class="sf-grid">
+        <div>
+            <h3>🛍️ Market4.py</h3>
+            <p>Equipos de diagnóstico automotriz y electrónica al mejor precio, con asesoría real antes y después de la compra. Desde Asunción, para todo Paraguay.</p>
+            <a class="sf-wa" href="#" id="footerWaBtn" target="_blank" rel="noopener">💬 Escribinos por WhatsApp</a>
+        </div>
+        <div>
+            <h3>Categorías</h3>
+            <a href="#" onclick="showTools();return false;">Herramientas por tipo</a>
+            <a href="#" onclick="setCategory('Automotriz');return false;">Electrónica automotriz</a>
+            <a href="#" onclick="setCategory('Cámaras');return false;">Cámaras</a>
+            <a href="#" onclick="setCategory('Drones');return false;">Drones</a>
+            <a href="#" onclick="showBlog();return false;">Blog &amp; Reviews</a>
+        </div>
+        <div>
+            <h3>Ayuda</h3>
+            <a href="#" onclick="showArticle('comprar-usado');return false;">Qué preguntar antes de comprar</a>
+            <a href="#" onclick="showArticle('obd2-guia');return false;">Guía de escáneres OBD2</a>
+            <a href="#" onclick="toggleCart(true);return false;">Mi carrito</a>
+        </div>
+        <div>
+            <h3>Cómo comprar</h3>
+            <p>1. Agregá los productos al carrito.<br>2. Tocá <strong style="color:#fff;">Pedir por WhatsApp</strong>.<br>3. Confirmamos stock, precio final y envío.<br><br>💳 Aceptamos transferencias y pagos en efectivo. Coordinamos envío por encomienda a todo el país.</p>
+        </div>
+    </div>
+    <div class="sf-bottom">© 2026 <strong>Market4.py</strong> — Tienda de productos electrónicos · Asunción, Paraguay 🇵🇾</div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chatear por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.9C8.8 2.9 3 8.7 3 15.9c0 2.3.6 4.5 1.7 6.5L3 29.1l6.9-1.8c1.9 1 4 1.6 6.2 1.6 7.2 0 13-5.8 13-13S23.2 2.9 16 2.9zm0 23.7c-2 0-3.9-.5-5.5-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.7-1.6-5.7 0-5.9 4.8-10.7 10.8-10.7s10.8 4.8 10.8 10.7-4.9 10.7-10.8 10.7zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.8-1-2.4-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.5 4.9.8.3 1.4.5 1.9.7.8.2 1.5.2 2 .1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<div class="cmp-bar" id="cmpBar">
+    <span id="cmpCount">0 seleccionados</span>
+    <button onclick="openCompare()">Comparar ⚖️</button>
+    <button class="cmp-clear" onclick="clearCompare()">Limpiar</button>
+</div>
 
 <div class="overlay" id="overlay" onclick="toggleCart(false)"></div>
 <aside class="drawer" id="cartDrawer" aria-label="Carrito de compras">
@@ -578,6 +726,7 @@ let cart = [];          // [{id, qty}]
 let activeCategory = "Todos";
 let searchTerm = "";
 let currentPage = 1;
+let compareList = [];   // ids de productos a comparar (máx. 4)
 const ITEMS_PER_PAGE = 6;
 
 const fmtGs = n => "Gs " + Math.round(n).toLocaleString("es-PY");
@@ -592,7 +741,7 @@ function setActiveNav(id) {
 }
 
 function hideEditorialPages() {
-    ["toolsPage","blogPage","articlePage"].forEach(function(pid){
+    ["toolsPage","blogPage","articlePage","comparePage"].forEach(function(pid){
         var el = document.getElementById(pid);
         if (el) el.style.display = "none";
     });
@@ -611,6 +760,7 @@ function showHome() {
     document.getElementById("breadcrumb").innerHTML = '<strong>Nuestros productos</strong>';
     currentPage = 1;
     renderProducts();
+    try { history.replaceState(null, "", location.pathname + location.search); } catch(e) {}
 }
 
 function showTools() {
@@ -624,6 +774,7 @@ function showTools() {
     setActiveNav("navTools");
     document.getElementById("breadcrumb").innerHTML = '<strong>Herramientas por tipo</strong>';
     renderTools();
+    try { history.replaceState(null, "", "#herramientas"); } catch(e) { location.hash = "#herramientas"; }
     window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -672,6 +823,7 @@ function showBlog(tag) {
     setActiveNav("navBlog");
     document.getElementById("breadcrumb").innerHTML = '<strong>Blog &amp; Reviews</strong>';
     renderBlog();
+    try { history.replaceState(null, "", "#blog"); } catch(e) { location.hash = "#blog"; }
     window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -726,6 +878,7 @@ function showArticle(id) {
             </div>
         </div>` : "";
 
+    try { history.replaceState(null, "", "#articulo-" + a.id); } catch(e) { location.hash = "#articulo-" + a.id; }
     document.getElementById("articleBody").innerHTML = `
         <span class="bc-tag" style="display:inline-block;background:rgba(230,69,0,.08);color:#e64500;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px;">${escapeHtml(a.tag)}</span>
         <h1>${escapeHtml(a.title)}</h1>
@@ -738,6 +891,7 @@ function showArticle(id) {
 
 function showDetail(id) {
     const p = getProduct(id); if (!p) return;
+    window.__detailProductId = id;
     document.getElementById("homePage").style.display = "none";
     document.getElementById("detailPage").style.display = "";
     hideEditorialPages();
@@ -798,11 +952,11 @@ function showDetail(id) {
                 <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:6px;">
                     <span style="font-size:36px;font-weight:800;color:#c2410c;letter-spacing:-1.5px;">${fmtGs(p.price)}</span>
                 </div>
-                <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
-                    <span style="font-size:13px;color:#9ca3af;text-decoration:line-through;">Gs ${Math.round(p.price*1.5).toLocaleString('es-PY')}</span>
-                    <span style="background:#dc2626;color:white;font-size:11px;padding:3px 8px;border-radius:4px;font-weight:700;">-33% OFF</span>
-                </div>
-                <div style="font-size:13px;color:#9a3412;font-weight:600;">🔥 Quedan pocas unidades · ${p.sold ? escapeHtml(p.sold) : "150+"} vendidos</div>
+                ${p.oldPrice ? `<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+                    <span style="font-size:13px;color:#9ca3af;text-decoration:line-through;">Gs ${p.oldPrice.toLocaleString('es-PY')}</span>
+                    <span style="background:#dc2626;color:white;font-size:11px;padding:3px 8px;border-radius:4px;font-weight:700;">-${Math.round((1 - p.price / p.oldPrice) * 100)}% OFF</span>
+                </div>` : ""}
+                <div style="font-size:13px;color:#9a3412;font-weight:600;">${p.sold ? "✅ " + escapeHtml(p.sold) + " vendidos" : "📦 Stock confirmado por WhatsApp"}</div>
             </div>
 
             <!-- TÍTULO -->
@@ -813,9 +967,9 @@ function showDetail(id) {
                 ${p.rating ? `<span style="color:#f59e0b;font-size:16px;">★★★★★</span>
                 <span style="color:#ea580c;font-weight:700;">${p.rating.toFixed(1)}/5.0</span>
                 <span style="color:#9ca3af;">|</span>` : ''}
-                <span style="color:#6b7280;">${p.sold ? escapeHtml(p.sold) : "150"} vendidos${p.reviews ? " · " + p.reviews + " valoraciones" : ""}</span>
+                <span style="color:#6b7280;">${p.sold ? escapeHtml(p.sold) + " vendidos" : "Recién ingresado"}${p.reviews ? " · " + p.reviews + " valoraciones" : ""}</span>
                 <span style="color:#9ca3af;">|</span>
-                <span style="color:#16a34a;font-weight:600;">✓ 98.5% compradores satisfechos</span>
+                <span style="color:#16a34a;font-weight:600;">✓ Equipo verificado antes de publicar</span>
             </div>
 
             <!-- CANTIDAD -->
@@ -836,8 +990,11 @@ function showDetail(id) {
                 <button onclick="addToCart(${p.id}); showToast('✅ Añadido al carrito')" class="ali-btn-cart" style="background:#e64500;color:white;font-weight:700;font-size:16px;padding:16px;border-radius:28px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s;">
                     <span style="font-size:20px;">🛒</span> AÑADIR AL CARRITO
                 </button>
-                <a href="#" id="waProductBtn" target="_blank" rel="noopener" onclick="updateWaLink(${p.id})" class="ali-btn-wa" style="background:#16a34a;color:white;font-weight:700;font-size:16px;padding:16px;border-radius:28px;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;">
-                    <span style="font-size:20px;">💬</span> CONSULTAR POR WHATSAPP
+                <a href="#" id="waBuyBtn" target="_blank" rel="noopener" class="ali-btn-wa" style="background:#16a34a;color:white;font-weight:700;font-size:16px;padding:16px;border-radius:28px;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;">
+                    <span style="font-size:20px;">💬</span> COMPRAR AHORA POR WHATSAPP
+                </a>
+                <a href="#" id="shareBtn" target="_blank" rel="noopener" class="btn-wa" style="background:#fff;color:#374151 !important;border:1.5px solid #e5e7eb;">
+                    🔗 Compartir este producto
                 </a>
             </div>
 
@@ -994,6 +1151,10 @@ function showDetail(id) {
     // Set WhatsApp link with product info
     const msg = `¡Hola Market4.py! 👋 Me interesa el producto:\n\n*${p.name}*\nPrecio: ${fmtGs(p.price)}\n\n¿Me confirman disponibilidad y envío? 🙏`;
     document.getElementById("waProductBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    updateBuyShareLinks();
+
+    // Permalink (#producto-id) sin recargar
+    try { history.replaceState(null, "", "#producto-" + id); } catch(e) { location.hash = "#producto-" + id; }
 
     window.scrollTo({top:0,behavior:"smooth"});
     
@@ -1004,20 +1165,23 @@ function showDetail(id) {
 
 function changeMainImage(src) { document.getElementById("mainImg").src = src; document.querySelectorAll(".thumb").forEach(t => t.classList.remove("active")); var thumbEl = event?.target?.closest?.(".thumb"); if(thumbEl && !thumbEl.querySelector('span')){ thumbEl.classList.add("active"); } else if (thumbEl) { showToast('📷 Haz clic para agregar una foto'); } }
 function switchTab(tabId, btnEl) { document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active")); document.querySelectorAll(".tab-content").forEach(c => c.classList.remove("active")); btnEl.classList.add("active"); const el = document.getElementById(`tab-${tabId}`); if(el)el.classList.add("active"); }
-function changeDetailQty(delta) { let el=document.getElementById("detailQtyVal"); if(!el)return; let v=parseInt(el.textContent)+delta; if(v<1)v=1; el.textContent=v; }
+function changeDetailQty(delta) { let el=document.getElementById("detailQtyVal"); if(!el)return; let v=parseInt(el.textContent)+delta; if(v<1)v=1; el.textContent=v; updateBuyShareLinks(); }
 
-// WhatsApp link
-let currentWaProductId = null;
-function updateWaLink(id) {
-    const p = getProduct(id); if (!p) return true;
-    let qtyEl = document.getElementById("detailQtyVal");
-    let qty = qtyEl ? parseInt(qtyEl.textContent)||1 : 1;
-    let msg = `¡Hola! 👋 Me interesa el producto:\n\n`;
-    msg += `📦 ${p.name}\n💰 Precio: ${fmtGs(p.price)}\n`;
-    if (qty > 1) msg += `Cantidad: ${qty}\n`;
-    msg += `\n¿Tienen disponibilidad? ¿Hacen envíos a todo Paraguay? 🙏`;
-    document.getElementById("waProductBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-    return true;
+// Links de "Comprar ahora" y "Compartir" según cantidad seleccionada en la ficha
+function updateBuyShareLinks() {
+    const qtyEl = document.getElementById("detailQtyVal");
+    const p = getProduct(window.__detailProductId);
+    if (!qtyEl || !p) return;
+    const qty = parseInt(qtyEl.textContent) || 1;
+    const buyBtn = document.getElementById("waBuyBtn");
+    if (buyBtn) {
+        let msg = `¡Hola Market4.py! 👋 Quiero comprar:\n\n*${p.name}*\nCantidad: ${qty}\nPrecio unitario: ${fmtGs(p.price)}\n*Total: ${fmtGs(p.price * qty)}*\n\n¿Me confirman disponibilidad y envío? 🙏`;
+        buyBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+    const shareBtn = document.getElementById("shareBtn");
+    if (shareBtn) {
+        shareBtn.href = `https://wa.me/?text=${encodeURIComponent(p.name + " — " + fmtGs(p.price) + " en Market4.py 👉 " + location.origin + location.pathname + "#producto-" + p.id)}`;
+    }
 }
 
 // ====== TAXONOMÍA DE HERRAMIENTAS (agrupa productos por tipo, no solo por categoría) ======
@@ -1117,6 +1281,9 @@ const ARTICLES = [
 ];
 
 // ====== RENDER PRODUCTOS ======
+let sortMode = "default";
+function setSort(mode) { sortMode = mode; currentPage = 1; renderProducts(); }
+
 function renderFilters() {
     const cats = ["Todos", ...new Set(PRODUCTS.map(p => p.category))];
     document.getElementById("filters").innerHTML = cats.map(c => `<button class="chip ${c===activeCategory?"active":""}" onclick="setCategory('${c}')">${c}</button>`).join("");
@@ -1132,7 +1299,11 @@ function getVisible() {
     } else if (activeCategory !== "Todos") {
         pool = pool.filter(p => p.category === activeCategory);
     }
-    return pool.filter(p => !searchTerm || p.name.toLowerCase().includes(searchTerm) || (p.desc||'').toLowerCase().includes(searchTerm));
+    let out = pool.filter(p => !searchTerm || p.name.toLowerCase().includes(searchTerm) || (p.desc||'').toLowerCase().includes(searchTerm));
+    if (sortMode === "price-asc") out = out.slice().sort((a,b) => a.price - b.price);
+    else if (sortMode === "price-desc") out = out.slice().sort((a,b) => b.price - a.price);
+    else if (sortMode === "rating") out = out.slice().sort((a,b) => (b.rating||0) - (a.rating||0));
+    return out;
 }
 
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);}
@@ -1154,6 +1325,11 @@ function getPaginated() {
 // ====== RENDERIZADO DE PRODUCTOS ======
 function renderProducts() {
     currentPage = Math.min(currentPage, getTotalPages());
+    const countEl = document.getElementById("resultCount");
+    if (countEl) {
+        const n = getVisible().length;
+        countEl.textContent = n ? `Mostrando ${n} producto${n === 1 ? "" : "s"}` : "";
+    }
     if (!getVisible().length) { 
         document.getElementById("productGrid").innerHTML = `<div class="empty-state"><span>🔍</span>No encontramos productos con esos criterios.<br>Probá con otra búsqueda.</div>`; 
         document.getElementById("paginationControls") && (document.getElementById("paginationControls").innerHTML = "");
@@ -1164,10 +1340,13 @@ function renderProducts() {
     document.getElementById("productGrid").innerHTML = items.map(p => `
         <article class="card" onclick="showDetail(${p.id})">
             <span class="badge-cat">${escapeHtml(p.category)}</span>
+            <label class="cmp-checkbox" onclick="event.stopPropagation()">
+                <input type="checkbox" ${compareList.includes(p.id) ? "checked" : ""} onchange="toggleCompare(${p.id}, this.checked)" aria-label="Comparar ${escapeHtml(p.name)}"> ⚖️
+            </label>
             <img src="${p.img}" alt="${escapeHtml(p.name)}" loading="lazy">
             <h3>${escapeHtml(p.name)}</h3>
             <span class="price">${fmtGs(p.price)}</span>
-            <button class="btn-add" onclick="addToCart(${p.id})">AÑADIR AL CARRITO</button>
+            <button class="btn-add" onclick="event.stopPropagation();addToCart(${p.id})">AÑADIR AL CARRITO</button>
         </article>`).join("");
 
     // Render pagination controls
@@ -1259,16 +1438,127 @@ function updateCart() {
 
 function toggleCart(open){document.getElementById("cartDrawer").classList.toggle("open",open);document.getElementById("overlay").classList.toggle("open",open);document.body.style.overflow=open?"hidden":"";}
 
-// ====== BÚSQUEDA EN VIVO ======
-document.getElementById("searchInput").addEventListener("input", e => { searchTerm = e.target.value.trim().toLowerCase(); currentPage = 1; activeCategory = "Todos"; renderFilters(); renderProducts(); });
+// ====== COMPARADOR DE PRODUCTOS ======
+function toggleCompare(id, on) {
+    if (on) {
+        if (compareList.length >= 4) { showToast("⚖️ Máximo 4 productos para comparar"); renderProducts(); return; }
+        if (!compareList.includes(id)) compareList.push(id);
+    } else {
+        compareList = compareList.filter(x => x !== id);
+    }
+    updateCmpBar();
+}
+function updateCmpBar() {
+    const bar = document.getElementById("cmpBar");
+    const n = compareList.length;
+    document.getElementById("cmpCount").textContent = n + " seleccionado" + (n === 1 ? "" : "s");
+    bar.classList.toggle("show", n >= 2);
+}
+function clearCompare() { compareList = []; updateCmpBar(); renderProducts(); }
+function showCompare() {
+    const prods = compareList.map(getProduct).filter(Boolean);
+    if (prods.length < 2) { showHome(); return; }
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("detailPage").style.display = "none";
+    hideEditorialPages();
+    var relSec = document.getElementById("relatedSection");
+    if (relSec) { relSec.style.display = "none"; relSec.innerHTML = ''; }
+    setActiveNav("navShop");
+    document.getElementById("breadcrumb").innerHTML = '<button onclick="showHome()" style="background:none;border:none;color:#e64500;font-size:15px;font-weight:700;cursor:pointer;padding:4px 0;margin-right:8px;">← Volver</button> <span style="color:#9ca3af;">›</span> <strong>Comparar productos</strong>';
+    document.getElementById("comparePage").style.display = "";
+    document.getElementById("comparePage").scrollTop = 0;
+
+    const rows = [
+        ["Precio", p => `<span class="cmp-price">${fmtGs(p.price)}</span>`],
+        ["Categoría", p => escapeHtml(p.category)],
+        ["Valoración", p => p.rating ? "★ " + p.rating.toFixed(1) + "/5 (" + (p.reviews||0) + ")" : "—"],
+        ["Vendidos", p => p.sold ? escapeHtml(p.sold) + "+" : "—"],
+        ["Descripción", p => escapeHtml((p.desc||"").substring(0,110)) + ((p.desc||"").length>110?"…":"")],
+        ["Lo más destacado", p => p.features ? '<ul style="padding-left:16px;">' + p.features.slice(0,4).map(f=>'<li>'+escapeHtml(f)+'</li>').join("") + '</ul>' : "—"]
+    ];
+    // Especificaciones técnicas: solo claves presentes en TODOS los productos
+    if (prods.every(p => p.specs && p.specs.length)) {
+        const commonKeys = (prods[0].specs || []).map(sp => sp[0]).filter(k =>
+            prods.every(p => (p.specs || []).some(sp => sp[0] === k)));
+        commonKeys.slice(0, 8).forEach(function(key){
+            rows.push([escapeHtml(String(key)), p => {
+                const sp = (p.specs || []).find(s => s[0] === key);
+                return sp ? escapeHtml(String(sp[1])) : "—";
+            }]);
+        });
+    }
+
+    document.getElementById("compareBody").innerHTML = `
+        <div class="cmp-table-wrap"><table class="cmp-table">
+            <thead><tr>
+                <th style="width:150px;"></th>
+                ${prods.map(p => `<th>
+                    <img src="${p.img}" alt="">
+                    <span class="cmp-product-name" onclick="showDetail(${p.id})">${escapeHtml(p.name.substring(0,60))}${p.name.length>60?"…":""}</span>
+                </th>`).join("")}
+            </tr></thead>
+            <tbody>${rows.map(r => `<tr><td class="cmp-row-label">${r[0]}</td>${prods.map(p => "<td>" + r[1](p) + "</td>").join("")}</tr>`).join("")}</tbody>
+        </table></div>
+        <div style="text-align:center;margin-top:20px;"><button class="chip" onclick="clearCompare();showHome();">✕ Cerrar comparador</button></div>`;
+    try { history.replaceState(null, "", "#comparar"); } catch(e) {}
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+function openCompare() { showCompare(); }
+
+// ====== BÚSQUEDA EN VIVO (con skeleton) ======
+let searchTimer;
+document.getElementById("searchInput").addEventListener("input", e => {
+    const q = e.target.value.trim();
+    clearTimeout(searchTimer);
+    if (q.length > 1) renderSkeleton();
+    searchTimer = setTimeout(() => {
+        searchTerm = q.toLowerCase(); currentPage = 1; activeCategory = "Todos";
+        renderFilters(); renderProducts();
+    }, 250);
+});
 window.addEventListener("keydown", e => { if (e.key === "Escape") toggleCart(false); });
+
+// Skeleton de carga para la grilla
+function renderSkeleton() {
+    const grid = document.getElementById("productGrid");
+    if (!grid) return;
+    grid.innerHTML = Array(4).fill(`
+        <div class="skeleton-card">
+            <div class="sk sk-img"></div>
+            <div class="sk sk-line"></div>
+            <div class="sk sk-line short"></div>
+            <div class="sk sk-btn"></div>
+        </div>`).join("");
+}
 
 // ====== TOAST ======
 let toastTimer;
 function showToast(text){const t=document.getElementById("toast");t.textContent=text;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2000);}
 
+// ====== LINKS DE WHATSAPP (flotante + footer) ======
+(function(){
+    const hello = encodeURIComponent("¡Hola Market4.py! 👋 Tengo una consulta sobre sus productos.");
+    const fl = document.getElementById("waFloat"); if (fl) fl.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + hello;
+    const ff = document.getElementById("footerWaBtn"); if (ff) ff.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + hello;
+})();
+
+// ====== ROUTER DE PERMALINKS (#producto-N, #blog, #articulo-X, #herramientas, #comparar) ======
+function routeFromHash() {
+    const h = location.hash || "";
+    let m = h.match(/^#producto-(\d+)$/);
+    if (m && getProduct(+m[1])) { showDetail(+m[1]); return; }
+    m = h.match(/^#articulo-([\w-]+)$/);
+    if (m && ARTICLES.some(a => a.id === m[1])) { showArticle(m[1]); return; }
+    if (h === "#herramientas") { showTools(); return; }
+    if (h === "#blog") { showBlog(); return; }
+    if (h === "#comparar") { if (compareList.length >= 2) showCompare(); else showHome(); return; }
+    showHome();
+}
+window.addEventListener("hashchange", routeFromHash);
+
 // ====== INIT ======
-renderFilters(); renderProducts(); updateCart();
+renderFilters(); renderSkeleton(); updateCart();
+setTimeout(() => { routeFromHash(); renderProducts(); }, 400);
 </script>
 
 </body>
