@@ -832,7 +832,9 @@ function showBlog(tag) {
 }
 
 function renderBlog() {
-    const tags = ["Todos", ...new Set(ARTICLES.map(a => a.tag))];
+    const tagOrder = ["Review", "Análisis"];
+    const tags = ["Todos", ...tagOrder.filter(t => ARTICLES.some(a => a.tag === t)),
+        ...new Set(ARTICLES.map(a => a.tag).filter(t => !tagOrder.includes(t)))];
     document.getElementById("blogFilters").innerHTML = tags.map(function(t){
         return '<button class="chip ' + (t===activeBlogTag?"active":"") + '" onclick="showBlog(\'' + t + '\')">' + escapeHtml(t) + '</button>';
     }).join("");
@@ -1374,7 +1376,7 @@ const ARTICLES = [
         { h:'Herramienta', p:'Para este trabajo usamos el combo KESS+KTAG (ver review) o, en específico Toyota, la interface SM2 ProMax con Pcmflash que cubre también inmovilizadores.' }
       ] },
 
-    { id:'analisis-xcom-sdp3', tag:'Análisis', date:'2026-12-14', prodId:14, img:'img/xcom/xcom-v230-principal.webp',
+    { id:'analisis-xcom-sdp3', tag:'Review', date:'2026-12-14', prodId:14, puntos:4.6, img:'img/xcom/xcom-v230-principal.webp',
       title:'XCOM analizado a fondo: menús reales, funciones verificadas y lo que dicen los talleres',
       teaser:'Análisis profesional de XCOM con fotos reales: el recorrido completo de principio a fin — conexión VCI-3, los seis menús explicados uno por uno, freeze frames, ciclos de validación, programación de parámetros y verificación cruzada con SDP3 (Function View y Electrical system). Cada afirmación con su fuente.',
       body:[
@@ -1457,6 +1459,9 @@ const ARTICLES = [
         { p:'¿Borrar códigos con XCOM arregla el problema? No — borra el testigo, no la causa. Es el malentendido más caro del oficio, y el menú Working cycle existe precisamente para recordártelo.' },
         { p:'¿La desactivación de AdBlue/EGR es legal? Depende de la jurisdicción y del uso del vehículo; la herramienta no reemplaza asesoría legal. Es una decisión informada del operador.' },
         { p:'¿Cubrimos la instalación y activación? Sí: con la compra te acompañamos en la instalación y activación (incluidas en el pack) y confirmamos compatibilidad antes de comprar.' },
+        { h:'Lo bueno (puntos fuertes)', ul:['Seis funciones concretas que cubren exactamente lo que un taller necesita del dato crudo de la ECU — leer lo guardado, medir lo que pasa, documentar y modificar','Freeze frames y ciclos de validación de verdad: es la diferencia entre diagnosticar un intermitente y "borrar y que se vea"','Viaja por la misma VCI-3 que SDP3: una sola interfaz, dos capas de software','Reseñas verificadas de compradores confirman instalación y activación sin problemas'] },
+        { h:'Lo flojo (a tener en cuenta)', ul:['Sin interfaz VCI no hace nada: no hay modo "solo PC" para datos reales','Necesitás SDP3 en versión pareja para cerrar el diagnóstico (verificación cruzada) — no es un paquete autónomo','Las fichas públicas antiguas declaran Windows XP–8: verificá la compatibilidad con tu PC antes de comprar','Antes de cualquier escritura: backup completo del estado original del módulo, siempre'] },
+        { h:'Veredicto', p:'Si trabajás Scania con VCI-3, XCOM 2.54 es de esas herramientas que se pagan solas: el freeze frame y los ciclos de validación convierten los intermitentes en casos cerrados con evidencia, y Program parameter cubre las operaciones que antes obligaban a bajar la ECU al banco. Para talleres que arrancan, el combo SDP3 + XCOM del paquete es la combinación correcta — con la disciplina del backup antes de cada escritura.' },
         { h:'11. Fuentes y transparencia', p:'Fuentes primarias de este análisis: la ficha pública del producto XCOM (interfaz de seis menús, lista de funciones, sistemas cubiertos, requisitos e idioma), la ficha del paquete SDP3 2.73.1 de heavydutydiag.com (nomenclatura oficial EMS/GMS/RET/AWD/CLS/EEC/COO7/BWS, funciones AdBlue/EGR/Chassis ID/VIN/immobilizer/ECU recovery y requisitos .NET), los manuales oficiales de Function View y Electrical System de SDP3 (comportamiento de freeze frames y ciclos de validación) y las reseñas verificadas de compradores citadas textualmente en la sección 5.' },
         { p:'Fuentes visuales: las capturas de Function View, Electrical system (árbol de fallas, módulo Unknown, lectura de códigos, fault code monitoring y tabla de pestañas) y la interfaz VCI-3 provienen de la documentación técnica pública de SDP3 publicada por heavydutydiag.com; la captura de los seis menús es de la ficha del producto XCOM v2.30.' },
         { p:'Qué NO incluye este análisis, dicho de frente: procedimientos de banco completos (son del manual de servicio oficial Scania) y números de parte por modelo (requieren Multi/EPC con VIN). Si tu caso necesita alguna de esas dos cosas, es exactamente el tipo de soporte que cubrimos con la compra: escribinos con el VIN del equipo y te decimos si XCOM + tu interfaz son la combinación correcta.' }
