@@ -15,9 +15,9 @@
     <meta property="og:description" content="Escáneres OBD2, programadores ECU, cámaras y drones. Pedís por WhatsApp, envíos a todo Paraguay.">
     <meta property="og:image" content="https://market4py.com/logo_market4.png">
     <meta property="og:locale" content="es_PY">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a0a0a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23cc0000' font-family='Arial' font-weight='bold'>M4</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230a0a0a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23ff4d1c' font-family='Arial' font-weight='bold'>M4</text></svg>">
     <style>
-        :root { --negro:#0a0a0a; --rojo:#cc0000; --gris-fondo:#f5f6f8; --blanco:#fff; --texto:#2b2b2b; --texto-suave:#6b7280; --borde:#e5e7eb; --exito:#16a34a;
+        :root { --negro:#0a0a0a; --rojo:var(--acento-osc); --gris-fondo:#f5f6f8; --blanco:#fff; --texto:#2b2b2b; --texto-suave:#6b7280; --borde:#e5e7eb; --exito:#16a34a;
             /* Identidad de marca: rojo racing + acento ámbar + verde WhatsApp */
             --acento:#ff4d1c; --acento-2:#ffb020; --acento-osc:#c93305;
             --grad-acento:linear-gradient(135deg,#ff6a26 0%,#ff4d1c 45%,#e02a00 100%);
@@ -217,7 +217,7 @@
         .ali-thumbs { display:flex; gap:8px; margin-top:12px; overflow-x:auto; overflow-y:hidden; padding-bottom:4px; max-width:100%; min-width:0; contain:paint; }
         .thumb { width:64px; height:64px; border-radius:8px; overflow:hidden; cursor:pointer; border:3px solid transparent; opacity:.5; transition:.2s; flex-shrink:0; background:#f9fafb; display:flex; align-items:center; justify-content:center; }
         .thumb:hover { opacity:.8; }
-        .thumb.active { border-color:#e64500; opacity:1; box-shadow:0 0 0 2px rgba(230,69,0,.2); }
+        .thumb.active { border-color:#ff4d1c; opacity:1; box-shadow:0 0 0 2px rgba(255,77,28,.2); }
         .thumb img { width:100%; height:100%; object-fit:cover; }
 
         /* Botones AliExpress */
@@ -272,7 +272,7 @@
         .blog-card:hover { transform:translateY(-5px); border-color:rgba(255,77,28,.4); box-shadow:0 14px 30px rgba(255,77,28,.14); }
         .blog-card img { width:100%; height:170px; object-fit:cover; background:#fafafa; }
         .blog-card .bc-body { padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex-grow:1; }
-        .bc-tag { align-self:flex-start; font-size:11px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; color:var(--rojo); background:rgba(204,0,0,.07); padding:4px 10px; border-radius:999px; }
+        .bc-tag { align-self:flex-start; font-size:11px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; color:var(--rojo); background:rgba(255,77,28,.07); padding:4px 10px; border-radius:999px; }
         .blog-card h3 { font-size:15.5px; line-height:1.4; color:var(--negro); }
         .blog-card p { font-size:13px; color:var(--texto-suave); line-height:1.55; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
         .blog-card .bc-meta { margin-top:auto; font-size:12px; color:#9ca3af; }
@@ -298,7 +298,7 @@
         .rv-box h4 { font-size:13px; text-transform:uppercase; letter-spacing:.4px; margin-bottom:8px; }
         .rv-box.pros { background:rgba(22,163,74,.06); border:1.5px solid rgba(22,163,74,.25); }
         .rv-box.pros h4 { color:var(--exito); }
-        .rv-box.cons { background:rgba(204,0,0,.05); border:1.5px solid rgba(204,0,0,.2); }
+        .rv-box.cons { background:rgba(255,77,28,.05); border:1.5px solid rgba(255,77,28,.2); }
         .rv-box.cons h4 { color:var(--rojo); }
         .rv-box ul { padding-left:18px; }
     </style>
@@ -812,7 +812,7 @@ function showCategory(catId) {
     setActiveNav("navShop");
     const input = document.getElementById("searchInput");
     if (input) input.value = "";
-    document.getElementById("breadcrumb").innerHTML = '<button onclick="showHome()" style="background:none;border:none;color:#e64500;font-size:15px;font-weight:700;cursor:pointer;padding:4px 0;margin-right:8px;">← Tienda</button> <span style="color:#9ca3af;">›</span> <strong>' + escapeHtml(cat.name) + '</strong>';
+    document.getElementById("breadcrumb").innerHTML = '<button onclick="showHome()" style="background:none;border:none;color:#ff4d1c;font-size:15px;font-weight:700;cursor:pointer;padding:4px 0;margin-right:8px;">← Tienda</button> <span style="color:#9ca3af;">›</span> <strong>' + escapeHtml(cat.name) + '</strong>';
     renderFilters(); renderProducts();
     window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -864,7 +864,7 @@ function showArticle(id) {
     var relSec = document.getElementById("relatedSection");
     if (relSec) { relSec.style.display = "none"; relSec.innerHTML = ''; }
     setActiveNav("navBlog");
-    document.getElementById("breadcrumb").innerHTML = '<button onclick="showBlog()" style="background:none;border:none;color:#e64500;font-size:15px;font-weight:700;cursor:pointer;padding:4px 0;margin-right:8px;">← Blog</button> <span style="color:#9ca3af;">›</span> <strong>' + escapeHtml(a.title.substring(0,50)) + (a.title.length>50?"…":"") + '</strong>';
+    document.getElementById("breadcrumb").innerHTML = '<button onclick="showBlog()" style="background:none;border:none;color:#ff4d1c;font-size:15px;font-weight:700;cursor:pointer;padding:4px 0;margin-right:8px;">← Blog</button> <span style="color:#9ca3af;">›</span> <strong>' + escapeHtml(a.title.substring(0,50)) + (a.title.length>50?"…":"") + '</strong>';
 
     let bodyHtml = a.body.map(function(sec){
         let h = "";
@@ -877,19 +877,19 @@ function showArticle(id) {
 
     const prod = a.prodId ? getProduct(a.prodId) : null;
     const prodHtml = prod ? `
-        <div style="margin-top:30px;padding:20px;border:2px solid #e64500;border-radius:12px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#fff7f3;">
+        <div style="margin-top:30px;padding:20px;border:2px solid rgba(255,77,28,.35);border-radius:12px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:rgba(255,77,28,.05);">
             <img src="${prod.img}" alt="${escapeHtml(prod.name)}" style="width:110px;height:110px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid #eee;">
             <div style="flex:1;min-width:220px;">
-                <div style="font-size:12px;font-weight:700;color:#e64500;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Producto del catálogo</div>
+                <div style="font-size:12px;font-weight:700;color:#ff4d1c;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Producto del catálogo</div>
                 <h3 style="font-size:15px;line-height:1.4;margin-bottom:8px;color:#1a1a1a;">${escapeHtml(prod.name.substring(0,90))}${prod.name.length>90?"…":""}</h3>
-                <div style="font-size:19px;font-weight:800;color:#c2410c;margin-bottom:10px;">${fmtGs(prod.price)}</div>
-                <button onclick="showDetail(${prod.id})" style="background:#e64500;color:#fff;font-weight:700;font-size:14px;padding:10px 22px;border-radius:22px;border:none;cursor:pointer;">Ver ficha completa →</button>
+                <div style="font-size:19px;font-weight:800;color:var(--acento-osc);margin-bottom:10px;">${fmtGs(prod.price)}</div>
+                <button onclick="showDetail(${prod.id})" style="background:#ff4d1c;color:#fff;font-weight:700;font-size:14px;padding:10px 22px;border-radius:22px;border:none;cursor:pointer;">Ver ficha completa →</button>
             </div>
         </div>` : "";
 
     try { history.replaceState(null, "", "#articulo-" + a.id); } catch(e) { location.hash = "#articulo-" + a.id; }
     document.getElementById("articleBody").innerHTML = `
-        <span class="bc-tag" style="display:inline-block;background:rgba(230,69,0,.08);color:#e64500;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px;">${escapeHtml(a.tag)}</span>
+        <span class="bc-tag" style="display:inline-block;background:rgba(255,77,28,.08);color:#ff4d1c;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px;">${escapeHtml(a.tag)}</span>
         <h1>${escapeHtml(a.title)}</h1>
         <div class="ba-meta">📅 ${a.date} · ✍️ Equipo Market4.py</div>
         <img class="ba-img" src="${a.img}" alt="${escapeHtml(a.title)}">
@@ -909,7 +909,7 @@ function showDetail(id) {
     // Breadcrumb
     const toolCat = activeCategory.startsWith("__tool__") ? TOOL_CATS.find(c => "__tool__" + c.id === activeCategory) : null;
     const catLabel = toolCat ? `<a onclick="showCategory('${toolCat.id}');return false;">${escapeHtml(toolCat.name)}</a>` : (activeCategory === "Todos" ? `Nuestros productos` : `<a onclick="setCategory('${activeCategory}');return false;">${escapeHtml(activeCategory)}</a>`);
-    document.getElementById("breadcrumb").innerHTML = `<button onclick="showHome()" style="background:none;border:none;color:#e64500;font-size:15px;font-weight:700;cursor:pointer;padding:4px 0;margin-right:8px;">← Volver</button> <span style="color:#9ca3af;">›</span> ${catLabel} <span style="opacity:.4">›</span> <strong style="color:#374151;">${escapeHtml(p.name.substring(0,40))}${p.name.length>40?"…":""}</strong>`;
+    document.getElementById("breadcrumb").innerHTML = `<button onclick="showHome()" style="background:none;border:none;color:#ff4d1c;font-size:15px;font-weight:700;cursor:pointer;padding:4px 0;margin-right:8px;">← Volver</button> <span style="color:#9ca3af;">›</span> ${catLabel} <span style="opacity:.4">›</span> <strong style="color:#374151;">${escapeHtml(p.name.substring(0,40))}${p.name.length>40?"…":""}</strong>`;
 
     // Render detail page
     const gallery = p.gallery || [p.img];
@@ -959,13 +959,13 @@ function showDetail(id) {
             <div style="background:linear-gradient(135deg,#fff7ed,#ffedd5);border-radius:12px;padding:20px;margin-bottom:16px;border:2px solid #fed7aa;">
                 <span style="font-size:14px;color:#ea580c;font-weight:600;letter-spacing:.5px;display:block;margin-bottom:4px;">OFERTA ESPECIAL</span>
                 <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:6px;">
-                    <span style="font-size:36px;font-weight:800;color:#c2410c;letter-spacing:-1.5px;">${fmtGs(p.price)}</span>
+                    <span style="font-size:36px;font-weight:800;color:var(--acento-osc);letter-spacing:-1.5px;">${fmtGs(p.price)}</span>
                 </div>
                 ${p.oldPrice ? `<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
                     <span style="font-size:13px;color:#9ca3af;text-decoration:line-through;">Gs ${p.oldPrice.toLocaleString('es-PY')}</span>
-                    <span style="background:#dc2626;color:white;font-size:11px;padding:3px 8px;border-radius:4px;font-weight:700;">-${Math.round((1 - p.price / p.oldPrice) * 100)}% OFF</span>
+                    <span style="background:var(--grad-acento);color:white;box-shadow:var(--sombra-acento);font-size:11px;padding:3px 8px;border-radius:4px;font-weight:700;">-${Math.round((1 - p.price / p.oldPrice) * 100)}% OFF</span>
                 </div>` : ""}
-                <div style="font-size:13px;color:#9a3412;font-weight:600;">${p.sold ? "✅ " + escapeHtml(p.sold) + " vendidos" : "📦 Stock confirmado por WhatsApp"}</div>
+                <div style="font-size:13px;color:#15803d;font-weight:600;">${p.sold ? "✅ " + escapeHtml(p.sold) + " vendidos" : "📦 Stock confirmado por WhatsApp"}</div>
             </div>
 
             <!-- TÍTULO -->
@@ -1051,7 +1051,7 @@ function showDetail(id) {
             const stars = "★★★★★".slice(0, Math.round(rv.puntos || 4.5)) + "☆☆☆☆☆".slice(0, 5 - Math.round(rv.puntos || 4.5));
             let bodyHtml = rv.body.filter(s => !/veredicto/i.test(s.h || "") && !s.ul).map(s => (s.h ? "<h2>" + escapeHtml(s.h) + "</h2>" : "") + (s.p ? "<p>" + escapeHtml(s.p) + "</p>" : "")).join("");
             return '<div style="border:2px solid #e5e7eb;border-radius:12px;padding:22px 24px;margin-bottom:18px;">' +
-                '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;"><span style="font-size:12px;font-weight:700;color:#e64500;text-transform:uppercase;letter-spacing:.5px;">📝 Nuestra reseña</span></div>' +
+                '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;"><span style="font-size:12px;font-weight:700;color:#ff4d1c;text-transform:uppercase;letter-spacing:.5px;">📝 Nuestra reseña</span></div>' +
                 '<h2 style="font-size:19px;margin-bottom:4px;">' + escapeHtml(rv.title) + '</h2>' +
                 '<div style="color:#f59e0b;font-size:15px;margin-bottom:4px;">' + stars + ' <span style="color:#6b7280;font-size:13px;">' + (rv.puntos || 4.5).toFixed(1) + '/5 · probado por el equipo</span></div>' +
                 bodyHtml +
@@ -1060,7 +1060,7 @@ function showDetail(id) {
                     (pros.length ? '<div class="rv-box pros"><h4>👍 A favor</h4><ul>' + pros.map(x => '<li>' + escapeHtml(x) + '</li>').join("") + '</ul></div>' : '') +
                     (cons.length ? '<div class="rv-box cons"><h4>👎 En contra</h4><ul>' + cons.map(x => '<li>' + escapeHtml(x) + '</li>').join("") + '</ul></div>' : '') +
                 '</div>' : '') +
-                '<a href="#" onclick="showArticle(\'' + rv.id + '\');return false;" style="font-size:14px;font-weight:700;color:#e64500;">Leer la reseña completa →</a>' +
+                '<a href="#" onclick="showArticle(\'' + rv.id + '\');return false;" style="font-size:14px;font-weight:700;color:#ff4d1c;">Leer la reseña completa →</a>' +
             '</div>';
         }).join("");
     }
@@ -1069,15 +1069,15 @@ function showDetail(id) {
     const guias = ARTICLES.filter(x => x.prodId === p.id);
     const guiasHtml = guias.length ? `
             <div style="margin-bottom:24px;">
-                <h2 style="font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #e64500;display:inline-block;">🎓 Aprendé a usarlo</h2>
+                <h2 style="font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #ff4d1c;display:inline-block;">🎓 Aprendé a usarlo</h2>
                 <div style="display:grid;gap:12px;">
                 ${guias.map(function(g){
-                    return '<div onclick="showArticle(\'' + g.id + '\')" style="display:flex;gap:14px;align-items:center;border:2px solid #e5e7eb;border-radius:12px;padding:14px 16px;cursor:pointer;transition:border-color .2s;" onmouseover="this.style.borderColor=\'#e64500\'" onmouseout="this.style.borderColor=\'#e5e7eb\'">' +
+                    return '<div onclick="showArticle(\'' + g.id + '\')" style="display:flex;gap:14px;align-items:center;border:2px solid #e5e7eb;border-radius:12px;padding:14px 16px;cursor:pointer;transition:border-color .2s;" onmouseover="this.style.borderColor=\'#ff4d1c\'" onmouseout="this.style.borderColor=\'#e5e7eb\'">' +
                         '<img src="' + g.img + '" alt="" loading="lazy" style="width:84px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0;">' +
-                        '<div style="min-width:0;"><div style="font-size:11px;font-weight:700;color:#e64500;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;">📖 ' + escapeHtml(g.tag) + '</div>' +
+                        '<div style="min-width:0;"><div style="font-size:11px;font-weight:700;color:#ff4d1c;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;">📖 ' + escapeHtml(g.tag) + '</div>' +
                         '<div style="font-size:14.5px;font-weight:700;color:#1a1a1a;line-height:1.35;">' + escapeHtml(g.title) + '</div>' +
                         '<div style="font-size:13px;color:#6b7280;margin-top:3px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;">' + escapeHtml(g.teaser) + '</div></div>' +
-                        '<div style="color:#e64500;font-weight:800;flex-shrink:0;">→</div></div>';
+                        '<div style="color:#ff4d1c;font-weight:800;flex-shrink:0;">→</div></div>';
                 }).join("")}
                 </div>
                 <p style="font-size:13px;color:#9ca3af;margin-top:10px;">Investigación propia: funciones reales, menús, qué sí y qué no se puede hacer con este equipo.</p>
@@ -1091,7 +1091,7 @@ function showDetail(id) {
 
             <!-- DESCRIPCIÓN DEL PRODUCTO -->
             <div style="margin-bottom:24px;">
-                <h2 style="font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #e64500;display:inline-block;">📝 Descripción del Producto</h2>
+                <h2 style="font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #ff4d1c;display:inline-block;">📝 Descripción del Producto</h2>
                 ${p.desc ? `
                     <div style="line-height:1.85;font-size:15px;color:#374151;white-space:pre-wrap;">${escapeHtml(p.desc)}</div>
                 ` : `
@@ -1106,7 +1106,7 @@ function showDetail(id) {
             <!-- ESPECIFICACIONES TÉCNICAS -->
             ${p.specs && p.specs.length ? `
             <div style="margin-bottom:24px;">
-                <h2 style="font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #e64500;display:inline-block;">⚙️ Especificaciones Técnicas</h2>
+                <h2 style="font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #ff4d1c;display:inline-block;">⚙️ Especificaciones Técnicas</h2>
                 <table style="width:100%;border-collapse:collapse;font-size:14.5px;">
                     ${p.specs.map(function(s){return '<tr style="border-bottom:1px solid #f3f4f6;"><td style="padding:10px 12px;background:#fafafa;width:35%;font-weight:600;color:#6b7280;font-size:13px;word-break:break-word;overflow-wrap:anywhere;">'+escapeHtml(s[0])+'</td><td style="padding:10px 12px;font-weight:500;color:#374151;word-break:break-word;overflow-wrap:anywhere;">'+escapeHtml(s[1])+'</td></tr>';}).join("")}
                 </table>
@@ -1116,13 +1116,13 @@ function showDetail(id) {
 
             ${editorialHtml ? `
             <div style="margin-bottom:24px;">
-                <h2 style="font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #e64500;display:inline-block;">✍️ Reseña del equipo Market4.py</h2>
+                <h2 style="font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #ff4d1c;display:inline-block;">✍️ Reseña del equipo Market4.py</h2>
                 ${editorialHtml}
             </div>` : ''}
 
             <!-- RESEÑAS DE CLIENTES -->
             <div style="margin-bottom:8px;">
-                <h2 style="font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #e64500;display:inline-block;">⭐ Reseñas de Clientes</h2>
+                <h2 style="font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #ff4d1c;display:inline-block;">⭐ Reseñas de Clientes</h2>
                 <div style="display:flex;gap:24px;margin-bottom:24px;padding:20px;background:#f9fafb;border-radius:12px;">
                     <div style="text-align:center;min-width:120px;">
                         <div style="font-size:48px;font-weight:800;color:#ea580c;">4.8</div>
@@ -1159,8 +1159,8 @@ function showDetail(id) {
             <!-- PRODUCTOS RELACIONADOS -->
             ${p.related && p.related.length ? `
             <div style="margin-top:32px;padding-top:24px;border-top:2px solid #e5e7eb;">
-                <h2 style="font-size:20px;font-weight:700;color:#1a1a1a;margin-bottom:20px;padding-bottom:10px;border-bottom:3px solid #e64500;display:inline-block;">Productos relacionados</h2>
-                <div class="product-grid" id="relatedGrid">${p.related.map(function(rid){var rp=getProduct(rid);return rp?'<article class="card" onclick="showDetail('+rp.id+')"><span class="badge-cat">'+escapeHtml(rp.category)+'</span><img src="'+rp.img+'" alt="'+escapeHtml(rp.name)+'" loading="lazy"><h3>'+escapeHtml(rp.name)+'</h3><span style="font-size:20px;font-weight:800;color:#cc0000;margin-bottom:14px;letter-spacing:-.5px;display:block;">'+fmtGs(rp.price)+'</span></article>':''}).join("")}</div>
+                <h2 style="font-size:20px;font-weight:700;color:#1a1a1a;margin-bottom:20px;padding-bottom:10px;border-bottom:3px solid #ff4d1c;display:inline-block;">Productos relacionados</h2>
+                <div class="product-grid" id="relatedGrid">${p.related.map(function(rid){var rp=getProduct(rid);return rp?'<article class="card" onclick="showDetail('+rp.id+')"><span class="badge-cat">'+escapeHtml(rp.category)+'</span><img src="'+rp.img+'" alt="'+escapeHtml(rp.name)+'" loading="lazy"><h3>'+escapeHtml(rp.name)+'</h3><span style="font-size:20px;font-weight:800;color:var(--acento-osc);margin-bottom:14px;letter-spacing:-.5px;display:block;">'+fmtGs(rp.price)+'</span></article>':''}).join("")}</div>
             </div>` : ''}
         </div>
     </section>`;
@@ -1673,7 +1673,7 @@ function renderProducts() {
     // Page numbers
     for (let i = 1; i <= totalPages; i++) {
         if (i === currentPage) {
-            pagHtml += `<span style="padding:8px 14px;border-radius:8px;background:#cc0000;color:#fff;font-weight:700;font-size:14px;">${i}</span>`;
+            pagHtml += `<span style="padding:8px 14px;border-radius:8px;background:var(--acento-osc);color:#fff;font-weight:700;font-size:14px;">${i}</span>`;
         } else {
             pagHtml += `<button onclick="setPage(${i})" style="padding:8px 14px;border-radius:8px;border:1.5px solid #d1d5db;background:#fff;cursor:pointer;font-size:14px;">${i}</button>`;
         }
@@ -1773,7 +1773,7 @@ function showCompare() {
     var relSec = document.getElementById("relatedSection");
     if (relSec) { relSec.style.display = "none"; relSec.innerHTML = ''; }
     setActiveNav("navShop");
-    document.getElementById("breadcrumb").innerHTML = '<button onclick="showHome()" style="background:none;border:none;color:#e64500;font-size:15px;font-weight:700;cursor:pointer;padding:4px 0;margin-right:8px;">← Volver</button> <span style="color:#9ca3af;">›</span> <strong>Comparar productos</strong>';
+    document.getElementById("breadcrumb").innerHTML = '<button onclick="showHome()" style="background:none;border:none;color:#ff4d1c;font-size:15px;font-weight:700;cursor:pointer;padding:4px 0;margin-right:8px;">← Volver</button> <span style="color:#9ca3af;">›</span> <strong>Comparar productos</strong>';
     document.getElementById("comparePage").style.display = "";
     document.getElementById("comparePage").scrollTop = 0;
 
