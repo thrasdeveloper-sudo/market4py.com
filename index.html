@@ -2,6 +2,9 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Market4.py — Herramientas de diagnóstico OBD2 y electrónica automotriz en Paraguay</title>
     <meta name="description" content="Escáneres OBD2, herramientas de diagnóstico, programadores ECU y electrónica automotriz al mejor precio en Paraguay. Pedís por WhatsApp, envíos a todo el país.">
@@ -832,7 +835,7 @@ function showBlog(tag) {
 }
 
 function renderBlog() {
-    const tagOrder = ["Review", "Guía", "Análisis"];
+    const tagOrder = ["Análisis", "Review", "Guía"];
     const tags = ["Todos", ...tagOrder.filter(t => ARTICLES.some(a => a.tag === t)),
         ...new Set(ARTICLES.map(a => a.tag).filter(t => !tagOrder.includes(t)))];
     document.getElementById("blogFilters").innerHTML = tags.map(function(t){
@@ -1229,7 +1232,7 @@ const TOOL_CATS = [
 
 // ====== DATOS EDITORIALES: guías y reseñas (texto propio, fotos propias) ======
 const ARTICLES = [
-    { id:'obd2-guia', tag:'Guía', date:'2026-12-14', prodId:1, img:'img/p1/01-S94c85f27b4224c229e4ed67ba7700d227.webp',
+    { id:'obd2-guia', tag:'Análisis', date:'2026-12-14', prodId:1, img:'img/p1/01-S94c85f27b4224c229e4ed67ba7700d227.webp',
       title:'Qué es un escáner OBD2 y qué puede hacer realmente por tu auto',
       teaser:'Códigos de falla, datos en vivo, ABS y más: todo lo que un escáner OBD2 puede y no puede hacer, explicado sin tecnicismos.',
       body:[
@@ -1358,7 +1361,7 @@ const ARTICLES = [
         { h:'12. Antes de comprar: la combinación correcta y los errores clásicos', ul:['Este documento cubre la herramienta oficial completa; si tu compra es del paquete de software (SDP3 + XCOM + SOPS + Multi), recordá que el software viaja sin la interfaz física — hacé click en la ficha de la VCI-3 Full Chip en el catálogo para ver qué se entrega con cada variante','Elegí la variante correcta: SOPS 2019 (reparación y programación profunda de ECU), XCOM 2.54 (capa de comunicación sobre ECU reales, familias ECU3/CM1/TM22/AC3), SDP3 2.69 o 2.71, Scaniamulti2025.10 (base 2025.10) o las variantes combinadas SDP2.71 XCOM / SDP3 2.71 NEW — con tu VIN o número de ECU te confirmamos cuál es la tuya antes de pagar','Error clásico 1: comprar el software esperando que funcione sin interfaz — sin hardware no hay comunicación con el camión','Error clásico 2: mezclar versiones incompatibles de SDP3 y XCOM — verificá que la pareja de versiones sea la publicada','Error clásico 3: trabajar sin backup de la ECU antes de un flash — en motores de flota, un módulo brickeado es día de trabajo perdido','Para motores marinos e industriales la activación es distinta y la asesoramos aparte: mandanos por WhatsApp el modelo del camión o del motor y el año'] },
         { h:'13. Fuentes y honestidad', p:'Esta exposición se armó cruzando: el manual de instrucciones de usuario de SDP3 (procedimiento de conexión, verificación SOPS, opciones de trabajo, stored operational data), el registro oficial de cambios de versiones (2.57 → 2.73, de donde salen los wizards y rutas de la sección 8) y reportes de técnicos de la comunidad. Donde hay diferencia entre fuentes lo decimos; lo no verificado queda marcado como tal. ¿Tu camión es una serie o ECU particular (EMS2? EMS10? con GMS3)? Consultanos por WhatsApp con el modelo y te confirmamos compatibilidad y qué funciones vas a poder usar antes de que compres.' }
       ] },
-    { id:'obd2-camiones', tag:'Guía', date:'2026-12-14', prodId:11, img:'img/p11/01-Sa8e694b8cb3a48a1aba013fe074edcbbQ.webp',
+    { id:'obd2-camiones', tag:'Análisis', date:'2026-12-14', prodId:11, img:'img/p11/01-Sa8e694b8cb3a48a1aba013fe074edcbbQ.webp',
       title:'OBD2 en camiones y autobuses: por qué el conector del auto no alcanza',
       teaser:'J1939, J1962, 24V, seis conectores distintos: our guía para elegir herramienta de diagnóstico pesada.',
       body:[
@@ -1366,7 +1369,7 @@ const ARTICLES = [
         { h:'Qué mirar antes de comprar', ul:['Compatibilidad J1939 y cobertura de la marca de tus camiones','Protector de voltaje 24V→12V o interface nativa 24V (ver nuestro adaptador AUTOOL)','Software por licencia (SDP3, PT, INPA...) vs todo-en-uno (VCI-3)'] },
         { h:'Our experiencia', p:'La VCI-3 Full Chip es la opción "llave en mano" para flotas mixtas: trae los softwares más pedidos (SDP3, PDD, etc.) y funciona por WiFi+USB. Si la flota es 100% Volvo, el VOCOM 2 con PT es más profundo pero más caro de mantener.' }
       ] },
-    { id:'ecu-tuning', tag:'Guía', date:'2026-12-14', prodId:10, img:'img/p10/01-S247b569a8b5d4493bd42bc34b3a7b58d9.webp',
+    { id:'ecu-tuning', tag:'Análisis', date:'2026-12-14', prodId:10, img:'img/p10/01-S247b569a8b5d4493bd42bc34b3a7b58d9.webp',
       title:'Chip tuning sin locura: qué se puede y qué no se debe reprogramar en una ECU',
       teaser:'Stage 1, DPF off, limp mode borrado: our regla de oro para usar programadores ECU sin arruinar trabajos ni motores.',
       body:[
@@ -1518,7 +1521,7 @@ const ARTICLES = [
         { h:'Trucos de uso que marcan diferencia', ul:['La distancia focal es de 4 a 10 cm: más cerca de la lente = imagen borrosa; buscá el punto nítido moviendo despacio','El espejo lateral te deja ver 90° sin doblar la sonda: ideal para cámaras y cavidades','Los 8 LED tienen brillo ajustable: en superficies aceitosas, bajalo y evitá el reflejo cegador','Guardá la foto de cada hallazgo: es tu evidencia al pedir rebaja'] },
         { h:'Límites', ul:['No es para inspección subterránea ni productos químicos: IP67 es inmersión breve, no uso permanente','La luz LED no atraviesa líquidos: para fondo de tanque se necesita luz externa o vaciar antes','Lente fija de 8 mm: sin articulación, para esquinas cerradas se usa el espejo lateral'] }
       ] },
-    { id:'inmovilizadores', tag:'Guía', date:'2026-12-14', prodId:15, img:'img/p15/01-S4b4ecce60770457389f55a6c42edacbdR.webp',
+    { id:'inmovilizadores', tag:'Análisis', date:'2026-12-14', prodId:15, img:'img/p15/01-S4b4ecce60770457389f55a6c42edacbdR.webp',
       title:'Inmovilizadores: cómo detectar la llave defectuosa sin cambiar medio auto',
       teaser:'El antirrobo que no deja arrancar: our método de diagnóstico con anillo detector y bobina de inducción.',
       body:[
