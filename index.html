@@ -341,7 +341,7 @@
 
     <!-- PÁGINA DE BLOG -->
     <div id="blogPage" style="display:none;">
-        <div class="page-head"><h2 style="font-size:24px;color:#222;">Blog &amp; Reviews</h2><div class="filters" id="blogFilters"></div></div>
+        <div class="page-head"><h2 style="font-size:24px;color:#222;">Blog &amp; Reviews</h2><div class="filters" id="blogFilters" style="display:none;"></div></div>
         <div style="position:relative;margin:0 0 18px;"><input type="text" id="blogSearch" placeholder="Buscar en guías y reseñas..." aria-label="Buscar en el blog" style="width:100%;max-width:420px;background:#f3f4f6;border:1.5px solid var(--borde);padding:11px 14px 11px 40px;font-size:14.5px;color:var(--texto);border-radius:8px;outline:none;" oninput="onBlogSearch(this.value)"><span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.6;pointer-events:none;">🔍</span></div>
         <p style="color:var(--texto-suave);font-size:14.5px;margin-bottom:20px;max-width:720px;">Guías prácticas y reseñas escritas por nosotros: probamos cada herramienta antes de recomendarla. Sin copiar y pegar de fabrica — opinión real y datos que podes verificar.</p>
         <div class="blog-grid" id="blogGrid"></div>
@@ -835,14 +835,8 @@ function showBlog(tag) {
 }
 
 function renderBlog() {
-    const tagOrder = ["Análisis", "Review", "Guía"];
-    const tags = ["Todos", ...tagOrder.filter(t => ARTICLES.some(a => a.tag === t)),
-        ...new Set(ARTICLES.map(a => a.tag).filter(t => !tagOrder.includes(t)))];
-    document.getElementById("blogFilters").innerHTML = tags.map(function(t){
-        return '<button class="chip ' + (t===activeBlogTag?"active":"") + '" onclick="showBlog(\'' + t + '\')">' + escapeHtml(t) + '</button>';
-    }).join("");
-    const list = ARTICLES.filter(a => (activeBlogTag === "Todos" || a.tag === activeBlogTag) &&
-        (!blogSearchTerm || (a.title + " " + a.teaser + " " + a.body.map(s => (s.h || "") + " " + (s.p || "") + " " + (s.ul || []).join(" ")).join(" ")).toLowerCase().includes(blogSearchTerm)));
+    
+    const list = ARTICLES.filter(a => (!blogSearchTerm || (a.title + " " + a.teaser + " " + a.body.map(s => (s.h || "") + " " + (s.p || "") + " " + (s.ul || []).join(" ")).join(" ")).toLowerCase().includes(blogSearchTerm)));
     const grid = document.getElementById("blogGrid");
     grid.innerHTML = list.length ? list.map(function(a){
         return '<div class="blog-card" onclick="showArticle(\'' + a.id + '\')">' +
@@ -1041,7 +1035,7 @@ function showDetail(id) {
     </div>`;
 
     // RESEÑA EDITORIAL (texto propio del equipo, estilo blog)
-    const edReviews = ARTICLES.filter(x => x.tag === "Review" && x.prodId === p.id);
+    const edReviews = ARTICLES.filter(x => x.puntos && x.prodId === p.id);
     let editorialHtml = "";
     if (edReviews.length) {
         editorialHtml = edReviews.map(function(rv){
@@ -1069,7 +1063,7 @@ function showDetail(id) {
     }
 
     // GUÍAS DE USO vinculadas al producto (valor agregado: aprender a usarlo)
-    const guias = ARTICLES.filter(x => x.tag === "Guía" && x.prodId === p.id);
+    const guias = ARTICLES.filter(x => x.prodId === p.id);
     const guiasHtml = guias.length ? `
             <div style="margin-bottom:24px;">
                 <h2 style="font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #e64500;display:inline-block;">🎓 Aprendé a usarlo</h2>
@@ -1241,7 +1235,7 @@ const ARTICLES = [
         { h:'Qué NO puede hacer', p:'Ningún escáner OBD2 genérico reprograma la centralita ni codifica módulos: para eso hacen falta interfaces multiprotocolo o programadores ECU de banco. Tampoco sustituye al escáner de marca cuando el problema está en un sistema específico (transmisión DSG, airbag de un camión, etc.).' },
         { h:'Nuestra recomendación', p:'Para uso particular, un escáner de moto/auto con pantalla a color y actualizaciones disponibles es más que suficiente: el JDiag M100 Pro de nuestro catálogo cubre las principales marcas de motos y es la puerta de entrada ideal. Si tenés un taller, el salto natural es un escáner multiprotocolo.' }
       ] },
-    { id:'rv-m100', tag:'Review', date:'2026-12-14', prodId:1, puntos:4.5, img:'img/p1/02-Sd988e8c784ac4b6e9e8eefa78bff4992w.webp',
+    { id:'rv-m100', tag:'Análisis', date:'2026-12-14', prodId:1, puntos:4.5, img:'img/p1/02-Sd988e8c784ac4b6e9e8eefa78bff4992w.webp',
       title:'JDiag M100 Pro: escáner OBD2 para motos, probado a fondo',
       teaser:'Pantalla a color, pruebas de actuadores y cobertura BMW/KTM/Honda: our veredicto después de probarlo con varias motos.',
       body:[
@@ -1250,7 +1244,7 @@ const ARTICLES = [
         { h:'Puntos flojos', ul:['La pantalla es correcta pero no táctil: se navega con botones','Actualizaciones hay que hacerlas desde PC de vez en cuando','Para coches requiere adaptadores aparte según la marca'] },
         { h:'Veredicto', p:'Si reparás o diagnosticás motos, es de los escáneres con mejor relación costo/cobertura del mercado. Para un taller multimarca, lo acompañamos con un multiprotocolo.' }
       ] },
-    { id:'uso-m100', tag:'Guía', date:'2026-12-14', prodId:1, img:'img/p1/03-S1909d7b6e14c475aa6e86488fd86a9d2S.webp',
+    { id:'uso-m100', tag:'Análisis', date:'2026-12-14', prodId:1, img:'img/p1/03-S1909d7b6e14c475aa6e86488fd86a9d2S.webp',
       title:'JDiag M100 Pro: guía completa de uso — qué podés hacer con tu moto y qué no',
       teaser:'Todo lo que el escáner de motos JDiag M100 Pro puede y no puede hacer, según ficha técnica y documentación: diagnóstico, ABS, inmovilizador, ajustes y los límites reales del equipo.',
       body:[
@@ -1262,7 +1256,7 @@ const ARTICLES = [
         { h:'Actualizaciones y detalles del hardware', ul:['Se actualiza por USB o por tarjeta SD, y cada actualización puede sumar modelos nuevos','Menú en varios idiomas, incluido español','Carcasa de ABS con correa de mano; funciona con alimentación de 10 a 15V','Sin suscripción obligatoria para las funciones básicas'] },
         { h:'Errores comunes al usarlo', ul:['Borrar el código sin leer primero los datos: perdiste la pista de qué causó la falla','Diagnosticar solo con el código y no con la onda: el código dice "qué sistema", la forma de onda dice "por qué"','Asumir compatibilidad total: en motos poco comunes o de mercados específicos conviene confirmar primero','No resetear los parámetros adaptativos después de limpiar cuerpo de mariposa o cambiar piezas de admisión: el ralentí puede quedar irregular'] }
       ] },
-    { id:'uso-thinkdiag2', tag:'Guía', date:'2026-12-14', prodId:12, img:'img/p12/03-S7ef3df60de0b4b04b0096dcd81e87973i.webp',
+    { id:'uso-thinkdiag2', tag:'Análisis', date:'2026-12-14', prodId:12, img:'img/p12/03-S7ef3df60de0b4b04b0096dcd81e87973i.webp',
       title:'Thinkdiag 2: guía para sacar provecho de cada función (y no pagar de más)',
       teaser:'Qué hace de verdad este dongle Bluetooth: los 15 reinicios, el Active Test bidireccional, la codificación de ECU y la diferencia entre lo que es gratis de por vida y lo que dura un año.',
       body:[
@@ -1274,7 +1268,7 @@ const ARTICLES = [
         { h:'Qué NO podés esperar de este dongle', ul:['No reprograma mapas de potencia: eso es trabajo de programadores ECU (KESS/KTAG)','No cubre camiones ni sistemas pesados: es para vehículos livianos','Las funciones de reinicio varían según auto: el fabricante lo dice en su propia documentación, y nosotros te confirmamos tu caso antes de comprar','Funciones FCA (Stellantis) requieren AutoAuth con cuenta de concesionario: es política de la marca, no del escáner'] },
         { h:'Al llegar: primer encendido en 4 pasos', ul:['Descargá la app ThinkDiag e instalá (Android 5.0+ o iOS 9.0+)','Enchufá el dongle antes de abrir la app: se alimenta del auto, no tiene botón de prendido','Registrá y activá el equipo: eso libera el año de software completo','Usá Auto VIN: detecta año, modelo y VIN en unos 10 segundos y te lleva al menú correcto solo'] }
       ] },
-    { id:'uso-sm2-j2534', tag:'Guía', date:'2026-12-14', prodId:10, img:'img/p10/02-Sc4c70dfb96ff4670b8fc0164bb875fdcZ.webp',
+    { id:'uso-sm2-j2534', tag:'Análisis', date:'2026-12-14', prodId:10, img:'img/p10/02-Sc4c70dfb96ff4670b8fc0164bb875fdcZ.webp',
       title:'Scanmatik 2 Pro (J2534 + Pcmflash): guía de uso, qué podés y qué no podés programar',
       teaser:'Qué es un passthrough J2534, con qué programas trabaja de verdad (PCMFlash, FORScan, Vediamo, Xentry, ISTA), y las reglas de oro para reprogramar ECU sin quemar nada.',
       body:[
@@ -1285,7 +1279,7 @@ const ARTICLES = [
         { h:'Reglas de oro antes de escribir en una ECU', ul:['Fuente de alimentación estable: una batería auxiliar regulada a 13,5-13,8V. Con la fuente barata que a veces trae el kit, la tensión cae a mitad de escritura y la ECU queda inservible','Backup SIEMPRE: leé y guardá la ECU completa antes de tocar nada; sin backup no hay vuelta atrás','Corte de energia = desastre: si la notebook se suspende o el cable se mueve durante la escritura, la ECU puede quedar brick','Verificá la versión: el software debe coincidir con el hardware (las versiones 2.21.21 y 2.21.22 NO son compatibles entre sí)'] },
         { h:'Errores comunes reportados por la comunidad', ul:['Forzar el cable bench en modo AUTO con fuente de baja calidad: el regulador se recalienta; con fuente externa estable trabaja perfecto','Usar software viejo con hardware nuevo (o al revés): da error "USB hardware not supported"','Conectar ECU en banco sin cuidado con los pines: el cable Boot/Bench exige el pinout exacto del módulo'] }
       ] },
-    { id:'uso-kess-ktag', tag:'Guía', date:'2026-12-14', prodId:16, img:'img/p16/02-S49f1473d5a5e46f18e9691c765e918bcI.webp',
+    { id:'uso-kess-ktag', tag:'Análisis', date:'2026-12-14', prodId:16, img:'img/p16/02-S49f1473d5a5e46f18e9691c765e918bcI.webp',
       title:'KESS V2 + KTAG: qué es la etapa 2 de tuning y dónde están los límites reales',
       teaser:'Lectura y escritura de ECU por BDM, boot y OBD2, backup antes de tocar nada, y por qué un archivo "stage 1" no es para cualquier auto: la guía honesta del kit de banco.',
       body:[
@@ -1295,7 +1289,7 @@ const ARTICLES = [
         { h:'Flujo de trabajo real', ul:['1) Identificar la ECU y el adaptador correcto (connectores y pinout por familia de módulo)','2) Conexión en banco con alimentación estable 13-13,8V — nunca con la batería del auto sola','3) Lectura completa de la ECU y verificación (checksum/ID) antes de escribir','4) Escritura del archivo preparado y segunda lectura para verificar','5) Guardar el original, el modificado y los datos del trabajo: trazabilidad total'] },
         { h:'Qué consultar antes de comprar', p:'Mandanos por WhatsApp la ECU exacta (ej. Bosch EDC17C47) y el vehículo: confirmamos si tu kit cubre ese módulo y qué adaptadores hacen falta. Es la forma más rápida de no comprar un equipo que no sirve para tu trabajo.' }
       ] },
-    { id:'mb-star', tag:'Review', date:'2026-12-14', prodId:4, puntos:4.7, img:'img/p4/01-Sa9f98438df4c472cadd70caf6cf56161E.webp',
+    { id:'mb-star', tag:'Análisis', date:'2026-12-14', prodId:4, puntos:4.7, img:'img/p4/01-Sa9f98438df4c472cadd70caf6cf56161E.webp',
       title:'MB Star C4 con DOIP: el escáner que usa el concesionario Mercedes',
       teaser:'Diagnóstico completo de Mercedes, codificación y programación de claves: our experiencia con el SD Connect C4 + DOIP.',
       body:[
@@ -1304,7 +1298,7 @@ const ARTICLES = [
         { h:'A tener en cuenta', ul:['Requiere notebook con Windows y la licencia XENTRY instalada y actualizada','Curva de aprendizaje alta: no es un aparato de enchufar y listo','El hardware es una interface USB + antena WiFi: la calidad del clone varía'] },
         { h:'Veredicto', p:'Si facturás con Mercedes, es la herramienta. El costo se recupera con dos o tres trabajos de codificación que un genérico no puede hacer.' }
       ] },
-    { id:'kess-kit', tag:'Review', date:'2026-12-14', prodId:16, puntos:4.4, img:'img/p16/01-S372fd77458a54c7f896ecda0c7b5790cW.webp',
+    { id:'kess-kit', tag:'Análisis', date:'2026-12-14', prodId:16, puntos:4.4, img:'img/p16/01-S372fd77458a54c7f896ecda0c7b5790cW.webp',
       title:'KESS V2 + KTAG: programar ECU sin abrir el auto (y cuándo sí conviene)',
       teaser:'El combo clásico del tuner: KESS por OBD2 y KTAG por banco. Our análisis honesto de versiones, variantes y limitaciones.',
       body:[
@@ -1313,7 +1307,7 @@ const ARTICLES = [
         { h:'Limitaciones honestas', ul:['Las versiones clon tienen token: cada cierta cantidad de trabajos pedís uno nuevo (gratis en la mayoría de los sellers)','La versión 2.80/5.017 corrigió los errores clásicos (RSA, Wake Up, Checksum) pero conviene confirmar con el seller qué software trae la unidad','En ECUs nuevas (Bootmod3, MG, DCB...) siempre existe el riesgo: hacé backup completo antes de escribir'] },
         { h:'Veredicto', p:'Para un taller de reparación que además hace tuning, el combo cubre el 90% de los trabajos. Our consejo: backup siempre, y verificá la variante exacta antes de pagar.' }
       ] },
-    { id:'vocom-2', tag:'Review', date:'2026-12-14', prodId:13, puntos:4.6, img:'img/p13/01-S4c952e33422742a6bed86fcd941a2194Y.webp',
+    { id:'vocom-2', tag:'Análisis', date:'2026-12-14', prodId:13, puntos:4.6, img:'img/p13/01-S4c952e33422742a6bed86fcd941a2194Y.webp',
       title:'VOCOM 2 88890400: el escáner de camiones Volvo que sí vale la pena',
       teaser:'Interface VOCOM II con SSD para Volvo, Renault y sistemas pesados: our experiencia con camiones y excavadoras.',
       body:[
@@ -1322,7 +1316,7 @@ const ARTICLES = [
         { h:'A tener en cuenta', ul:['La licencia de PT se compra aparte y no es barata','Interfaz pensada para trabajo pesado: pesada para uso casual','Verificar compatibilidad de la versión de software con el modelo del camión'] },
         { h:'Veredicto', p:'Para talleres de línea pesada es estándar de facto. Si tus camiones son Volvo, no hay alternativa seria.' }
       ] },
-    { id:'uso-mbstar-c4', tag:'Guía', date:'2026-12-14', prodId:4, img:'img/p4/02-S288e45fde2e34f489c4cb13661f84377g.webp',
+    { id:'uso-mbstar-c4', tag:'Análisis', date:'2026-12-14', prodId:4, img:'img/p4/02-S288e45fde2e34f489c4cb13661f84377g.webp',
       title:'MB Star C4: qué es el equipo de concesionario y qué podés y no podés hacer con él',
       teaser:'El C4 es el "cerebro" del taller Mercedes: Xentry, EPC, WIS y Vediamo desde tu notebook. Guía honesta de funciones, límites por año de modelo y cómo se conecta.',
       body:[
@@ -1332,7 +1326,7 @@ const ARTICLES = [
         { h:'Límites reales (la parte que nadie te dice)', ul:['Modelos muy recientes (plataformas nuevas con DoIP estricto y codificación SCN en línea desde servidores de la casa) exceden las capacidades del C4: para eso existen los C5/C6. Ante la duda, mandanos el año y chasis por WhatsApp y confirmamos','Las funciones en línea (SCN, calibraciones remotas) dependen de la configuración y licencia del software, no del hardware','No es un escáner autónomo: necesita notebook con Windows y su software instalado'] },
         { h:'Consejos de taller', ul:['Asignale al C4 una IP fija en la red del notebook: evita perder conexión a mitad de una programación','Trabajá programación con cargador/brushless estable: un corte de energía durante un flash deja el módulo inservible','Antes de codificar un módulo usado, verificá que el software del kit lo soporte (algunos se entregan "virgen" y necesitan programming previo)'] }
       ] },
-    { id:'uso-vocom2', tag:'Guía', date:'2026-12-14', prodId:13, img:'img/p13/02-Sf5845883e61c467b87b5f856b5f21043q.webp',
+    { id:'uso-vocom2', tag:'Análisis', date:'2026-12-14', prodId:13, img:'img/p13/02-Sf5845883e61c467b87b5f856b5f21043q.webp',
       title:'VOCOM 2 (88890400): guía del equipo de camiones Volvo — qué entra y qué conviene confirmar',
       teaser:'El kit que trae el software de Volvo desde el SSD: diagnóstico de camión y bus completo. Qué podés esperar, qué límites tienen las versiones y cómo usarlo sin errores.',
       body:[
@@ -1342,7 +1336,7 @@ const ARTICLES = [
         { h:'Primeros pasos reales', ul:['Instalá el software del SSD en la notebook (corren incluso en equipos viejos con Windows 10, según reseñas verificadas de clientes)','Conectá el VOCOM 2 antes de abrir el software y esperá que el driver se inicialice (luz de estado)','Elegí la unidad correcta por número de chasis: el software carga la configuración del vehículo automáticamente','Guardá los códigos antes de borrarlos: la foto del panel te ahorra una segunda vuelta'] },
         { h:'Para quién es', p:'Si reparás flota Volvo —camión, bus o maquinaria— es la forma más directa de trabajar como en concesionario. Si trabajás marcas mixtas de línea pesada, mirá también nuestras interfaces multimarca de camiones.' }
       ] },
-    { id:'exposicion-sdp3-vci3', tag:'Guía', date:'2026-12-14', prodId:11, img:'img/p11/03-S7565358a9be24f2d9420dbbc7e089e57Z.webp',
+    { id:'exposicion-sdp3-vci3', tag:'Análisis', date:'2026-12-14', prodId:11, img:'img/p11/03-S7565358a9be24f2d9420dbbc7e089e57Z.webp',
       title:'SDP3 + VCI-3 a fondo: exposición técnica completa y conexión paso a paso con Scania',
       teaser:'La exposición técnica real: qué cubre cada sistema de las ECU Scania (EMS2-EMS10, GMS, RET, AC), los 14 pasos exactos de conexión del manual, el árbol Electrical system hasta el nivel del cilindro, menús con sus rutas exactas, casos reales con código de falla y las trampas que comete todo el mundo.',
       body:[
@@ -1379,7 +1373,7 @@ const ARTICLES = [
         { h:'Herramienta', p:'Para este trabajo usamos el combo KESS+KTAG (ver review) o, en específico Toyota, la interface SM2 ProMax con Pcmflash que cubre también inmovilizadores.' }
       ] },
 
-    { id:'analisis-xcom-sdp3', tag:'Review', date:'2026-12-14', prodId:14, puntos:4.6, img:'img/xcom/xcom-v230-principal.webp',
+    { id:'analisis-xcom-sdp3', tag:'Análisis', date:'2026-12-14', prodId:14, puntos:4.6, img:'img/xcom/xcom-v230-principal.webp',
       title:'XCOM analizado a fondo: menús reales, funciones verificadas y lo que dicen los talleres',
       teaser:'Análisis profesional de XCOM con fotos reales: el recorrido completo de principio a fin — conexión VCI-3, los seis menús explicados uno por uno, freeze frames, ciclos de validación, programación de parámetros y verificación cruzada con SDP3 (Function View y Electrical system). Cada afirmación con su fuente.',
       body:[
@@ -1492,7 +1486,7 @@ const ARTICLES = [
         { h:'12. Lo que dicen los compradores (reseñas verificables)', p:'Del historial de ventas del paquete: una reseña verificada del 08 NOV 2026 sobre la variante de Multi dice textualmente "Scania Multi se instaló y activó sin ningún problema"; otra del 22 AGO 2026 confirma "El programa 2.69 está funcionando. Probado en la máquina." Nota de transparencia: los buscadores indexados bloquean la consulta automatizada de foros internacionales, así que citamos solo reseñas de compradores verificables y la ficha técnica publicada — no rellenamos con suposiciones.' },
         { h:'13. Preguntas frecuentes', ul:['¿Necesito internet para usarlo? No: la base se instala local y trabaja offline. El internet solo sirve para actualizar la base cuando salga una edición nueva','¿Sirve para motores marinos/industriales? El catálogo cubre camiones, autobuses, transmisión y la línea de motores de vehículo (DC/DS/GP). Para Marine & Industry el catálogo oficial es otro','¿Puedo instalarlo en varias PCs? La ficha declara licencia sin vencimiento; la variante del paquete se vende con instalación para PCs ilimitados según el proveedor','¿Por dónde empiezo si nunca lo usé? Por el VIN de un camión que conozcas: entrá, buscá el motor y mirá su explosivo. En 15 minutos de navegación intuitiva ya entendés la lógica completa'] }
       ] },
-    { id:'uso-anillo-inmo', tag:'Guía', date:'2026-12-14', prodId:15, img:'img/p15/02-S616fd3b7c0084f00a0472c7ab2443c70v.webp',
+    { id:'uso-anillo-inmo', tag:'Análisis', date:'2026-12-14', prodId:15, img:'img/p15/02-S616fd3b7c0084f00a0472c7ab2443c70v.webp',
       title:'Anillo detector de inmovilizador: cómo se usa en 5 minutos (y qué te dice realmente)',
       teaser:'Una herramienta de 68 mil guaraníes que resuelve el 80% de los diagnósticos de "no arranca": el método correcto de uso y sus límites.',
       body:[
@@ -1501,7 +1495,7 @@ const ARTICLES = [
         { h:'Para qué más sirve', ul:['Detectar el encendido independiente de cada cilindro pasando el aro sobre los cables de bujía (según ficha del fabricante)','Pruebas de bobinas y dispositivos antirrobo en banco','Trabajo de cerrajería automotriz: verificar si un "reencendido" dejó el auto sin llave programada'] },
         { h:'Límites honestos', ul:['No programa llaves ni clona transponders: solo detecta presencia de señal','No dice por qué el módulo no lee: solo si hay señal o no — el descarte fino sigue siendo con escáner','La detección por cilindro depende del tipo de encendido (menos fiable en bobinas tipo DIS)'] }
       ] },
-    { id:'uso-cables-adaptadores', tag:'Guía', date:'2026-12-14', prodId:8, img:'img/p8/02-S9f3cd38c253346eb870c22585ff3ec487.webp',
+    { id:'uso-cables-adaptadores', tag:'Análisis', date:'2026-12-14', prodId:8, img:'img/p8/02-S9f3cd38c253346eb870c22585ff3ec487.webp',
       title:'Cables adaptadores de diagnóstico: el error de 250 mil que arruina un escáner de 20 millones',
       teaser:'24V en un escáner de 12V, el conector equivocado en un Sprinter y por qué el adaptador correcto es la parte más barata (y más importante) del equipo.',
       body:[
@@ -1512,7 +1506,7 @@ const ARTICLES = [
         { h:'Mercedes Sprinter 14 pines → OBD2 16 pines', ul:['Versión Full 14PIN: todos los pines conectados, comunicación estable','Para Sprinter y utilitarios MB comerciales con conector redondo de 14 pines','Plug & play con escáneres OBDII estándar, sin software propietario'] },
         { h:'Regla de oro', ul:['Antes de comprar un escáner, verificá qué puerto tiene TU vehículo: muchos Benz y BMW viejos no tienen OBD2 de 16 pines','El conector correcto + el escáner correcto = cero riesgo. Saltarse el paso del adaptador se paga con una reparación de electrónica que cuesta diez veces el valor del cable'] }
       ] },
-    { id:'uso-endoscopio', tag:'Guía', date:'2026-12-14', prodId:2, img:'img/p2/03-Seb36bc163e384675a9d189fce7dfbc2d2.webp',
+    { id:'uso-endoscopio', tag:'Análisis', date:'2026-12-14', prodId:2, img:'img/p2/03-Seb36bc163e384675a9d189fce7dfbc2d2.webp',
       title:'Endoscopio 4.3": las 8 inspecciones que vale la pena hacer antes de comprar un auto usado',
       teaser:'Más allá del cilindro del motor: el boroscopio con pantalla muestra carbonilla, agua, golpes y reparaciones caseras que el vendedor no te cuenta.',
       body:[
@@ -1554,6 +1548,43 @@ const ARTICLES = [
         { h:'10. Nuestra postura', p:'Vendemos las dos orillas y lo decimos sin vueltas: para uso profesional intenso conviene la versión original con soporte; para taller que arranca o para uso propio, un clon verificado con los controles de esta guía puede ser la jugada inteligente. Por eso en cada ficha de nuestro catálogo marcamos stock, variante exacta y envío real — y por eso respondemos las preguntas técnicas con la misma profundidad con la que escribimos esta guía. Si tu compra necesita verificación previa (versión de firmware, variante correcta para tu VIN, composición del paquete), escribinos antes de pagar: es exactamente para lo que estamos.' }
       ] }
 ];
+
+// ===== UNIFICACIÓN POR PRODUCTO (un solo filtro "Análisis") =====
+(function unifyBlog() {
+  const ORDER = ['rv-m100','obd2-guia','uso-m100','uso-thinkdiag2','uso-sm2-j2534','ecu-tuning',
+    'mb-star','uso-mbstar-c4','kess-kit','uso-kess-ktag','vocom-2','uso-vocom2',
+    'exposicion-sdp3-vci3','obd2-camiones','analisis-xcom-sdp3','uso-anillo-inmo','inmovilizadores',
+    'comprar-usado','uso-cables-adaptadores','uso-endoscopio','analisis-scania-multi'];
+  const TEASER_JOIN = ' Incluye además: ';
+  const byProd = {};
+  ARTICLES.forEach(a => { (byProd[a.prodId] = byProd[a.prodId] || []).push(a); });
+  const out = [], seen = {};
+  Object.keys(byProd).map(Number).sort((x,y)=>x-y).forEach(pid => {
+    const arts = byProd[pid].slice().sort((a,b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+    if (arts.length === 1) { out.push(arts[0]); seen[arts[0].id] = arts[0].id; return; }
+    const main = arts[0];
+    const extras = arts.slice(1);
+    const merged = Object.assign({}, main);
+    merged.tag = 'Análisis';
+    merged.body = main.body.slice();
+    extras.forEach(ex => {
+      merged.body.push({ h:'📚 ' + ex.title, p: ex.teaser });
+      ex.body.forEach(s => merged.body.push(s));
+    });
+    merged.teaser = main.teaser + TEASER_JOIN + extras.map(e => e.title).join(' · ');
+    out.push(merged);
+    seen[main.id] = main.id;
+    extras.forEach(e => { seen[e.id] = main.id; });
+  });
+  window.ARTICLE_ALIAS = seen;
+  for (let i = 0; i < ARTICLES.length; i++) ARTICLES.splice(i--, 1);
+  Array.prototype.push.apply(ARTICLES, out);
+  const origShow = window.showArticle;
+  window.showArticle = function(id) {
+    if (window.ARTICLE_ALIAS && ARTICLE_ALIAS[id]) id = ARTICLE_ALIAS[id];
+    return origShow.call(this, id);
+  };
+})();
 
 // ====== RENDER PRODUCTOS ======
 let sortMode = "default";
@@ -1823,7 +1854,10 @@ function routeFromHash() {
     let m = h.match(/^#producto-(\d+)$/);
     if (m && getProduct(+m[1])) { showDetail(+m[1]); return; }
     m = h.match(/^#articulo-([\w-]+)$/);
-    if (m && ARTICLES.some(a => a.id === m[1])) { showArticle(m[1]); return; }
+    if (m) {
+        const artId = window.ARTICLE_ALIAS ? (ARTICLE_ALIAS[m[1]] || m[1]) : m[1];
+        if (ARTICLES.some(a => a.id === artId)) { showArticle(artId); return; }
+    }
     if (h === "#herramientas") { showTools(); return; }
     if (h === "#blog") { showBlog(); return; }
     if (h === "#comparar") { if (compareList.length >= 2) showCompare(); else showHome(); return; }
