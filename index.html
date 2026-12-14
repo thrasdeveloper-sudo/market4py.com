@@ -124,6 +124,62 @@
         .tab-content.active { display:block; }
 
         @media (max-width:900px){ .aliexpress-layout{grid-template-columns:1fr;} .ali-main-image{aspect-ratio:4/3;} }
+
+        /* ===== NAV PRINCIPAL (Tienda / Herramientas / Blog) ===== */
+        .main-nav { background:var(--blanco); border-top:1px solid var(--borde); position:sticky; top:0; z-index:49; box-shadow:0 2px 8px rgba(0,0,0,.04); }
+        .main-nav-inner { max-width:1240px; margin:auto; display:flex; gap:6px; padding:0 16px; overflow-x:auto; }
+        .nav-link { padding:13px 18px; font-size:14.5px; font-weight:600; color:var(--texto-suave); border-bottom:3px solid transparent; white-space:nowrap; cursor:pointer; transition:.15s; }
+        .nav-link:hover { color:var(--negro); }
+        .nav-link.active { color:var(--rojo); border-bottom-color:var(--rojo); }
+
+        /* ===== HERRAMIENTAS POR CATEGORÍA ===== */
+        .tool-cats { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+        @media (max-width:900px){ .tool-cats{grid-template-columns:repeat(2,1fr);} }
+        @media (max-width:600px){ .tool-cats{grid-template-columns:1fr;} }
+        .tool-cat { background:var(--blanco); border-radius:12px; padding:22px; box-shadow:0 2px 6px rgba(0,0,0,.05); border:1.5px solid transparent; transition:.2s; cursor:pointer; }
+        .tool-cat:hover { transform:translateY(-4px); box-shadow:0 12px 24px rgba(0,0,0,.12); border-color:#eee; }
+        .tool-cat .tc-icon { font-size:34px; margin-bottom:10px; display:block; }
+        .tool-cat h3 { font-size:16.5px; color:var(--negro); margin-bottom:6px; }
+        .tool-cat p { font-size:13.5px; color:var(--texto-suave); line-height:1.55; }
+        .tool-cat .tc-count { display:inline-block; margin-top:10px; font-size:12px; font-weight:700; color:var(--rojo); background:rgba(204,0,0,.07); padding:3px 10px; border-radius:999px; }
+
+        /* ===== BLOG ===== */
+        .blog-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+        @media (max-width:900px){ .blog-grid{grid-template-columns:repeat(2,1fr);} }
+        @media (max-width:600px){ .blog-grid{grid-template-columns:1fr;} }
+        .blog-card { background:var(--blanco); border-radius:12px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,.05); cursor:pointer; transition:transform .25s, box-shadow .25s; display:flex; flex-direction:column; }
+        .blog-card:hover { transform:translateY(-5px); box-shadow:0 12px 26px rgba(0,0,0,.13); }
+        .blog-card img { width:100%; height:170px; object-fit:cover; background:#fafafa; }
+        .blog-card .bc-body { padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex-grow:1; }
+        .bc-tag { align-self:flex-start; font-size:11px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; color:var(--rojo); background:rgba(204,0,0,.07); padding:4px 10px; border-radius:999px; }
+        .blog-card h3 { font-size:15.5px; line-height:1.4; color:var(--negro); }
+        .blog-card p { font-size:13px; color:var(--texto-suave); line-height:1.55; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+        .blog-card .bc-meta { margin-top:auto; font-size:12px; color:#9ca3af; }
+        .blog-article { background:var(--blanco); border-radius:12px; padding:34px 38px; box-shadow:0 2px 6px rgba(0,0,0,.05); max-width:860px; margin:auto; }
+        @media (max-width:600px){ .blog-article{padding:22px 18px;} }
+        .blog-article h1 { font-size:26px; margin-bottom:6px; }
+        .blog-article .ba-meta { font-size:13px; color:#9ca3af; margin-bottom:22px; }
+        .blog-article h2 { font-size:19px; margin:26px 0 10px; color:var(--negro); }
+        .blog-article p, .blog-article li { font-size:15px; line-height:1.75; color:var(--texto); margin-bottom:12px; }
+        .blog-article ul { padding-left:22px; margin-bottom:14px; }
+        .blog-article .ba-img { width:100%; max-height:300px; object-fit:contain; background:#fafafa; border-radius:10px; padding:10px; margin-bottom:18px; }
+        .ba-link-prod { display:inline-flex; align-items:center; gap:8px; background:var(--negro); color:#fff !important; font-weight:700; font-size:14px; padding:11px 18px; border-radius:8px; transition:.2s; }
+        .ba-link-prod:hover { background:#333; }
+
+        /* ===== RESEÑAS ===== */
+        .rv-summary { display:flex; gap:14px; flex-wrap:wrap; margin:18px 0 6px; }
+        .rv-pill { background:#fafafa; border:1.5px solid var(--borde); border-radius:10px; padding:10px 16px; font-size:13px; color:var(--texto-suave); }
+        .rv-pill strong { display:block; font-size:17px; color:var(--negro); }
+        .rv-veredicto { background:rgba(22,163,74,.06); border-left:4px solid var(--exito); border-radius:8px; padding:14px 18px; margin:14px 0; font-size:14px; line-height:1.65; }
+        .rv-proscons { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+        @media (max-width:600px){ .rv-proscons{grid-template-columns:1fr;} }
+        .rv-box { border-radius:10px; padding:14px 16px; font-size:13.5px; line-height:1.6; }
+        .rv-box h4 { font-size:13px; text-transform:uppercase; letter-spacing:.4px; margin-bottom:8px; }
+        .rv-box.pros { background:rgba(22,163,74,.06); border:1.5px solid rgba(22,163,74,.25); }
+        .rv-box.pros h4 { color:var(--exito); }
+        .rv-box.cons { background:rgba(204,0,0,.05); border:1.5px solid rgba(204,0,0,.2); }
+        .rv-box.cons h4 { color:var(--rojo); }
+        .rv-box ul { padding-left:18px; }
     </style>
 </head>
 <body>
@@ -140,6 +196,14 @@
     <div class="search-box"><input type="text" id="searchInput" placeholder="Buscar productos..." aria-label="Buscar productos"></div>
     <button class="header-cart" onclick="toggleCart(true)" aria-label="Abrir carrito">🛒 Carrito <span class="cart-count" id="cartCount">0</span></button>
 </header>
+
+<nav class="main-nav" aria-label="Navegación principal">
+    <div class="main-nav-inner">
+        <span class="nav-link active" id="navShop" onclick="showHome()">🛍️ Tienda</span>
+        <span class="nav-link" id="navTools" onclick="showTools()">🔧 Herramientas</span>
+        <span class="nav-link" id="navBlog" onclick="showBlog()">📰 Blog &amp; Reviews</span>
+    </div>
+</nav>
 
 <div class="container">
     <div id="homePage">
@@ -159,6 +223,25 @@
         <h2 style="font-size:22px;font-weight:700;color:#1a1a1a;margin-bottom:20px;">Productos relacionados</h2>
         <div class="product-grid" id="relatedGrid"></div>
     </section>
+
+    <!-- PÁGINA DE HERRAMIENTAS POR CATEGORÍA -->
+    <div id="toolsPage" style="display:none;">
+        <div class="page-head"><h1>Herramientas por tipo</h1></div>
+        <p style="color:var(--texto-suave);font-size:14.5px;margin-bottom:20px;max-width:720px;">Elegí la categoría que buscás: desde un escáner OBD2 para el auto de todos los días hasta programadores ECU de taller. Cada categoría muestra su intro y los equipos que tenemos.</p>
+        <div class="tool-cats" id="toolCatsGrid"></div>
+    </div>
+
+    <!-- PÁGINA DE BLOG -->
+    <div id="blogPage" style="display:none;">
+        <div class="page-head"><h1>Blog &amp; Reviews</h1><div class="filters" id="blogFilters"></div></div>
+        <p style="color:var(--texto-suave);font-size:14.5px;margin-bottom:20px;max-width:720px;">Guías prácticas y reseñas escritas por nosotros: probamos cada herramienta antes de recomendarla. Sin copiar y pegar de fabrica — opinión real y datos que podes verificar.</p>
+        <div class="blog-grid" id="blogGrid"></div>
+    </div>
+
+    <!-- ARTÍCULO DEL BLOG -->
+    <div id="articlePage" style="display:none;">
+        <div class="blog-article" id="articleBody"></div>
+    </div>
 </div>
 
 <footer>© 2026 <strong>Market4.py</strong> — Tienda de productos electrónicos · Asunción, Paraguay 🇵🇾</footer>
@@ -501,26 +584,168 @@ const fmtGs = n => "Gs " + Math.round(n).toLocaleString("es-PY");
 const getProduct = id => PRODUCTS.find(p => p.id === id);
 
 // ====== NAVEGACIÓN SPA ======
+function setActiveNav(id) {
+    ["navShop","navTools","navBlog"].forEach(function(n){
+        var el = document.getElementById(n);
+        if (el) el.classList.toggle("active", n === id);
+    });
+}
+
+function hideEditorialPages() {
+    ["toolsPage","blogPage","articlePage"].forEach(function(pid){
+        var el = document.getElementById(pid);
+        if (el) el.style.display = "none";
+    });
+}
+
 function showHome() {
     document.getElementById("homePage").style.display = "";
     document.getElementById("detailPage").style.display = "none";
+    hideEditorialPages();
     var relSec = document.getElementById("relatedSection");
     if (relSec) {
         relSec.style.display = "none";
         relSec.innerHTML = '';
     }
+    setActiveNav("navShop");
     document.getElementById("breadcrumb").innerHTML = '<strong>Nuestros productos</strong>';
     currentPage = 1;
     renderProducts();
+}
+
+function showTools() {
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("detailPage").style.display = "none";
+    document.getElementById("toolsPage").style.display = "";
+    document.getElementById("blogPage").style.display = "none";
+    document.getElementById("articlePage").style.display = "none";
+    var relSec = document.getElementById("relatedSection");
+    if (relSec) { relSec.style.display = "none"; relSec.innerHTML = ''; }
+    setActiveNav("navTools");
+    document.getElementById("breadcrumb").innerHTML = '<strong>Herramientas por tipo</strong>';
+    renderTools();
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderTools() {
+    document.getElementById("toolCatsGrid").innerHTML = TOOL_CATS.map(function(c){
+        return '<div class="tool-cat" onclick="showCategory(\'' + c.id + '\')">' +
+            '<span class="tc-icon">' + c.icon + '</span>' +
+            '<h3>' + escapeHtml(c.name) + '</h3>' +
+            '<p>' + escapeHtml(c.intro) + '</p>' +
+            '<span class="tc-count">' + c.products.length + ' productos →</span>' +
+        '</div>';
+    }).join("");
+}
+
+// Abre la tienda filtrada por una categoría de herramienta
+function showCategory(catId) {
+    const cat = TOOL_CATS.find(c => c.id === catId); if (!cat) return;
+    searchTerm = "";
+    activeCategory = "__tool__" + catId;
+    currentPage = 1;
+    document.getElementById("homePage").style.display = "";
+    document.getElementById("detailPage").style.display = "none";
+    hideEditorialPages();
+    var relSec = document.getElementById("relatedSection");
+    if (relSec) { relSec.style.display = "none"; relSec.innerHTML = ''; }
+    setActiveNav("navTools");
+    const input = document.getElementById("searchInput");
+    if (input) input.value = "";
+    document.getElementById("breadcrumb").innerHTML = '<button onclick="showTools()" style="background:none;border:none;color:#e64500;font-size:15px;font-weight:700;cursor:pointer;padding:4px 0;margin-right:8px;">← Herramientas</button> <span style="color:#9ca3af;">›</span> <strong>' + escapeHtml(cat.name) + '</strong>';
+    renderFilters(); renderProducts();
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// ====== BLOG & REVIEWS ======
+let activeBlogTag = "Todos";
+
+function showBlog(tag) {
+    if (tag) activeBlogTag = tag;
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("detailPage").style.display = "none";
+    document.getElementById("toolsPage").style.display = "none";
+    document.getElementById("blogPage").style.display = "";
+    document.getElementById("articlePage").style.display = "none";
+    var relSec = document.getElementById("relatedSection");
+    if (relSec) { relSec.style.display = "none"; relSec.innerHTML = ''; }
+    setActiveNav("navBlog");
+    document.getElementById("breadcrumb").innerHTML = '<strong>Blog &amp; Reviews</strong>';
+    renderBlog();
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderBlog() {
+    const tags = ["Todos", ...new Set(ARTICLES.map(a => a.tag))];
+    document.getElementById("blogFilters").innerHTML = tags.map(function(t){
+        return '<button class="chip ' + (t===activeBlogTag?"active":"") + '" onclick="showBlog(\'' + t + '\')">' + escapeHtml(t) + '</button>';
+    }).join("");
+    const list = ARTICLES.filter(a => activeBlogTag === "Todos" || a.tag === activeBlogTag);
+    document.getElementById("blogGrid").innerHTML = list.map(function(a){
+        return '<div class="blog-card" onclick="showArticle(\'' + a.id + '\')">' +
+            '<img src="' + a.img + '" alt="' + escapeHtml(a.title) + '" loading="lazy">' +
+            '<div class="bc-body">' +
+                '<span class="bc-tag">' + escapeHtml(a.tag) + '</span>' +
+                '<h3>' + escapeHtml(a.title) + '</h3>' +
+                '<p>' + escapeHtml(a.teaser) + '</p>' +
+                '<div class="bc-meta">📅 ' + a.date + '</div>' +
+            '</div>' +
+        '</div>';
+    }).join("");
+}
+
+function showArticle(id) {
+    const a = ARTICLES.find(x => x.id === id); if (!a) return;
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("detailPage").style.display = "none";
+    document.getElementById("toolsPage").style.display = "none";
+    document.getElementById("blogPage").style.display = "none";
+    document.getElementById("articlePage").style.display = "";
+    var relSec = document.getElementById("relatedSection");
+    if (relSec) { relSec.style.display = "none"; relSec.innerHTML = ''; }
+    setActiveNav("navBlog");
+    document.getElementById("breadcrumb").innerHTML = '<button onclick="showBlog()" style="background:none;border:none;color:#e64500;font-size:15px;font-weight:700;cursor:pointer;padding:4px 0;margin-right:8px;">← Blog</button> <span style="color:#9ca3af;">›</span> <strong>' + escapeHtml(a.title.substring(0,50)) + (a.title.length>50?"…":"") + '</strong>';
+
+    let bodyHtml = a.body.map(function(sec){
+        let h = "";
+        if (sec.h) h += "<h2>" + escapeHtml(sec.h) + "</h2>";
+        if (sec.p) h += "<p>" + escapeHtml(sec.p) + "</p>";
+        if (sec.ul) h += "<ul>" + sec.ul.map(li => "<li>" + escapeHtml(li) + "</li>").join("") + "</ul>";
+        return h;
+    }).join("");
+
+    const prod = a.prodId ? getProduct(a.prodId) : null;
+    const prodHtml = prod ? `
+        <div style="margin-top:30px;padding:20px;border:2px solid #e64500;border-radius:12px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:#fff7f3;">
+            <img src="${prod.img}" alt="${escapeHtml(prod.name)}" style="width:110px;height:110px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid #eee;">
+            <div style="flex:1;min-width:220px;">
+                <div style="font-size:12px;font-weight:700;color:#e64500;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Producto del catálogo</div>
+                <h3 style="font-size:15px;line-height:1.4;margin-bottom:8px;color:#1a1a1a;">${escapeHtml(prod.name.substring(0,90))}${prod.name.length>90?"…":""}</h3>
+                <div style="font-size:19px;font-weight:800;color:#c2410c;margin-bottom:10px;">${fmtGs(prod.price)}</div>
+                <button onclick="showDetail(${prod.id})" style="background:#e64500;color:#fff;font-weight:700;font-size:14px;padding:10px 22px;border-radius:22px;border:none;cursor:pointer;">Ver ficha completa →</button>
+            </div>
+        </div>` : "";
+
+    document.getElementById("articleBody").innerHTML = `
+        <span class="bc-tag" style="display:inline-block;background:rgba(230,69,0,.08);color:#e64500;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px;">${escapeHtml(a.tag)}</span>
+        <h1>${escapeHtml(a.title)}</h1>
+        <div class="ba-meta">📅 ${a.date} · ✍️ Equipo Market4.py</div>
+        <img class="ba-img" src="${a.img}" alt="${escapeHtml(a.title)}">
+        ${bodyHtml}
+        ${prodHtml}`;
+    window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function showDetail(id) {
     const p = getProduct(id); if (!p) return;
     document.getElementById("homePage").style.display = "none";
     document.getElementById("detailPage").style.display = "";
+    hideEditorialPages();
+    setActiveNav("navShop");
     
     // Breadcrumb
-    const catLabel = activeCategory === "Todos" ? `Nuestros productos` : `<a onclick="setCategory('${activeCategory}');return false;">${escapeHtml(activeCategory)}</a>`;
+    const toolCat = activeCategory.startsWith("__tool__") ? TOOL_CATS.find(c => "__tool__" + c.id === activeCategory) : null;
+    const catLabel = toolCat ? `<a onclick="showTools();return false;">${escapeHtml(toolCat.name)}</a>` : (activeCategory === "Todos" ? `Nuestros productos` : `<a onclick="setCategory('${activeCategory}');return false;">${escapeHtml(activeCategory)}</a>`);
     document.getElementById("breadcrumb").innerHTML = `<button onclick="showHome()" style="background:none;border:none;color:#e64500;font-size:15px;font-weight:700;cursor:pointer;padding:4px 0;margin-right:8px;">← Volver</button> <span style="color:#9ca3af;">›</span> ${catLabel} <span style="opacity:.4">›</span> <strong style="color:#374151;">${escapeHtml(p.name.substring(0,40))}${p.name.length>40?"…":""}</strong>`;
 
     // Render detail page
@@ -646,6 +871,34 @@ function showDetail(id) {
         </div>
     </div>`;
 
+    // RESEÑA EDITORIAL (texto propio del equipo, estilo blog)
+    const edReviews = ARTICLES.filter(x => x.tag === "Review" && x.prodId === p.id);
+    let editorialHtml = "";
+    if (edReviews.length) {
+        editorialHtml = edReviews.map(function(rv){
+            const pros = [], cons = [];
+            rv.body.forEach(function(sec){
+                if (/puntos? fuerte|lo bueno|a favor/i.test(sec.h || "")) pros.push.apply(pros, sec.ul || []);
+                if (/puntos? floj|tener en cuenta|limitacion/i.test(sec.h || "")) cons.push.apply(cons, sec.ul || []);
+                if (/veredicto/i.test(sec.h || "")) rv.veredicto = sec.p;
+            });
+            const stars = "★★★★★".slice(0, Math.round(rv.puntos || 4.5)) + "☆☆☆☆☆".slice(0, 5 - Math.round(rv.puntos || 4.5));
+            let bodyHtml = rv.body.filter(s => !/veredicto/i.test(s.h || "") && !s.ul).map(s => (s.h ? "<h2>" + escapeHtml(s.h) + "</h2>" : "") + (s.p ? "<p>" + escapeHtml(s.p) + "</p>" : "")).join("");
+            return '<div style="border:2px solid #e5e7eb;border-radius:12px;padding:22px 24px;margin-bottom:18px;">' +
+                '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;"><span style="font-size:12px;font-weight:700;color:#e64500;text-transform:uppercase;letter-spacing:.5px;">📝 Nuestra reseña</span></div>' +
+                '<h2 style="font-size:19px;margin-bottom:4px;">' + escapeHtml(rv.title) + '</h2>' +
+                '<div style="color:#f59e0b;font-size:15px;margin-bottom:4px;">' + stars + ' <span style="color:#6b7280;font-size:13px;">' + (rv.puntos || 4.5).toFixed(1) + '/5 · probado por el equipo</span></div>' +
+                bodyHtml +
+                (rv.veredicto ? '<div class="rv-veredicto">✅ <strong>Veredicto:</strong> ' + escapeHtml(rv.veredicto) + '</div>' : '') +
+                ((pros.length || cons.length) ? '<div class="rv-proscons">' +
+                    (pros.length ? '<div class="rv-box pros"><h4>👍 A favor</h4><ul>' + pros.map(x => '<li>' + escapeHtml(x) + '</li>').join("") + '</ul></div>' : '') +
+                    (cons.length ? '<div class="rv-box cons"><h4>👎 En contra</h4><ul>' + cons.map(x => '<li>' + escapeHtml(x) + '</li>').join("") + '</ul></div>' : '') +
+                '</div>' : '') +
+                '<a href="#" onclick="showArticle(\'' + rv.id + '\');return false;" style="font-size:14px;font-weight:700;color:#e64500;">Leer la reseña completa →</a>' +
+            '</div>';
+        }).join("");
+    }
+
     // TABS ABAJO - DESCRIPCIÓN Y ESPECIFICACIONES
     document.getElementById("relatedSection").innerHTML = `
     <section style="max-width:1240px;margin:48px auto 0;padding:0 16px;">
@@ -673,6 +926,12 @@ function showDetail(id) {
                 <table style="width:100%;border-collapse:collapse;font-size:14.5px;">
                     ${p.specs.map(function(s){return '<tr style="border-bottom:1px solid #f3f4f6;"><td style="padding:10px 16px;background:#fafafa;width:35%;font-weight:600;color:#6b7280;font-size:13.5px;">'+escapeHtml(s[0])+'</td><td style="padding:10px 16px;font-weight:500;color:#374151;">'+escapeHtml(s[1])+'</td></tr>';}).join("")}
                 </table>
+            </div>` : ''}
+
+            ${editorialHtml ? `
+            <div style="margin-bottom:24px;">
+                <h2 style="font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #e64500;display:inline-block;">✍️ Reseña del equipo Market4.py</h2>
+                ${editorialHtml}
             </div>` : ''}
 
             <!-- RESEÑAS DE CLIENTES -->
@@ -761,6 +1020,102 @@ function updateWaLink(id) {
     return true;
 }
 
+// ====== TAXONOMÍA DE HERRAMIENTAS (agrupa productos por tipo, no solo por categoría) ======
+const TOOL_CATS = [
+    { id:'obd2',  icon:'📟', name:'Escáneres OBD2', products:[1,12],
+      intro:'El punto de entrada al diagnóstico profesional. Un escáner OBD2 se conecta al puerto de diagnóstico del vehículo y lee códigos de falla, borra testigos en el tablero y muestra datos del motor en tiempo real. Los modelos actuales van más allá: prueban ABS, airbags, caja y hasta hacen pruebas de actuadores sin equipo de taller.' },
+    { id:'diag',  icon:'🖥️', name:'Diagnóstico profesional multiprotocolo', products:[4,8,9,10,11,13],
+      intro:'Cuando el OBD2 genérico se queda corto: interfaces y escáneres que hablan el idioma específico de cada marca (Mercedes, BMW, Volvo, Scania, Toyota). Permiten codificación de módulos, programación de claves y acceso a sistemas completos del vehículo, no solo al motor.' },
+    { id:'ecu',   icon:'⚙️', name:'Programación y chip tuning ECU', products:[14,16],
+      intro:'Herramientas de banco para leer y reprogramar la centralita del vehículo: borrar modo limp mode, desactivar EGR/DPF por software, subir potencia o recuperar ECUs bloqueadas. Workaround para cuando el trabajo por OBD2 no alcanza.' },
+    { id:'cables',icon:'🔌', name:'Cables y adaptadores de diagnóstico', products:[5,7],
+      intro:'El eslabón que hace posible conectar: adaptadores de pines, reductores de voltaje 24V→12V para camiones y cables específicos por marca. Baratos pero indispensables — sin el conector correcto, el mejor escáner no habla con el vehículo.' },
+    { id:'inmo',  icon:'🔑', name:'Inmovilizadores y llaves', products:[3,15],
+      intro:'Todo lo relacionado con el sistema antirrobo: clones de mando 433 MHz para puertas y garajes, anillos detectores de inmovilizador, prueba de llaves, bobinas de inducción y señal de encendido. Esencial para cerrajería automotriz y taller eléctrico.' }
+];
+
+// ====== DATOS EDITORIALES: guías y reseñas (texto propio, fotos propias) ======
+const ARTICLES = [
+    { id:'obd2-guia', tag:'Guía OBD2', date:'2026-12-14', prodId:1, img:'img/p1/01-S94c85f27b4224c229e4ed67ba7700d227.webp',
+      title:'Qué es un escáner OBD2 y qué puede hacer realmente por tu auto',
+      teaser:'Códigos de falla, datos en vivo, ABS y más: todo lo que un escáner OBD2 puede y no puede hacer, explicado sin tecnicismos.',
+      body:[
+        { h:'El puerto que tenés escondido en el auto', p:'Desde 1996 (y reforzado desde 2008 con EOBD en gasolina) todos los vehículos modernos tienen un conector de diagnóstico estándar: el OBD2. Está usually a 30 cm del volante, del lado del conductor. Ahí se enchufa cualquier scanner compatible y el auto "habla": códigos de falla, sensores en tiempo real y pruebas que antes exigían equipo de concesionaria.' },
+        { h:'Qué podés hacer con uno', ul:['Leer y borrar códigos de falla (Check Engine, ABS, airbag según el modelo)','Ver datos en vivo: RPM, temperatura, sensores de oxígeno, voltaje de batería','Pruebas de emisivos y ajuste de ralentí (función I/M readiness)','En equipos avanzados: prueba de actuadores, ABS, y parámetros propios de la marca'] },
+        { h:'Qué NO puede hacer', p:'Ningún escáner OBD2 genérico reprograma la centralita ni codifica módulos: para eso hacen falta interfaces multiprotocolo o programadores ECU de banco. Tampoco sustituye al escáner de marca cuando el problema está en un sistema específico (transmisión DSG, airbag de un camión, etc.).' },
+        { h:'Nuestra recomendación', p:'Para uso particular, un escáner de moto/auto con pantalla a color y actualizaciones disponibles es más que suficiente: el JDiag M100 Pro de nuestro catálogo cubre las principales marcas de motos y es la puerta de entrada ideal. Si tenés un taller, el salto natural es un escáner multiprotocolo.' }
+      ] },
+    { id:'rv-m100', tag:'Review', date:'2026-12-14', prodId:1, puntos:4.5, img:'img/p1/02-Sd988e8c784ac4b6e9e8eefa78bff4992w.webp',
+      title:'JDiag M100 Pro: escáner OBD2 para motos, probado a fondo',
+      teaser:'Pantalla a color, pruebas de actuadores y cobertura BMW/KTM/Honda: our veredicto después de probarlo con varias motos.',
+      body:[
+        { h:'Qué es', p:'El M100 Pro es un escáner de bolsillo pensado para motos: trae conectores para BMW, KTM, Honda, Kawasaki, Yamaha y Suzuki, y en el menú desplegable encontrás sistemas que en un OBD2 genérico no existen: ABS, cuerpo de aceleración electrónico, reset de servicio y prueba de compresión.' },
+        { h:'Puntos fuertes', ul:['Cobertura real de marcas de motos, no solo "OBD2 genérico"','Prueba de actuadores: útil para descartar bombas, electroventiladores y electroválvulas','Datos en tiempo real con forma de onda para cazar fallas intermitentes','16 idiomas, incluido español; batería recargable incluida'] },
+        { h:'Puntos flojos', ul:['La pantalla es correcta pero no táctil: se navega con botones','Actualizaciones hay que hacerlas desde PC de vez en cuando','Para coches requiere adaptadores aparte según la marca'] },
+        { h:'Veredicto', p:'Si reparás o diagnosticás motos, es de los escáneres con mejor relación costo/cobertura del mercado. Para un taller multimarca, lo acompañamos con un multiprotocolo.' }
+      ] },
+    { id:'mb-star', tag:'Review', date:'2026-12-14', prodId:4, puntos:4.7, img:'img/p4/01-Sa9f98438df4c472cadd70caf6cf56161E.webp',
+      title:'MB Star C4 con DOIP: el escáner que usa el concesionario Mercedes',
+      teaser:'Diagnóstico completo de Mercedes, codificación y programación de claves: our experiencia con el SD Connect C4 + DOIP.',
+      body:[
+        { h:'Qué es', p:'El SD Connect C4 es la interfaz que usan los talleres oficiales de Mercedes-Benz. Con la versión DOIP cubre también los modelos nuevos (desde 2019 aprox.) que hablan el protocolo más rápido de la marca. Corre XENTRY/DAS y hace lo que ningún genérico puede: diagnóstico de todos los módulos, codificación (VITO/W204/etc.), programación de claves y SCR.' },
+        { h:'Lo bueno', ul:['Acceso completo a todos los módulos: airbag, SRS, ESP, transmisión, etc.','Codificación y adaptaciones como en concesionario','Soporte DOIP para modelos recientes','Versiones con chip A+++ estables para trabajo pesado'] },
+        { h:'A tener en cuenta', ul:['Requiere notebook con Windows y la licencia XENTRY instalada y actualizada','Curva de aprendizaje alta: no es un aparato de enchufar y listo','El hardware es una interface USB + antena WiFi: la calidad del clone varía'] },
+        { h:'Veredicto', p:'Si facturás con Mercedes, es la herramienta. El costo se recupera con dos o tres trabajos de codificación que un genérico no puede hacer.' }
+      ] },
+    { id:'kess-kit', tag:'Review', date:'2026-12-14', prodId:16, puntos:4.4, img:'img/p16/01-S372fd77458a54c7f896ecda0c7b5790cW.webp',
+      title:'KESS V2 + KTAG: programar ECU sin abrir el auto (y cuándo sí conviene)',
+      teaser:'El combo clásico del tuner: KESS por OBD2 y KTAG por banco. Our análisis honesto de versiones, variantes y limitaciones.',
+      body:[
+        { h:'Qué es el combo', p:'KESS V2 (versión EU Red V5.017) trabaja por el puerto OBD2 del vehículo: lee y escribe la ECU sin desarmar nada. KTAG V7.020 de 4 LED va un paso más allá: se conecta directamente a la centralita en banco (boot/BDM) y permite trabajo en ECUs bloqueadas, conectorizadas o de vehículos sin OBD2 funcional.' },
+        { h:'Para qué se usa', ul:['Borrar DPF/EGR por software y modo limp mode','Stage 1: subir potencia leyendo y reescribiendo mapas','Recuperar ECUs brickeadas y corrección de checksums','Trabajo en coches, camiones, tractores y motos'] },
+        { h:'Limitaciones honestas', ul:['Las versiones clon tienen token: cada cierta cantidad de trabajos pedís uno nuevo (gratis en la mayoría de los sellers)','La versión 2.80/5.017 corrigió los errores clásicos (RSA, Wake Up, Checksum) pero conviene confirmar con el seller qué software trae la unidad','En ECUs nuevas (Bootmod3, MG, DCB...) siempre existe el riesgo: hacé backup completo antes de escribir'] },
+        { h:'Veredicto', p:'Para un taller de reparación que además hace tuning, el combo cubre el 90% de los trabajos. Our consejo: backup siempre, y verificá la variante exacta antes de pagar.' }
+      ] },
+    { id:'vocom-2', tag:'Review', date:'2026-12-14', prodId:13, puntos:4.6, img:'img/p13/01-S4c952e33422742a6bed86fcd941a2194Y.webp',
+      title:'VOCOM 2 88890400: el escáner de camiones Volvo que sí vale la pena',
+      teaser:'Interface VOCOM II con SSD para Volvo, Renault y sistemas pesados: our experiencia con camiones y excavadoras.',
+      body:[
+        { h:'Qué es', p:'El VOCOM 2 es la interface original de Volvo que reemplazó a la VOCOM 1 (muerta por soporte). Con el 88890400 y su SSD corre Premium Technology (PT) y soporta camiones, autobuses y maquinaria fuera de ruta: Volvo, Renault Trucks, y con adaptadores otros pesados.' },
+        { h:'Puntos fuertes', ul:['Diagnóstico completo de camiones Volvo: motor, ABS/EBS, i-Shift, cabin','Con software adecuado cubre también marcas del grupo Renault','Formato con SSD: el software va en el propio equipo, no depende de la notebook','Ideal para flotas: un solo equipo para toda la gama'] },
+        { h:'A tener en cuenta', ul:['La licencia de PT se compra aparte y no es barata','Interfaz pensada para trabajo pesado: pesada para uso casual','Verificar compatibilidad de la versión de software con el modelo del camión'] },
+        { h:'Veredicto', p:'Para talleres de línea pesada es estándar de facto. Si tus camiones son Volvo, no hay alternativa seria.' }
+      ] },
+    { id:'obd2-camiones', tag:'Guía OBD2', date:'2026-12-14', prodId:11, img:'img/p11/01-Sa8e694b8cb3a48a1aba013fe074edcbbQ.webp',
+      title:'OBD2 en camiones y autobuses: por qué el conector del auto no alcanza',
+      teaser:'J1939, J1962, 24V, seis conectores distintos: our guía para elegir herramienta de diagnóstico pesada.',
+      body:[
+        { h:'El mundo pesador es distinto', p:'Los camiones no usan el OBD2 estándar del auto: usan J1939 (CAN de 250 kbps), y según la marca y el año pueden tener conectores Deutsch, ADR-8 o el clásico 16 pines con pines distintos. Además el sistema eléctrico es de 24V: conectar cualquier cosa de 12V puede quemar la interface.' },
+        { h:'Qué mirar antes de comprar', ul:['Compatibilidad J1939 y cobertura de la marca de tus camiones','Protector de voltaje 24V→12V o interface nativa 24V (ver nuestro adaptador AUTOOL)','Software por licencia (SDP3, PT, INPA...) vs todo-en-uno (VCI-3)'] },
+        { h:'Our experiencia', p:'La VCI-3 Full Chip es la opción "llave en mano" para flotas mixtas: trae los softwares más pedidos (SDP3, PDD, etc.) y funciona por WiFi+USB. Si la flota es 100% Volvo, el VOCOM 2 con PT es más profundo pero más caro de mantener.' }
+      ] },
+    { id:'ecu-tuning', tag:'Guía ECU', date:'2026-12-14', prodId:10, img:'img/p10/01-S247b569a8b5d4493bd42bc34b3a7b58d9.webp',
+      title:'Chip tuning sin locura: qué se puede y qué no se debe reprogramar en una ECU',
+      teaser:'Stage 1, DPF off, limp mode borrado: our regla de oro para usar programadores ECU sin arruinar trabajos ni motores.',
+      body:[
+        { h:'Las tres cosas que sí', ul:['Modo limp mode por EGR/DPF saturados: el Stage "limpio" más pedido en diésel','Stage 1 sensato: +10-15% de potencia manteniendo el motor dentro de rangos sanos','Recuperar ECUs con software corrupto tras una escritura fallida'] },
+        { h:'Las que no', p:'Borrar códigos y "arreglar" sensores con mapas trucho: el cliente vuelve con la falla en 200 km. Y los Stage agresivos en motores con kilometraje alto: el programador no repara un motor cansado, lo esconde.' },
+        { h:'Regla de oro', ul:['Backup completo de la ECU original antes de escribir, siempre','Confirmar versión de hardware/software del tool con el vendedor','Probar compresión y estado general antes de prometer resultados'] },
+        { h:'Herramienta', p:'Para este trabajo usamos el combo KESS+KTAG (ver review) o, en específico Toyota, la interface SM2 ProMax con Pcmflash que cubre también inmovilizadores.' }
+      ] },
+    { id:'inmovilizadores', tag:'Guía llaves', date:'2026-12-14', prodId:15, img:'img/p15/01-S4b4ecce60770457389f55a6c42edacbdR.webp',
+      title:'Inmovilizadores: cómo detectar la llave defectuosa sin cambiar medio auto',
+      teaser:'El antirrobo que no deja arrancar: our método de diagnóstico con anillo detector y bobina de inducción.',
+      body:[
+        { h:'El síntoma típico', p:'El auto no da señal de arranque o arranca y se corta a los 2 segundos. La mayoría de las veces no es la batería ni el arranque: es el inmovilizador, que no reconoce el transponder de la llave.' },
+        { h:'El método', ul:['Conectar el anillo detector alrededor de la cerradura/bomba y ver si la llave responde (LED)','Probar la bobina de inducción sobre el chip: si hay señal, el problema es del otro lado (antena, módulo, ECU)','Descartar llave por descarte: una segunda llave válida elimina la duda en 5 minutos'] },
+        { h:'Herramienta', p:'El anillo detector de inmovilizador + bobina de inducción de nuestro catálogo es el kit mínimo de cerrajería automotriz: cuesta una fracción de un escáner y resuelve el diagnóstico más común del rubro.' }
+      ] },
+    { id:'comprar-usado', tag:'Consejos', date:'2026-12-14', prodId:14, img:'img/p14/01-Sb60a6232d5d14324b38b7a921b4995a0N.webp',
+      title:'Comprar herramientas de diagnóstico usadas o clonadas: 7 preguntas antes de pagar',
+      teaser:'Clones, tokens, licencias y garantía: our checklist para no comprar un dolor de cabeza en AliExpress.',
+      body:[
+        { h:'El mercado gris existe por algo', p:'Las interfaces y licencias profesionales cuestan miles de dólares en versión oficial. El mercado paralelo ofrece las mismas funciones a una fracción del precio, pero con riesgos que hay que entender antes de comprar.' },
+        { h:'Preguntas obligadas', ul:['¿Qué software y versión exacta trae? (pedir screenshot del equipo prendido)','¿El token es renovable y cómo se renueva?','¿Incluye cables y adaptadores para MI vehículo/moto/camión específico?','¿Qué pasa si llega brickeada: garantía del seller, reposición?','¿Desde dónde envía? (China, Brasil o Polonia impacta aduana y plazo)','¿La licencia es del equipo o atada a una PC?','¿Hay comunidad/soporte en español para esa versión?'] },
+        { h:'Our postura', p:'Vendemos las dos orillas: para uso profesional intenso conviene la versión original con soporte; para taller que arranca o para uso propio, un clon verificado con backup puede ser la jugada inteligente. En cada ficha de nuestro catálogo marcamos stock, variante y envío real para que decidas con datos.' }
+      ] }
+];
+
 // ====== RENDER PRODUCTOS ======
 function renderFilters() {
     const cats = ["Todos", ...new Set(PRODUCTS.map(p => p.category))];
@@ -770,7 +1125,14 @@ function renderFilters() {
 function setCategory(cat) { activeCategory = cat; currentPage = 1; renderFilters(); renderProducts(); }
 
 function getVisible() {
-    return PRODUCTS.filter(p => (activeCategory==="Todos" || p.category===activeCategory) && (!searchTerm || p.name.toLowerCase().includes(searchTerm) || (p.description||'').toLowerCase().includes(searchTerm)));
+    let pool = PRODUCTS;
+    if (activeCategory.startsWith("__tool__")) {
+        const tc = TOOL_CATS.find(c => "__tool__" + c.id === activeCategory);
+        if (tc) pool = pool.filter(p => tc.products.includes(p.id));
+    } else if (activeCategory !== "Todos") {
+        pool = pool.filter(p => p.category === activeCategory);
+    }
+    return pool.filter(p => !searchTerm || p.name.toLowerCase().includes(searchTerm) || (p.desc||'').toLowerCase().includes(searchTerm));
 }
 
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);}
@@ -898,7 +1260,7 @@ function updateCart() {
 function toggleCart(open){document.getElementById("cartDrawer").classList.toggle("open",open);document.getElementById("overlay").classList.toggle("open",open);document.body.style.overflow=open?"hidden":"";}
 
 // ====== BÚSQUEDA EN VIVO ======
-document.getElementById("searchInput").addEventListener("input", e => { searchTerm = e.target.value.trim().toLowerCase(); currentPage = 1; renderProducts(); });
+document.getElementById("searchInput").addEventListener("input", e => { searchTerm = e.target.value.trim().toLowerCase(); currentPage = 1; activeCategory = "Todos"; renderFilters(); renderProducts(); });
 window.addEventListener("keydown", e => { if (e.key === "Escape") toggleCart(false); });
 
 // ====== TOAST ======
