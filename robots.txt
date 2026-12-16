@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://market4py.com/sitemap.xml
