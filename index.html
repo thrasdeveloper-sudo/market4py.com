@@ -121,7 +121,8 @@
         footer strong { color:#fff; }
 
         /* ===== FOOTER COMPLETO ===== */
-        .site-footer { background:var(--negro); color:#9ca3af; margin-top:56px; font-size:14px; }
+        .site-footer { background:var(--negro); color:#9ca3af; margin-top:56px; font-size:14px; direction:rtl; text-align:right; }
+        .site-footer a { text-align:right; }
         .sf-grid { max-width:1240px; margin:0 auto; padding:40px 20px 28px; display:grid; grid-template-columns:2fr 1fr 1fr 1.4fr; gap:32px; }
         @media (max-width:900px){ .sf-grid{ grid-template-columns:1fr 1fr; } }
         @media (max-width:560px){ .sf-grid{ grid-template-columns:1fr; } }
@@ -129,7 +130,7 @@
         .sf-grid p { line-height:1.65; }
         .sf-grid a { color:#9ca3af; display:block; padding:3px 0; transition:color .15s; }
         .sf-grid a:hover { color:#fff; }
-        .sf-bottom { border-top:1px solid #27272a; padding:16px; text-align:center; font-size:12.5px; }
+        .sf-bottom { border-top:1px solid #27272a; padding:16px; text-align:right; font-size:12.5px; }
         .sf-wa { display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,#2ae06f,#16a34a); color:#fff !important; padding:10px 20px; border-radius:999px; font-weight:700; margin-top:10px; box-shadow:0 4px 12px rgba(22,163,74,.35); transition:transform .18s, box-shadow .2s; }
         .sf-wa::before { content:""; width:17px; height:17px; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.04 2.5c-5.27 0-9.55 4.28-9.55 9.55 0 1.68.44 3.33 1.28 4.78L2.5 21.5l4.8-1.26a9.5 9.5 0 0 0 4.74 1.27c5.27 0 9.55-4.28 9.55-9.55s-4.28-9.46-9.55-9.46zm0 17.1c-1.55 0-3.07-.42-4.39-1.2l-.31-.19-3.24.85.86-3.15-.2-.33a7.93 7.93 0 0 1-1.22-4.23c0-4.39 3.57-7.96 7.96-7.96s7.96 3.57 7.96 7.96-3.58 8.25-7.42 8.25z'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.04 2.5c-5.27 0-9.55 4.28-9.55 9.55 0 1.68.44 3.33 1.28 4.78L2.5 21.5l4.8-1.26a9.5 9.5 0 0 0 4.74 1.27c5.27 0 9.55-4.28 9.55-9.55s-4.28-9.46-9.55-9.46zm0 17.1c-1.55 0-3.07-.42-4.39-1.2l-.31-.19-3.24.85.86-3.15-.2-.33a7.93 7.93 0 0 1-1.22-4.23c0-4.39 3.57-7.96 7.96-7.96s7.96 3.57 7.96 7.96-3.58 8.25-7.42 8.25z'/%3E%3C/svg%3E") center/contain no-repeat; }
         .sf-wa:hover { transform:translateY(-2px); box-shadow:0 7px 18px rgba(22,163,74,.45); }
