@@ -6,6 +6,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
     <title>Market4.py — Herramientas de diagnóstico OBD2 y electrónica automotriz en Paraguay</title>
     <meta name="description" content="Escáneres OBD2, herramientas de diagnóstico, programadores ECU y electrónica automotriz al mejor precio en Paraguay. Pedís por WhatsApp, envíos a todo el país.">
     <meta name="theme-color" content="#0a0a0a">
@@ -53,7 +54,7 @@
         .filters { display:flex; gap:8px; flex-wrap:wrap; }
         .chip { background:var(--blanco); border:1.5px solid var(--borde); padding:7px 16px; border-radius:999px; font-size:13.5px; color:var(--texto-suave); transition:.2s; }
         .chip:hover { border-color:var(--acento); color:var(--acento-osc); background:#fff7f4; }
-        .chip.active { background:var(--grad-acento); color:#fff; border-color:transparent; font-weight:600; box-shadow:var(--sombra-acento); }
+        .chip.active { background:var(--negro); color:#fff; border-color:transparent; font-weight:600; box-shadow:0 3px 10px rgba(10,10,10,.3); }
 
         .product-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
         @media (max-width:980px){.product-grid{grid-template-columns:repeat(3,1fr);}}
@@ -66,9 +67,9 @@
         .card h3 { font-size:15px; line-height:1.4; color:var(--texto); min-height:62px; margin:0 auto 10px; font-weight:600; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
         .price { font-size:20px; font-weight:800; color:var(--acento-osc); margin-bottom:14px; letter-spacing:-.5px; display:block; }
 
-        .btn-add { background:var(--grad-acento); color:#fff !important; padding:12px 20px; border-radius:10px; font-weight:700; font-size:13.5px; letter-spacing:.4px; width:92%; margin:auto auto 0; display:flex; align-items:center; justify-content:center; gap:8px; text-align:center; transition:transform .18s, box-shadow .2s, filter .2s; box-shadow:0 3px 10px rgba(255,77,28,.25); }
+        .btn-add { background:var(--negro); color:#fff !important; padding:12px 20px; border-radius:10px; font-weight:700; font-size:13.5px; letter-spacing:.4px; width:92%; margin:auto auto 0; display:flex; align-items:center; justify-content:center; gap:8px; text-align:center; transition:transform .18s, box-shadow .2s, filter .2s; box-shadow:0 3px 10px rgba(10,10,10,.25); }
         .btn-add::before { content:""; width:15px; height:15px; flex-shrink:0; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='21' r='1.6'/%3E%3Ccircle cx='19' cy='21' r='1.6'/%3E%3Cpath d='M1.5 2h3l2.6 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21.5 6H5.6'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='21' r='1.6'/%3E%3Ccircle cx='19' cy='21' r='1.6'/%3E%3Cpath d='M1.5 2h3l2.6 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21.5 6H5.6'/%3E%3C/svg%3E") center/contain no-repeat; }
-        .btn-add:hover { transform:translateY(-2px); box-shadow:var(--sombra-acento); filter:brightness(1.06); }
+        .btn-add:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(10,10,10,.35); filter:brightness(1.35); }
         .btn-add:active { transform:translateY(0); filter:brightness(.96); }
 
         .empty-state { text-align:center; padding:70px 20px; color:var(--texto-suave); grid-column:1/-1; }
@@ -96,7 +97,7 @@
 
         .qty-controls { display:flex; align-items:center; gap:8px; background:#fff; border-radius:999px; padding:3px; box-shadow:inset 0 0 0 1px var(--borde); }
         .qty-btn { width:26px; height:26px; border-radius:50%; background:#f3f4f6; font-size:16px; display:flex; align-items:center; justify-content:center; transition:.15s; color:var(--texto); }
-        .qty-btn:hover { background:var(--grad-acento); color:#fff; }
+        .qty-btn:hover { background:var(--negro); color:#fff; }
         .qty-val { min-width:20px; text-align:center; font-weight:700; font-size:14px; }
         .remove-item { background:none; color:#9ca3af; font-size:18px; padding:4px; transition:.2s; flex-shrink:0; }
         .remove-item:hover { color:var(--rojo); transform:scale(1.15); }
@@ -185,7 +186,7 @@
         .cmp-checkbox input { cursor:pointer; accent-color:var(--acento); }
         .cmp-bar { position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:85; background:var(--negro); color:#fff; border-radius:999px; padding:10px 12px 10px 22px; display:none; align-items:center; gap:14px; box-shadow:0 10px 30px rgba(0,0,0,.35); font-size:14px; max-width:94vw; }
         .cmp-bar.show { display:flex; }
-        .cmp-bar button { background:var(--grad-acento); color:#fff; font-weight:700; padding:8px 18px; border-radius:999px; font-size:13.5px; box-shadow:0 3px 10px rgba(255,77,28,.4); transition:filter .2s, transform .15s; }
+        .cmp-bar button { background:var(--rojo); color:#fff; font-weight:700; padding:8px 18px; border-radius:999px; font-size:13.5px; box-shadow:0 3px 10px rgba(201,51,5,.4); transition:filter .2s, transform .15s; }
         .cmp-bar button:hover { filter:brightness(1.08); transform:translateY(-1px); }
         .cmp-bar .cmp-clear { background:transparent; color:#9ca3af; padding:8px 6px; font-weight:600; }
         .cmp-table-wrap { overflow-x:auto; background:#fff; border-radius:12px; border:1.5px solid var(--borde); }
@@ -220,9 +221,9 @@
         .thumb img { width:100%; height:100%; object-fit:cover; }
 
         /* Botones AliExpress */
-        .ali-btn-cart { background:var(--grad-acento) !important; color:white !important; font-weight:800 !important; font-size:16px !important; letter-spacing:.5px; padding:16px 24px !important; border-radius:14px !important; border:none !important; cursor:pointer !important; display:flex !important; align-items:center !important; justify-content:center !important; gap:10px !important; transition:transform .18s, box-shadow .2s, filter .2s !important; box-shadow:var(--sombra-acento) !important; }
+        .ali-btn-cart { background:var(--negro) !important; color:white !important; font-weight:800 !important; font-size:16px !important; letter-spacing:.5px; padding:16px 24px !important; border-radius:14px !important; border:none !important; cursor:pointer !important; display:flex !important; align-items:center !important; justify-content:center !important; gap:10px !important; transition:transform .18s, box-shadow .2s, filter .2s !important; box-shadow:0 6px 18px rgba(10,10,10,.32) !important; }
         .ali-btn-cart::before { content:""; width:20px; height:20px; flex-shrink:0; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='21' r='1.6'/%3E%3Ccircle cx='19' cy='21' r='1.6'/%3E%3Cpath d='M1.5 2h3l2.6 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21.5 6H5.6'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='21' r='1.6'/%3E%3Ccircle cx='19' cy='21' r='1.6'/%3E%3Cpath d='M1.5 2h3l2.6 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21.5 6H5.6'/%3E%3C/svg%3E") center/contain no-repeat; }
-        .ali-btn-cart:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(255,77,28,.45) !important; filter:brightness(1.06) !important; }
+        .ali-btn-cart:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(10,10,10,.45) !important; filter:brightness(1.35) !important; }
         .ali-btn-cart:active { transform:translateY(0); filter:brightness(.95); }
 
         .ali-btn-wa { background:linear-gradient(135deg,#2ae06f,#16a34a) !important; color:white !important; font-weight:800 !important; font-size:16px !important; letter-spacing:.5px; padding:16px 24px !important; border-radius:14px !important; text-decoration:none !important; cursor:pointer !important; display:flex !important; align-items:center !important; justify-content:center !important; gap:10px !important; transition:transform .18s, box-shadow .2s, filter .2s !important; box-shadow:0 4px 14px rgba(22,163,74,.3) !important; }
@@ -261,7 +262,7 @@
         .nav-link:hover { color:var(--acento-osc); }
         #navShop { --nv-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 9 5 3.5h14L20.5 9M3.5 9v10a1.5 1.5 0 0 0 1.5 1.5h14a1.5 1.5 0 0 0 1.5-1.5V9M3.5 9a2.6 2.6 0 0 0 5.25 0 2.63 2.63 0 0 1-5.25 0zm5.25 0a2.63 2.63 0 0 0 5.25 0 2.63 2.63 0 0 0 5.25 0 2.6 2.6 0 0 0 5.25 0'/%3E%3Cpath d='M9.5 20.5v-5a1.5 1.5 0 0 1 1.5-1.5h2a1.5 1.5 0 0 1 1.5 1.5v5'/%3E%3C/svg%3E"); }
         #navBlog { --nv-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4.5A1.5 1.5 0 0 1 5.5 3H18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5.5A1.5 1.5 0 0 1 4 19.5z'/%3E%3Cpath d='M8 7.5h8M8 11h8M8 14.5h5'/%3E%3C/svg%3E"); }
-        .nav-link.active { color:var(--acento-osc); border-bottom-color:var(--acento); }
+        .nav-link.active { color:var(--acento-osc); border-bottom-color:var(--acento-osc); }
 
         /* ===== BLOG ===== */
         .blog-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
@@ -449,27 +450,29 @@ const WHATSAPP_NUMBER = "595976588626"; // formato internacional sin "+" ni espa
 // ====== PRODUCTOS ======
 const PRODUCTS = [
     { 
-        id: 1, name: "Escáner de diagnóstico para motocicletas JDiag M100 Pro OBD2", price: 2400000, category: "Automotriz", img: "img/p1/01-S94c85f27b4224c229e4ed67ba7700d227.webp",
+        id: 1, name: "Escáner de diagnóstico para motocicletas JDiag M100 Pro OBD2", price: 1901976, category: "Automotriz", img: "img/p1/01-S94c85f27b4224c229e4ed67ba7700d227.webp",
+        oldPrice: 2926184,
         gallery: [
-            "img/p1/01-S94c85f27b4224c229e4ed67ba7700d227.webp",
-            "img/p1/02-Sd988e8c784ac4b6e9e8eefa78bff4992w.webp",
-            "img/p1/03-S1909d7b6e14c475aa6e86488fd86a9d2S.webp",
-            "img/p1/04-Sb5663dcb6d5d4587a1339ca8d6d9e4d3d.webp",
-            "img/p1/05-See280e0b110e40689dfc2d3598cb9e32l.webp",
-            "img/p1/06-S5c7e761217bb46d897c9245a4662d583n.webp",
-            "img/p1/07-S93c07fe4a98a44f1b45a50d760fac8d0E.webp",
-            "img/p1/08-S6805e2a4944f49039d6d9092ad43da3eQ.webp",
-            "img/p1/09-Sd448d52575794e66ba8d59a80ba5791aG.webp",
-            "img/p1/10-S760c5f3d7d3b4db4ab4e1c55b64ea765Z.webp"
+            "https://ae-pic-a1.aliexpress-media.com/kf/S9ddbd6a586bb4275a2dd4dadec8efe16D.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/A062faca798594137b92bbd5789ff6d0fa.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sb03204ded07f4a558f1edb8f689ddfccm.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sd1fe98043736444f80d34913425f2966S.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sefd7aacb60544b9faca4c7aa0ddec6d9u.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sd1af8579c5484c0991281eb65aed618c7.png"
         ],
-        desc: "Escáner de diagnóstico JDiag M100 Pro para motocicletas, con conexión OBD2 y accesorios para las principales marcas.\n\n• Lectura de códigos de falla, borrado de códigos y búsqueda de DTC\n• Datos en tiempo real, datos congelados y visualización de forma de onda\n• Prueba de actuadores y guía de resolución de problemas\n• Prueba del sistema ABS, ajuste de ralentí CO y detección de vida útil de la batería\n• Compatible con BMW, KTM, Honda, Kawasaki, Yamaha, Suzuki y otros modelos (según conector)\n• 16 idiomas soportados, incluido el español\n• Actualización de software disponible\n• Carcasa de ABS, con correa de mano y batería de 12V incluida",
-        features: ["Lectura y borrado de códigos", "Prueba de actuadores y ABS", "Ajuste de ralentí CO", "Detección de vida útil de batería", "16 idiomas, incluido español"],
-        specs: [["Modelo", "JDiag M100 Pro OBD Version"],["Marca", "TopDiag (tienda oficial)"],["Tipo", "Escáner de diagnóstico para motocicletas"],["Conexión", "OBD2"],["Actualización de software", "Sí"],["Soporte inalámbrico", "No"],["Idiomas", "16 (español, inglés, francés, alemán, portugués, japonés...)"],["Material", "ABS"],["Peso del artículo", "1.2 kg"],["Dimensiones", "19 x 25 x 9 cm"],["Certificación", "CE"]],
-        rating: 4.9, reviews: 7, sold: "34",
+        desc: "Escáner de diagnóstico JDiag M100 Pro para motocicletas, con conexión OBD2, WiFi y USB, versión OBD con 5 cables adaptadores incluidos.\n\n• Lectura de códigos de falla, borrado de códigos y búsqueda de DTC\n• Datos en tiempo real, datos congelados y visualización de forma de onda\n• Prueba de actuadores y guía de resolución de problemas\n• Prueba del sistema ABS, ajuste de ralentí CO y detección de vida útil de la batería\n• Compatible con BMW, KTM, Honda, Kawasaki, Yamaha, Suzuki y otros modelos (según conector)\n• 16 idiomas soportados, incluido el español\n• Actualización de software incluida\n• Interfaz de comunicación: OBD II, WiFi y USB",
+        features: ["Lectura y borrado de códigos", "Prueba de actuadores y ABS", "Ajuste de ralentí CO", "Detección de vida útil de batería", "WiFi + USB + 5 cables adaptadores"],
+        specs: [["Modelo", "JDiag M100 Pro OBD Version (5 cables)"],["Marca", "JDiag"],["Tipo", "Escáner de diagnóstico para motocicletas"],["Conexión", "OBD II, WiFi, USB"],["Actualización de software", "Sí"],["Soporte inalámbrico", "WiFi"],["Idiomas", "16 (español, inglés, francés, alemán, portugués, japonés...)"],["Material", "ABS"],["Uso", "Diagnóstico electrónico de motocicletas"]],
+        rating: 4.6, reviews: 21, sold: "86", reviewsTotal: 21,
+        reviews: [
+            { name: "Anónimo", stars: 5, date: "12 ENE 2026", text: "Me gustó, y es mejor que un escáner profesional, porque también es profesional, pero no se usa comúnmente en Brasil. Me gustó que atendiera todas las necesidades del taller.", imgs: ["https://ae-pic-a1.aliexpress-media.com/kf/A172cfa192c9045c78047c562a01feb9cj.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/A2318b8c200974882a64ee4f9dbe88512Q.jpg"] },
+            { name: "a***r", stars: 5, date: "18 DIC 2025", text: "Perfecto para mi KTM Duke R y 890 ADV. Ya tenía el ajuste para mis motocicletas.", imgs: [] },
+            { name: "Anónimo", stars: 3, date: "17 DIC 2025", text: "Requiere un poco de práctica para restablecer el servicio (en una 1200 GS), pero funciona y, en general, bastante bien.", imgs: ["https://ae-pic-a1.aliexpress-media.com/kf/Aeb7304e5538646d995ae5d1330e1d5f4s.jpg"] }
+        ],
         related: [4, 5]
     },
     { 
-        id: 2, name: 'Cámara endoscópica industrial 1080P lente 8 mm, pantalla IPS 4.3″, sonda IP67 con 8 LED', price: 550000, category: "Cámaras", img: "img/p2/01-S9d196124ee374e318fbe98a21ae5332aq.webp",
+        id: 2, name: 'Cámara endoscópica industrial 1080P lente 8 mm, pantalla IPS 4.3″, sonda IP67 con 8 LED', price: 399664, oldPrice: 906286, category: "Cámaras", img: "img/p2/01-S9d196124ee374e318fbe98a21ae5332aq.webp",
         gallery: [
             "img/p2/01-S9d196124ee374e318fbe98a21ae5332aq.webp",
             "img/p2/03-Seb36bc163e384675a9d189fce7dfbc2d2.webp",
@@ -485,90 +488,109 @@ const PRODUCTS = [
         desc: "Boroscopio de inspección con pantalla IPS de 4.3 pulgadas y cámara HD 1080P, para tuberías, cilindros y reparación de automóviles.\n\n• Pantalla IPS de 4.3\" con cámara de lente única de 8 mm\n• Resolución de captura 1920×1080 HD\n• 8 LED con brillo ajustable para iluminar el punto de inspección\n• Sonda impermeable IP67: admite inmersión en agua y líquidos\n• Cable de 2 m, 5 m o 10 m según la variante elegida\n• Distancia focal de 4 a 10 cm y ángulo de visión horizontal de 60°\n• Accesorios incluidos: gancho, imán y espejo lateral\n• Batería recargable de 2600 mAh\n• Certificación CE y RoHS",
         features: ["Pantalla IPS 4.3\"", "Resolución 1920×1080 HD", "8 LED con brillo ajustable", "Sonda impermeable IP67", "Cable de 2 m / 5 m / 10 m", "Gancho, imán y espejo lateral", "Batería de 2600 mAh"],
         specs: [["Modelo", "P570"],["Pantalla", "IPS de 4.3 pulgadas"],["Lente", "Única de 8 mm"],["Resolución de captura", "1920×1080 HD"],["Iluminación", "8 LED con brillo ajustable"],["Impermeabilidad de la sonda", "IP67"],["Longitud de cable", "2 m / 5 m / 10 m"],["Distancia focal", "4 cm – 10 cm"],["Ángulo de visión horizontal", "60°"],["Aumentos", "3 pasos"],["Batería", "2600 mAh"],["Accesorios", "Gancho, imán y espejo lateral"],["Certificación", "CE, RoHS"]],
-        rating: 4.7, reviews: 87, sold: "500+",
+        rating: 4.7, reviews: 87, sold: "500+", reviewsTotal: 87,
+        reviews: [
+            { name: "Anónimo", stars: 5, date: "31 AGO 2026", text: "Excelente cámara, imagen muy nítida, perfecta para la inspección de cilindros de motocicletas.", imgs: ["https://ae-pic-a1.aliexpress-media.com/kf/Sd4e5bdd8de934739b6a2e18f78fd8f56u.jpg"] },
+            { name: "P***s", stars: 5, date: "05 JUL 2026", text: "Muy práctico y económico para lugares oscuros y de difícil acceso, con una cámara y pantalla integradas para áreas que no se pueden ver a simple vista.", imgs: ["https://ae-pic-a1.aliexpress-media.com/kf/S1fd9c56c96144392b95a5905ee1e8aa5N.jpg"] },
+            { name: "Anónimo", stars: 5, date: "31 JUL 2026", text: "La caja llegó un poco aplastada, pero el producto sin tema alguno llegó en excelentes condiciones, ya se probó para un taller mecánico y hasta el momento se ha desempeñado sin detalle alguno.", imgs: ["https://ae-pic-a1.aliexpress-media.com/kf/Aaf88285c68fd4e47ba6f3f394795b071t.png", "https://ae-pic-a1.aliexpress-media.com/kf/A41f15cbae58e4191b44817bcbd0fe6cbk.png"] }
+        ],
         related: [6]
     },
     { 
-        id: 3, name: "Control remoto 433MHz clonable 4 canales para puerta eléctrica y garaje", price: 80000, category: "Automotriz", img: "img/p3/01-S84b5c6c698da4b2a91c95deb660d5062w.webp",
+        id: 3, name: "Control remoto 433MHz clonable 4 canales para puerta eléctrica y garaje", price: 25252, oldPrice: 200590, category: "Automotriz", img: "https://ae-pic-a1.aliexpress-media.com/kf/Sda74b25be8a54c4399ab220165f1fc0a1.png",
         gallery: [
-            "img/p3/01-S84b5c6c698da4b2a91c95deb660d5062w.webp",
-            "img/p3/02-S392cbaa1cbbc44139c64892d273ea0a4Z.webp",
-            "img/p3/03-S6247d93cd1ea413f814008fb4de14833t.webp",
-            "img/p3/04-S052dba18149d4197b1b37a45c3456bdc9.webp",
-            "img/p3/05-S329f7c1953894a2c898ccc64e9df77e1G.webp",
-            "img/p3/06-S7a56fcff0c284a9da25f77ad43be4c3aw.webp"
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sda74b25be8a54c4399ab220165f1fc0a1.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sca213c01c3b348e0a8fe3d0cfcd29bd6F.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Scb297ddbd8a947aeadfe46723f9a2919R.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S43b748f4b74c4a799df1fd79a32484bar.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S1b5b363454434c71a16f268700a30e16g.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S8e8ce99a042a4a6da2b0ee71892f166fH.png"
         ],
-        desc: "Control remoto inalámbrico de 433 MHz con 4 canales, para clonar y duplicar mandos de puertas eléctricas, portones de garaje, cortinas automatizadas e iluminación.\n\n• Transmisión inalámbrica por RF en 433 MHz con 4 canales independientes\n• Alcance de transmisión de aproximadamente 150 metros\n• Tamaño compacto de 7 x 5 x 2 cm, liviano y portátil\n• Batería de 12V incluida, listo para usar\n• Soporta códigos de clonación: copia el mando existente sin programador externo\n• Uso universal: puertas eléctricas, puertas de garaje, cortinas automatizadas e iluminación",
-        features: ["4 canales en 433 MHz", "Alcance de hasta 150 m", "Batería 12V incluida", "Clonación de código sin programador", "Tamaño compacto 7x5x2 cm"],
-        specs: [["Frecuencia", "433 MHz"],["Canales", "4"],["Comunicación inalámbrica", "RF"],["Distancia de transmisión", "Aprox. 150 m"],["Tamaño", "7 x 5 x 2 cm"],["Alimentación", "Batería 12V (incluida)"],["Modelo", "433MHz remote control duplicator"],["Marca", "YiFanHeRong"],["Uso", "Puerta eléctrica, cortinas automatizadas, iluminación"],["Compatibilidad con aplicación", "No"]],
+        desc: "Control remoto copiador de 433 MHz con 4 canales, para clonar y duplicar mandos de puertas eléctricas, portones de garaje, cortinas automatizadas e iluminación.\n\n• Transmisión inalámbrica por RF en 433 MHz con 4 canales independientes\n• Duplicador de código: copia el mando existente de forma sencilla, sin programador externo\n• Tamaño compacto, liviano y portátil\n• Uso universal: puertas eléctricas, puertas de garaje, cortinas automatizadas e iluminación\n• Valoración real de compradores: 4.6/5 (24 calificaciones, 306 vendidos) — destacan la descripción precisa, la entrega rápida y lo fácil que es copiar",
+        features: ["4 canales en 433 MHz", "Clonación de código sin programador", "Uso universal (garaje, portón, cortinas)", "Compacto y portátil", "4.6/5 con 306 vendidos"],
+        specs: [["Tipo", "Duplicador/clonador RF de 4 canales"],["Frecuencia", "433 MHz"],["Canales", "4"],["Comunicación inalámbrica", "RF"],["Clonación", "Copia el mando existente sin programador"],["Uso", "Puerta eléctrica, garaje, cortinas, iluminación"],["Certificación", "CE"],["Origen", "CN"]],
+        rating: 4.6, sold: "306", reviewsTotal: 24,
+        reviews: [
+            { name: "Anónimo", stars: 5, date: "22 OCT 2026", text: "Copié un control remoto de este tipo, todo es lo más sencillo posible.", imgs: ["https://ae-pic-a1.aliexpress-media.com/kf/A110abb00969b4fcbb7d7a9c461bae54dG.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/A6c41edafb4b84b0d9892e9d8ecf7be408.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Abc9588c27e164815bcc4852fd2020063W.jpg"] },
+            { name: "Anónimo", stars: 5, date: "13 NOV 2026", text: "Llegó rápidamente.", imgs: [] },
+            { name: "Anónimo", stars: 5, date: "11 OCT 2026", text: "El producto llegó rápidamente y bien embalado, lo recomiendo ampliamente.", imgs: ["https://ae-pic-a1.aliexpress-media.com/kf/S182320b4615d4f149828bc152308f1d0H.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/Sca81e683a65a441eb94a8ac05e1487edG.jpg"] }
+        ],
         related: [1, 5]
     },
     { 
-        id: 4, name: "MB Star C4 SD Connect DOIP con WiFi, escáner multiplexor para Mercedes-Benz", price: 8500000, category: "Automotriz", img: "img/p4/01-Sa9f98438df4c472cadd70caf6cf56161E.webp",
+        id: 4, name: "MB Star C4 SD Connect DOIP con WiFi, escáner multiplexor para Mercedes-Benz", price: 5358843, oldPrice: 6331263, category: "Automotriz", img: "img/p4/01.jpg",
         gallery: [
-            "img/p4/01-Sa9f98438df4c472cadd70caf6cf56161E.webp",
-            "img/p4/02-S288e45fde2e34f489c4cb13661f84377g.webp",
-            "img/p4/03-Sa419656a8fa64f688d93010c40b47a69h.webp",
-            "img/p4/04-S8d3fb4a88a0645a2b568f4ee73b70ff6c.webp",
-            "img/p4/05-Se937e19c2dc24de596dff4d8a0323448o.webp",
-            "img/p4/06-S928a1c211b4b473ca079424b1f6ee1b4b.webp",
-            "img/p4/07-Sd57e9fe6417843dcbe622aa74a28be45I.webp",
-            "img/p4/08-S4711ea70320e404a8f1b0f41b287ad148.webp",
-            "img/p4/09-Sb5c999d006174af590d64689160e6441t.webp",
-            "img/p4/10-S51d100731bf441a795cc6cf1ee5cb61c0.webp",
-            "img/p4/11-Sbda9b73baa5448a9bf29830ed795214af.webp",
-            "img/p4/12-S91a5fd2f5af94a729ad743f14960c6f8r.webp"
+            "img/p4/01.jpg",
+            "img/p4/02.jpg",
+            "img/p4/03.jpg",
+            "img/p4/04.jpg",
+            "img/p4/05.jpg",
+            "img/p4/06.jpg"
         ],
-        desc: "Escáner multiplexor MB Star C4 SD Connect con soporte DOIP y conexión WiFi, para diagnóstico de coches, camiones y autobuses Mercedes-Benz.\n\n• Diagnóstico por cable DOIP, cable LAN o conexión inalámbrica WiFi\n• Software versión 2025.03, con actualización de software disponible\n• Codificación y programación en autos y camiones Benz\n• Compatible con coches, camiones y autobuses Mercedes-Benz\n• Soporta múltiples idiomas de diagnóstico\n• Se vende en varias configuraciones: Full Set SSD 2023.09, Full Set SSD 2025.09 y OBD Type SSD 2025.09 (consultar la configuración antes de comprar)\n• Garantía declarada por el fabricante: 2 años",
-        features: ["DOIP + WiFi + cable LAN", "Software 2025.03 actualizable", "Codificación y programación", "Coches, camiones y autobuses Benz", "Multi-idioma"],
-        specs: [["Modelo", "SD Connect C4"],["Interfaz de comunicación", "OBD II, Wi-Fi"],["Soporte inalámbrico", "WiFi"],["Versión del software", "2025.03"],["Versión de hardware", "OS: 2.3.20130523 / CSD: 2.12.20171023"],["Actualización de software", "Sí"],["Voltaje", "24V"],["Potencia", "12W"],["Peso del artículo", "3.5 kg"],["Certificación", "CE"],["Garantía", "2 años"]],
-        rating: 5.0, reviews: 9, sold: "52",
+        desc: "Escáner multiplexor MB Star C4 SD Connect C4 con conexión WiFi y soporte DOIP, para diagnóstico de coches, camiones y autobuses Mercedes-Benz.\n\n• Diagnóstico por cable DOIP, cable LAN o conexión inalámbrica WiFi (sin cables, se apoya la notebook al lado del vehículo)\n• Codificación y programación en autos y camiones Benz\n• Lectura y borrado de códigos en todos los sistemas: motor, ABS, SRS, airbag, transmisión, instrumentación, aire acondicionado y más\n• Adaptación de componentes, registro de baterías y pruebas de actuadores\n• Compatible con Mercedes-Benz de coche, camión y autobús\n• Soporta múltiples idiomas de diagnóstico\n• Peso del equipo: 1,5 kg, sin baterías incluidas\n• Valoración real de compradores: 4.8/5 (39 calificaciones, 129 vendidos) — los clientes destacan el soporte técnico y la facilidad de uso",
+        features: ["DOIP + WiFi + cable LAN", "Codificación y programación", "Coches, camiones y autobuses Benz", "Multi-idioma", "4.8/5 con 39 calificaciones"],
+        specs: [["Modelo", "SD Connect C4 / MB Star C4"], ["Interfaz de comunicación", "OBD II, Wi-Fi"], ["Soporte inalámbrico", "WiFi"], ["Actualización de software", "Disponible"], ["Baterías incluidas", "No"], ["Peso del artículo", "1,5 kg"], ["Uso", "Diagnóstico de autos y camiones Mercedes-Benz"]],
+        rating: 4.8, reviewsTotal: 39, sold: "129",
+        reviews: [
+            { name: "A***s", stars: 5, date: "25 AGO 2026", text: "Absolutamente satisfecho tanto con el producto como con el vendedor. Este paquete MB Star C4 + SSD funciona tal como se describe y llegó a tiempo. Recibí asistencia inmediata cuando solicité ayuda al vendedor para configurar el sistema en mi portátil.", imgs: ["img/p4/r1.jpg", "img/p4/r6.jpg"] },
+            { name: "D***c", stars: 5, date: "04 FEB 2026", text: "El dispositivo funciona perfectamente, la comunicación con la tienda es excelente. ¿Quién necesita este dispositivo? ¡Consíguelo sin dudarlo aquí!", imgs: ["img/p4/r2.jpg", "img/p4/r3.jpg"] },
+            { name: "К***ч", stars: 5, date: "08 DIC 2026", text: "Genial. Todo funciona. Todo se instaló de forma remota. Configuré los inyectores e identifiqué los errores.", imgs: ["img/p4/r4.jpg", "img/p4/r5.jpg"] }
+        ],
         related: [1, 5, 7]
     },
     { 
-        id: 5, name: "Adaptador de diagnóstico Mercedes-Benz 38 pines a OBD2 de 16 pines", price: 250000, category: "Automotriz", img: "img/p5/01-S36d76acd863a443aa686bc323a1aceb5V.webp",
+        id: 5, name: "Adaptador de diagnóstico Mercedes-Benz 38 pines a OBD2 de 16 pines", price: 83556, oldPrice: 148332, category: "Automotriz", img: "https://ae-pic-a1.aliexpress-media.com/kf/Se28175f626504f6e9834b405c84af254x.jpg",
         gallery: [
-            "img/p5/01-S36d76acd863a443aa686bc323a1aceb5V.webp",
-            "img/p5/02-S1d21518daad24d1cbdc27636fba45d25n.webp",
-            "img/p5/03-Sf303f5e12fb347ce97b10916735b16c4M.webp",
-            "img/p5/04-S6ca0d53d950a4e93b09bef95693a70a2l.webp",
-            "img/p5/05-S66c2460424b74699ac7603ae1cbc418bt.webp",
-            "img/p5/06-S681f390866204d90bd10d9b4349d5797L.webp",
-            "img/p5/07-S69d8f55ea90d44af95de54bd574dff77u.webp",
-            "img/p5/08-S7381859eadbc40c8b60a59bdbe3af490O.webp",
-            "img/p5/09-S83bf800d8fc64de2b08a17523361b047C.webp"
+            "https://ae-pic-a1.aliexpress-media.com/kf/Se28175f626504f6e9834b405c84af254x.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S153bef54e29b40e79677264c1f44dc5cK.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sf303f5e12fb347ce97b10916735b16c4M.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S1d21518daad24d1cbdc27636fba45d25n.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S6ca0d53d950a4e93b09bef95693a70a2l.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S66c2460424b74699ac7603ae1cbc418bt.jpg"
         ],
-        desc: "Cable adaptador que convierte el conector de diagnóstico de 38 pines de los Mercedes-Benz antiguos en un puerto OBD2 estándar de 16 pines, para poder usar escáneres y herramientas OBD2/EOBD actuales.\n\n• Conector macho de 38 pines que se enchufa al puerto original del vehículo\n• Conector hembra de 16 pines compatible con escáneres OBD2 estándar\n• Permite diagnóstico y lectura de fallos en Mercedes-Benz anteriores a la norma OBD2\n• Carcasa de plástico reforzado con contactos metálicos\n• Compacto y ligero: 10 × 5 × 2 cm y 0,1 kg\n• Certificación CE y garantía de 1 año",
-        features: ["Conector macho 38 pines", "Salida hembra OBD2 de 16 pines", "Para Mercedes-Benz anteriores a OBD2", "Compatible con escáneres OBD2/EOBD", "Carcasa plástica con contactos metálicos", "Certificación CE"],
-        specs: [["Modelo", "38 pin a 16 pin para Benz"],["Marca", "aermotor"],["Conector de entrada", "38 pines macho"],["Conector de salida", "OBD2 16 pines hembra"],["Función", "Cable conector de diagnóstico OBD2/EOBD"],["Material", "Plástico reforzado y metal"],["Dimensiones", "10 × 5 × 2 cm"],["Peso", "0,1 kg"],["Certificación", "CE"],["Origen", "CN"]],
-        rating: 4.7, reviews: 6, sold: "89",
+        desc: "Cable adaptador que convierte el conector de diagnóstico de 38 pines de los Mercedes-Benz antiguos en un puerto OBD2 estándar de 16 pines, para poder usar escáneres y herramientas OBD2/EOBD actuales.\n\n• Conector macho de 38 pines que se enchufa al puerto original del vehículo\n• Conector hembra de 16 pines compatible con escáneres OBD2 estándar\n• Permite diagnóstico y lectura de fallos en Mercedes-Benz anteriores a la norma OBD2 (W124, W140, W202, W210, W220, SLK, etc.)\n• Interfaz de comunicación OBD II, contactos metálicos duraderos para uso repetido\n• Compacto y ligero: 10 × 5 × 2 cm y 0,1 kg\n• Valoración real de compradores: 4.7/5 (85 calificaciones, 600+ vendidos) — funciona perfectamente en SLK230 y W210, buena relación calidad-precio",
+        features: ["Conector macho 38 pines", "Salida hembra OBD2 de 16 pines", "Para Mercedes-Benz anteriores a OBD2", "Compatible con escáneres OBD2/EOBD", "Carcasa plástica con contactos metálicos", "4.7/5 con 600+ vendidos"],
+        specs: [["Interfaz de comunicación", "OBD II"],["Modelo", "38 pin a 16 pin para Benz"],["Conector de entrada", "38 pines macho"],["Conector de salida", "OBD2 16 pines hembra"],["Función", "Cable conector de diagnóstico OBD2/EOBD"],["Dimensiones", "10 × 5 × 2 cm"],["Peso", "0,1 kg"],["Vehículos", "Benz W124, W140, W202, W210, W220, SLK y anteriores a OBD2"]],
+        rating: 4.7, sold: "600+", reviewsTotal: 85,
+        reviews: [
+            { name: "Anónimo", stars: 5, date: "29 NOV 2026", text: "Artículo a un precio excelente, funciona perfectamente en mi SLK230.", imgs: ["https://ae-pic-a1.aliexpress-media.com/kf/A6dc2e1bf23904b5582a4f2b405aed397Q.jpg"] },
+            { name: "m***a", stars: 3, date: "29 MAR 2026", text: "Se ve bien y funciona perfectamente en el Mercedes W210.", imgs: ["https://ae-pic-a1.aliexpress-media.com/kf/A551ef2bd1ac34edcb5dc66d14c39fe19E.jpg"] },
+            { name: "P***D", stars: 5, date: "20 MAY 2026", text: "¡Increíble relación calidad-precio! El producto funciona tal como se describe y el envío fue muy rápido. Sin duda volvería a comprarle a este vendedor y recomiendo el producto al 100%.", imgs: ["https://ae-pic-a1.aliexpress-media.com/kf/Sbd115a07d91349969caa0bd1ea69ffdeC.jpg"] }
+        ],
         related: [1, 4]
     },
     { 
-        id: 6, name: "Dron FPV Axisflying Manta 5 SE V2 Squashed-X 5″, analógico 5.8G con ELRS 2.4G o TBS y GPS", price: 4000000, category: "Drones", img: "img/p6/01-S5728912ae5c54342a99891431dafd1289.webp",
+        id: 6, name: "Dron FPV Axisflying Manta 5 SE V2 Squashed-X 5″, analógico 5.8G con ELRS 2.4G o TBS y GPS", price: 2522022, oldPrice: 3541188, category: "Drones", img: "https://ae-pic-a1.aliexpress-media.com/kf/Sdcaf0df64b40432fbaf39804846a66849.png",
         gallery: [
-            "img/p6/01-S5728912ae5c54342a99891431dafd1289.webp",
-            "img/p6/02-Sc4b49230a2f8474a8a22d2af4c383293C.webp",
-            "img/p6/03-Sc0866a54032343a0b1fef3576c2784c6P.webp",
-            "img/p6/04-S281364d3e3d442a586a2353de65e6df16.webp",
-            "img/p6/05-Ab086a6979c8940f39cc0d79ca15459314.webp"
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sdcaf0df64b40432fbaf39804846a66849.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S4fdcbb0333f34e02b90e6e96e7de422f0.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S5728912ae5c54342a99891431dafd1289.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sc4b49230a2f8474a8a22d2af4c383293C.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sc0866a54032343a0b1fef3576c2784c6P.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S281364d3e3d442a586a2353de65e6df16.jpg"
         ],
-        desc: "Dron FPV de 5 pulgadas para freestyle, montado sobre marco Axisflying Manta 5 SE V2 Squashed-X de fibra de carbono, con video analógico de 5.8 GHz y enlace de control ELRS 2.4G o TBS según la variante elegida.\n\n• Marco Squashed-X de 5\" de fibra de carbono, orientado a freestyle y resistentes a golpes\n• Controlador de vuelo H743 con doble giroscopio\n• Motores brushless AE2207 V2 1960KV preparados para baterías 6S\n• Transmisor de video Smurfs VTX V2 de 5.8 GHz y 1.6 W\n• Receptor de radio ELRS 2.4G o TBS, con GPS integrado\n• Cámara FPV con grabación de video HD 1080p en soporte fijo\n• Peso del dron: 0,5 kg (despegue máximo recomendado por debajo de 1 kg)\n• Velocidad máxima de vuelo de 19 m/s y altitud máxima de 120 m\n• Se vende sin control remoto: hay que emparejarlo con tu emisora",
-        features: ["Marco Squashed-X de 5 pulgadas", "Controlador de vuelo H743", "Motores brushless AE2207 V2 1960KV (6S)", "Video analógico 5.8G 1.6W", "Enlace ELRS 2.4G o TBS con GPS", "Cámara HD 1080p incluida", "Sin control remoto (se empareja con tu emisora)"],
-        specs: [["Marco", "Axisflying Manta 5 SE V2 Squashed-X de 5 pulgadas"],["Controlador de vuelo", "H743 con doble giroscopio"],["Motores", "AE2207 V2 1960KV, 6S"],["Transmisión de video", "Smurfs VTX V2 5.8G 1.6W analógico"],["Enlace de control", "ELRS 2.4G o TBS (según variante)"],["Frecuencias", "2,4 GHz y 5,8 GHz"],["GPS", "Incluido"],["Resolución de video", "1080i/P (1920×1080)"],["Peso del dron", "0,5 kg"],["Velocidad máxima", "≤ 19 m/s"],["Altitud de vuelo", "≤ 120 m"],["Resistencia al viento", "< 10 km/h"],["Protección de hélices", "No incluida"],["Impermeabilidad", "No resistente al agua"],["Control remoto", "No incluido"]],
-        rating: 4.0, reviews: 6, sold: "40",
+        desc: "Dron FPV de 5 pulgadas para freestyle, montado sobre marco Axisflying Manta 5 SE V2 Squashed-X de fibra de carbono, con video analógico de 5.8 GHz y enlace de control ELRS 2.4G o TBS según la variante elegida.\n\n• Marco Squashed-X de 5\" de fibra de carbono, orientado a freestyle y resistentes a golpes\n• Controlador de vuelo H743 con doble giroscopio\n• Motores brushless AE2207 V2 1960KV preparados para baterías 6S\n• Transmisor de video Smurfs VTX V2 de 5.8 GHz y 1.6 W\n• Receptor de radio ELRS 2.4G o TBS; las variantes con GPS llevan módulo integrado\n• Cámara FPV con grabación de video HD 1080p en soporte fijo\n• Peso del dron: 0,5 kg (despegue máximo recomendado por debajo de 1 kg)\n• Velocidad máxima de vuelo de 19 m/s y altitud máxima de 120 m\n• Se vende sin control remoto: hay que emparejarlo con tu emisora\n• Elige la variante al comprar: ELRS 2.4G con/sin GPS o TBS con/sin GPS\n• Valoración real de compradores: 4.0/5 (6 calificaciones, 40 vendidos) — destacan que llega configurado e incluye hélices de repuesto",
+        features: ["Marco Squashed-X de 5 pulgadas", "Controlador de vuelo H743", "Motores brushless AE2207 V2 1960KV (6S)", "Video analógico 5.8G 1.6W", "Variantes ELRS 2.4G o TBS (con/sin GPS)", "Cámara HD 1080p incluida", "Sin control remoto (se empareja con tu emisora)"],
+        specs: [["Marco", "Axisflying Manta 5 SE V2 Squashed-X de 5 pulgadas"],["Controlador de vuelo", "H743 con doble giroscopio"],["Motores", "AE2207 V2 1960KV, 6S"],["Transmisión de video", "Smurfs VTX V2 5.8G 1.6W analógico"],["Enlace de control", "ELRS 2.4G o TBS (según variante)"],["Frecuencias", "2,4 GHz y 5,8 GHz"],["GPS", "Según variante (ELRS o TBS con GPS)"],["Resolución de video", "1080i/P (1920×1080)"],["Peso del dron", "0,5 kg"],["Velocidad máxima", "≤ 19 m/s"],["Altitud de vuelo", "≤ 120 m"],["Conectividad", "WiFi"],["Protección de hélices", "No incluida"],["Impermeabilidad", "No resistente al agua"],["Control remoto", "No incluido"]],
+        rating: 4.0, sold: "40", reviewsTotal: 6,
+        reviews: [
+            { name: "Anónimo", stars: 5, date: "25 MAY 2026", text: "Hasta ahora, todo ha cumplido con mis expectativas, todo va bien. Definitivamente volveré a comprar a través de estos vendedores.", imgs: [] },
+            { name: "Anónimo", stars: 5, date: "12 JUN 2026", text: "Muy bueno, incluye un par de hélices de repuesto y viene configurado, excepto por los interruptores.", imgs: ["https://ae-pic-a1.aliexpress-media.com/kf/Ab086a6979c8940f39cc0d79ca15459314.jpg"] },
+            { name: "U***r", stars: 5, date: "07 MAY 2026", text: "Producto increíble, el vendedor fue excelente. Recibí exactamente lo que pedí a tiempo. Sin duda, volveré a comprarle a este vendedor.", imgs: [] },
+            { name: "H***k", stars: 3, date: "06 JUN 2026", text: "Llegó antes de lo esperado. Juego completo. Uno de los motores parece estar defectuoso. El rodamiento hace un ruido fuerte cuando lo giro con la mano; genera fuerza. Los otros tres motores no tienen este problema; giran de forma normal y silenciosa.", imgs: [] }
+        ],
         related: [2]
     },
     { 
-        id: 7, name: "Adaptador OBD2 AUTOOL reductor de voltaje 24V a 12V para camiones", price: 350000, category: "Automotriz", img: "img/p7/01-H1f9697ad0885484ca6aa639ca680d0356.webp",
+        id: 7, name: "Adaptador OBD2 reductor de voltaje 24V a 12V para camiones", price: 700000, category: "Automotriz", img: "https://ae-pic-a1.aliexpress-media.com/kf/H1f9697ad0885484ca6aa639ca680d0356.jpg",
         gallery: [
-            "img/p7/01-H1f9697ad0885484ca6aa639ca680d0356.webp",
-            "img/p7/02-H5f88d991dc2f4920b32e39f1ae602356N.webp",
-            "img/p7/03-He1209919ead14a80a941e2ff91fbd885b.webp",
-            "img/p7/04-Hc39f251d5ab24c4597f038f595a0a2d8x.webp",
-            "img/p7/05-Ha27e71a687b5444dbb64f9569a37ff956.webp",
-            "img/p7/06-Adf40e79fadbd4792a5e1d01e819ff61fm.webp",
-            "img/p7/07-A43d0e7be0b514853b5efca6d897bad9ey.webp"
+            "https://ae-pic-a1.aliexpress-media.com/kf/H1f9697ad0885484ca6aa639ca680d0356.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/H5f88d991dc2f4920b32e39f1ae602356N.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/He1209919ead14a80a941e2ff91fbd885b.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Hc39f251d5ab24c4597f038f595a0a2d8x.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Ha27e71a687b5444dbb64f9569a37ff956.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Adf40e79fadbd4792a5e1d01e819ff61fm.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/A43d0e7be0b514853b5efca6d897bad9ey.jpg"
         ],
         desc: "Convertidor reductor de voltaje que se enchufa al puerto OBD2 de vehículos de 24 V y entrega 12 V en el conector, para poder usar escáneres y herramientas de diagnóstico de 12 V en camiones y vehículos industriales.\n\n• Entrada 24 V, salida 12 V: protege el escáner contra sobretensión\n• Convertidor DC-DC tipo buck con regulador de voltaje integrado\n• Conector OBD2 estándar de 16 pines macho y hembra, plug and play\n• Indicador luminoso de alimentación\n• Ideal para camiones diésel, autobuses y maquinaria de 24 V\n• Carcasa compacta de 0,1 kg",
         features: ["Entrada 24 V / salida 12 V", "Protege el escáner de sobretensión", "Convertidor DC-DC buck integrado", "Conector OBD2 de 16 pines", "Indicador de alimentación", "Plug and play"],
@@ -577,181 +599,363 @@ const PRODUCTS = [
         related: [1, 4]
     },
     { 
-        id: 8, name: "Cable adaptador de diagnóstico BMW 20 pines a OBD2 de 16 pines", price: 250000, category: "Automotriz", img: "img/p8/01-S9f93cb6e15f34496b026bc4d2f4e39a8n.webp",
+        id: 8, name: "Cable adaptador de diagnóstico BMW 20 pines a OBD2 de 16 pines", price: 95926, category: "Automotriz", img: "https://ae-pic-a1.aliexpress-media.com/kf/Sb9464fe7875a4f31abdb82be802c157af.jpg",
         gallery: [
-            "img/p8/01-S9f93cb6e15f34496b026bc4d2f4e39a8n.webp",
-            "img/p8/02-S9f3cd38c253346eb870c22585ff3ec487.webp",
-            "img/p8/03-S4a87ed11464f4e9e8e3f9e17fbf4cfe0U.webp",
-            "img/p8/04-Sdd437c4b2b4e480d863f7ac18b345473q.webp",
-            "img/p8/05-S9919d4772d51438eae1ca48ef790c463F.webp",
-            "img/p8/06-S84dff6b71349416ebd245481e8614711u.webp",
-            "img/p8/07-A75ef64012e264a39b9542c4d1ef312f6A.webp",
-            "img/p8/08-Aa58bbdb509c94af3950d0b137e5a55dcA.webp",
-            "img/p8/09-Aabfa1d7d8f2c4ed4a149aa5afdceb435J.webp",
-            "img/p8/10-Aa79de28614994155bf230c1ff77c219dt.webp"
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sb9464fe7875a4f31abdb82be802c157af.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/H1b9285cfd9224446bb5441a4525de8801.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/H242f204635de4ef0ad4d3a9035f89d10H.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/H176e129165bd44d19619a9e46f00118bE.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/H869518a68e7e42d7b2cb003343281f32E.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/H13d1b0def3da4610a47fdc5b33ac08859.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S9f3cd38c253346eb870c22585ff3ec487.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S4a87ed11464f4e9e8e3f9e17fbf4cfe0U.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sdd437c4b2b4e480d863f7ac18b345473q.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S9919d4772d51438eae1ca48ef790c463F.jpg"
         ],
-        desc: "Cable adaptador que convierte el conector redondo de 20 pines de los BMW antiguos en un conector estándar OBD2 de 16 pines, para poder usar escáneres OBDII e interfaces de diagnóstico con el software de BMW.\n\n• Conector hembra de 20 pines (round) a OBD2 de 16 pines\n• Para BMW E36, E38, E39, E46, E53 (X5) y Z3 con conector de 20 pines\n• Funciona con ISTA/D, INPA, EDIABAS y escáneres OBDII genéricos\n• Lectura y borrado de códigos de todos los módulos: motor, ABS, airbag, etc.\n• Plug & Play: se alimenta del propio puerto, sin batería ni drivers\n• Cable reforzado con conectores moldeados",
-        features: ["20 pines a OBD2 de 16 pines", "BMW E36/E38/E39/E46/E53/Z3", "ISTA/D, INPA, EDIABAS", "Plug & Play, sin drivers", "Certificación CE"],
-        specs: [["Conector", "20 pines round (hembra) a OBD2 16 pines"],["Compatibilidad", "BMW E36, E38, E39, E46, E53 (X5), Z3"],["Software", "ISTA/D, INPA, EDIABAS, escáneres OBDII"],["Marca", "VSTM"],["Modelo", "BMW 20 pin"],["Material", "Plástico / cable reforzado"],["Peso del artículo", "0.16 kg"],["Certificación", "CE"],["Inalámbrico", "No"],["Batería incluida", "No"]],
-        rating: 4.7, reviews: 107, sold: "1.000+",
+        desc: "Cable adaptador que convierte el conector redondo de 20 pines de los BMW antiguos en un conector estándar OBD2 de 16 pines, para poder usar escáneres OBDII e interfaces de diagnóstico con el software de BMW.\n\n• Conector hembra de 20 pines (round) a OBD2 de 16 pines\n• Para BMW E36, E38, E39, E46, E53 (X5) y Z3 con conector de 20 pines\n• Funciona con ISTA/D, INPA, EDIABAS y escáneres OBDII genéricos\n• Lectura y borrado de códigos de todos los módulos: motor, ABS, airbag, etc.\n• Plug & Play: se alimenta del propio puerto, sin batería ni drivers\n• Cable reforzado con conectores moldeados\n• Producto original de China continental, vendido por unidad, sin baterías incluidas\n• Valoración real de compradores: 5.0/5 en la publicación actual",
+        features: ["20 pines a OBD2 de 16 pines", "BMW E36/E38/E39/E46/E53/Z3", "ISTA/D, INPA, EDIABAS", "Plug & Play, sin drivers", "Sin baterías incluidas"],
+        specs: [["Conector", "20 pines round (hembra) a OBD2 16 pines"],["Compatibilidad", "BMW E36, E38, E39, E46, E53 (X5), Z3"],["Software", "ISTA/D, INPA, EDIABAS, escáneres OBDII"],["Marca", "VSTM"],["Modelo", "BMW 20 pin"],["Material", "Plástico / cable reforzado"],["Peso del artículo", "0.2 kg"],["Baterías incluidas", "No"],["Inalámbrico", "No"],["Origen", "China continental"]],
+        rating: 5.0, sold: "10", reviewsTotal: 2,
+        reviews: [
+            { name: "Anónimo", stars: 5, date: "04 MAR 2026", text: "", imgs: [] },
+            { name: "D***s", stars: 5, date: "07 ENE 2026", text: "", imgs: [] }
+        ],
         related: [1, 4, 9]
     },
     { 
-        id: 9, name: "Cable adaptador de diagnóstico OBD2 14 pines a 16 pines para Mercedes Benz Sprinter", price: 250000, category: "Automotriz", img: "img/p9/01-S45a12b56ba2a41a1b084d5ab9d57ef7cq.webp",
+        id: 9, name: "Cable adaptador de diagnóstico OBD2 14 pines a 16 pines para Mercedes Benz Sprinter", price: 95702, category: "Automotriz", img: "https://ae-pic-a1.aliexpress-media.com/kf/S34668befe6204902b42eea959303dd461.png",
         gallery: [
-            "img/p9/01-S45a12b56ba2a41a1b084d5ab9d57ef7cq.webp",
-            "img/p9/02-Hec1af3075a7f49a48724d71ef0d78891s.webp",
-            "img/p9/03-Hb0edb46c42e34ed3a2b4551a42594094f.webp",
-            "img/p9/04-Sbe7417885deb445c999ffc439ad4d8b2o.webp",
-            "img/p9/05-S353e1b3235ad42fa971c8342af93302ep.webp"
+            "https://ae-pic-a1.aliexpress-media.com/kf/S34668befe6204902b42eea959303dd461.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/H35084775f2cc4003a5b11030a962ec60V.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/H5e1f97683d764ebb9969b534d6ea0333T.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Hb214fb9866ba40a783adf300e1898185B.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/H20e789fd085447a2a8a4517f7c79a734G.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S45a12b56ba2a41a1b084d5ab9d57ef7cq.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Hec1af3075a7f49a48724d71ef0d78891s.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Hb0edb46c42e34ed3a2b4551a42594094f.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sbe7417885deb445c999ffc439ad4d8b2o.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S353e1b3235ad42fa971c8342af93302ep.png"
         ],
         desc: "Cable adaptador de diagnóstico que convierte el conector redondo de 14 pines de Mercedes-Benz Sprinter en un conector estándar OBD2 de 16 pines, para poder usar cualquier escáner OBDII con los vehículos comerciales Mercedes.\n\n• Conector macho de 14 pines (round) a hembra OBD2 de 16 pines\n• Pines completos (Full 14PIN): comunicación estable con el escáner\n• Para Mercedes-Benz Sprinter y utilitarios MB con conector de 14 pines\n• Compatible con escáneres OBDII estándar, sin software propietario\n• Plug & Play: se conecta directo, sin configuración ni alimentación externa\n• Cable reforzado con conectores moldeados de alta resistencia",
         features: ["14 pines a OBD2 de 16 pines", "Pines completos (Full 14PIN)", "Para Mercedes-Benz Sprinter", "Plug & Play con escáner OBDII", "Certificación CE"],
         specs: [["Interfaz de comunicación", "OBD II"],["Tipo de artículo", "Lectores de códigos y herramientas de escaneo"],["Versión de software", "BENZ 14PIN Full"],["Versión de hardware", "BENZ 14PIN Full"],["Marca", "OBDIIVCI"],["Certificación", "CE"],["Lenguaje", "Inglés"],["Batería incluida", "No"],["Soporte inalámbrico", "No"],["Ajuste automotriz", "Ajuste específico para el vehículo"]],
+        rating: 4.3, sold: "102", reviewsTotal: 4,
+        reviews: [
+            { name: "Anónimo", stars: 5, date: "08 FEB 2026", text: "Es muy bueno el producto, muy satisfecha 👌", imgs: [] },
+            { name: "Anónimo", stars: 2, date: "06 MAR 2026", text: "Buen producto aun que tardó llegar", imgs: ["https://ae-pic-a1.aliexpress-media.com/kf/A48d1b7982470486181bfe5915435e5f3z.jpg"] },
+            { name: "Anónimo", stars: 5, date: "03 JUN 2026", text: "", imgs: [] }
+        ],
         related: [5, 8]
     },
     { 
-        id: 10, name: "Interfaz VCI J2534 SM2 ProMax v2.21.22 con Pcmflash para reprogramar ECU Toyota (Scanmatik 2 Pro)", price: 535000, category: "Automotriz", img: "img/p10/01-S247b569a8b5d4493bd42bc34b3a7b58d9.webp",
+        id: 10, name: "Interfaz VCI J2534 SM2 ProMax v2.21.22 con Pcmflash para reprogramar ECU Toyota (Scanmatik 2 Pro)", price: 483802, oldPrice: 1148084, category: "Automotriz", img: "https://ae-pic-a1.aliexpress-media.com/kf/S247b569a8b5d4493bd42bc34b3a7b58d9.png",
         gallery: [
-            "img/p10/01-S247b569a8b5d4493bd42bc34b3a7b58d9.webp",
-            "img/p10/02-Sc4c70dfb96ff4670b8fc0164bb875fdcZ.webp",
-            "img/p10/03-Sd18bf9117af14169b21d78746511b236k.webp",
-            "img/p10/04-S1be9942bebad4072a1c04414a18f42aaC.webp",
-            "img/p10/05-Se5aedde2b1624fac939c981594e6c82ef.webp",
-            "img/p10/06-S05928146cc5343b5bb5b25680a9b20f9Q.webp",
-            "img/p10/07-Abda95c5342284ccea62137a5139ba511U.webp",
-            "img/p10/08-S422484e9c0a643d3ba700bb17111ff64y.webp",
-            "img/p10/09-S1fd9c56c96144392b95a5905ee1e8aa5N.webp",
-            "img/p10/10-S71560f1e1a0d42ed977438b29c792d1a7.webp",
-            "img/p10/11-S9b0ba283c7a3443d8b9e92e6764243125.webp"
+            "https://ae-pic-a1.aliexpress-media.com/kf/S247b569a8b5d4493bd42bc34b3a7b58d9.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sc4c70dfb96ff4670b8fc0164bb875fdcZ.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sd18bf9117af14169b21d78746511b236k.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S1be9942bebad4072a1c04414a18f42aaC.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Se5aedde2b1624fac939c981594e6c82ef.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S05928146cc5343b5bb5b25680a9b20f9Q.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Abda95c5342284ccea62137a5139ba511U.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S422484e9c0a643d3ba700bb17111ff64y.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S1fd9c56c96144392b95a5905ee1e8aa5N.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S71560f1e1a0d42ed977438b29c792d1a7.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S9b0ba283c7a3443d8b9e92e6764243125.jpg"
         ],
         desc: "Interfaz de diagnóstico y reprogramación de ECU tipo Scanmatik 2 Pro (SM2 ProMax) con passthrough J2534, para trabajar con el software de Toyota. Incluye los dongles Pflasher para lectura y escritura de ECU.\n\n• Interfaz SM2 Pro+ J2534 VCI con conector DB25 y cables de conexión\n• Versión de hardware V2.21.22 y versión de software 1.20 / 1.21 (modelo sm2pro v22)\n• Dongles Pflasher verdes incluidos: la variante ofrecida es \"three green dongles\"\n• Alimentación de 12 a 24 V\n• Cable Boot/Bench V4 con línea K, indicador de batería y selector ON / OFF / AUTO, para leer y escribir la ECU fuera del vehículo\n• Conexión passthrough de 100 MBit/s full duplex, sin paquetes perdidos\n• Sin soporte inalámbrico, sin baterías incluidas y sin actualización de software\n• Envío gratis · máximo 1 unidad por comprador a este precio",
         features: ["Passthrough J2534 para Toyota", "Hardware V2.21.22 / software 1.20-1.21", "Dongles Pflasher incluidos", "Cable Boot/Bench V4 con línea K", "Alimentación de 12 a 24 V"],
         specs: [["Marca", "SCANMATIK"],["Nombre del modelo", "sm2pro v22"],["Versión de hardware", "V2.21.22"],["Versión del software", "1.20 / 1.21"],["Voltaje", "12 - 24 V"],["Actualización de software", "No"],["Soporte inalámbrico", "No"],["Baterías incluidas", "No"],["Electrónico", "No"],["Uso", "No telecomunicaciones"],["Producto químico de alta preocupación", "Ninguno"],["Origen", "CN"]],
-        rating: 5.0, reviews: 1, sold: "17",
+        rating: 5.0, sold: "20", reviewsTotal: 1,
+        reviews: [
+            { name: "Anónimo", stars: 5, date: "08 DIC 2026", text: "estubo bien recomiendo el producto si funciona", imgs: ["https://ae-pic-a1.aliexpress-media.com/kf/Abda95c5342284ccea62137a5139ba511U.jpg"] }
+        ],
         related: [4, 1]
     },
     {
-        id: 11, name: "Interfaz de diagnóstico VCI-3 Full Chip para camiones, autobuses y motores pesados (SDP3, WiFi + USB)", price: 1570000, category: "Automotriz", img: "img/p11/01-Sa8e694b8cb3a48a1aba013fe074edcbbQ.webp",
+        id: 11, name: "Interfaz de diagnóstico VCI-3 Full Chip para camiones, autobuses y motores pesados (SDP3, WiFi + USB)", price: 1476458, oldPrice: 3141400, category: "Automotriz", img: "https://ae-pic-a1.aliexpress-media.com/kf/Sa8e694b8cb3a48a1aba013fe074edcbbQ.png",
         gallery: [
-            "img/p11/01-Sa8e694b8cb3a48a1aba013fe074edcbbQ.webp",
-            "img/p11/02-S85bc962499bc4510b79ce06ca844af11s.webp",
-            "img/p11/03-S7565358a9be24f2d9420dbbc7e089e57Z.webp",
-            "img/p11/04-S5ba0eb2429cb4babbc223109d7a430dff.webp",
-            "img/p11/05-Sff031a3a106b421cb553fcdaf7afdffcB.webp",
-            "img/p11/06-S85f6920587bd485bbf69c02618bffc172.webp",
-            "img/p11/07-S0610eaa3d13d42dc8c10d0607bb5f4f7W.webp",
-            "img/p11/08-S1a716ebf79ac4e889ee94e311bc7d1d14.webp"
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sa8e694b8cb3a48a1aba013fe074edcbbQ.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S85bc962499bc4510b79ce06ca844af11s.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S7565358a9be24f2d9420dbbc7e089e57Z.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S5ba0eb2429cb4babbc223109d7a430dff.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sff031a3a106b421cb553fcdaf7afdffcB.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S85f6920587bd485bbf69c02618bffc172.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S0610eaa3d13d42dc8c10d0607bb5f4f7W.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S1a716ebf79ac4e889ee94e311bc7d1d14.jpg"
         ],
-        desc: "La VCI-3 Full Chip es una interfaz de diagnóstico para vehículos pesados: camiones, autobuses, maquinaria agrícola y motores industriales. Es compatible con el software SDP3 versión 2.27 o superior y se conecta al vehículo mediante CAN BUS, el protocolo de diagnóstico de los camiones modernos.\n\nEs versión Full Chip (chip completo), a diferencia de las variantes limitadas del mercado que bloquean funciones.\n\nConectividad dual: conexión WiFi inalámbrica o cable USB.\n\nLuces de estado en la carcasa: ON, API, ERROR, WLAN y POWER.\n\nEl paquete incluye cable de diagnóstico y cable USB. También disponible la variante \"Full Chip Carton\" con estuche.\n\nMáximo 1 unidad por comprador a este precio; llevando 2 unidades se aplica un 3% de descuento.",
-        features: ["WiFi + cable USB (dual)", "Compatible con SDP3 V2.27 o superior", "Versión Full Chip", "Protocolo CAN BUS", "Indicadores ON / API / ERROR / WLAN / POWER"],
-        specs: [["Nombre del producto", "Full Chip VCI-3 Diagnostic Interface"],["Modo de conexión", "WiFi inalámbrico + cable USB (dual)"],["Software compatible", "SDP3 V2.27 o superior"],["Protocolo de comunicación", "CAN BUS"],["Soporte inalámbrico", "No"],["Baterías incluidas", "No"],["Producto químico de alta preocupación", "Ninguno"],["Origen", "CN"]],
-        sold: "3",
+        desc: "La VCI-3 Full Chip es una interfaz de diagnóstico para vehículos pesados: camiones, autobuses, maquinaria agrícola y motores industriales. Es compatible con el software SDP3 versión 2.27 o superior y se conecta al vehículo mediante CAN BUS, el protocolo de diagnóstico de los camiones modernos.\n\nEs versión Full Chip (chip completo), a diferencia de las variantes limitadas del mercado que bloquean funciones.\n\nConectividad dual: conexión WiFi inalámbrica o cable USB.\n\nLuces de estado en la carcasa: ON, API, ERROR, WLAN y POWER.\n\nEl paquete incluye cable de diagnóstico y cable USB. También disponible la variante \"Full Chip Carton\" con estuche.\n\nMáximo 1 unidad por comprador a este precio; llevando 2 unidades se aplica un 3% de descuento.\n\nSegún la ficha del vendedor: interfaz por Wi-Fi y actualizable (\"Actualización de software: SÍ\"), sin baterías incluidas, de origen CN.",
+        features: ["WiFi + cable USB (dual)", "Versión Full Chip V2.61", "Compatible con SDP3 V2.27 o superior", "Protocolo CAN BUS", "Indicadores ON / API / ERROR / WLAN / POWER"],
+        specs: [["Nombre del producto", "Full Chip VCI-3 Diagnostic Interface"],["Versión", "V2.61"],["Modo de conexión", "WiFi inalámbrico + cable USB (dual)"],["Software compatible", "SDP3 V2.27 o superior"],["Protocolo de comunicación", "CAN BUS"],["Actualización de software", "Sí (según ficha del vendedor)"],["Baterías incluidas", "No"],["Producto químico de alta preocupación", "Ninguno"],["Origen", "CN"]],
+        sold: "3", reviewsTotal: 0,
         related: [7, 4]
     },
     {
-        id: 12, name: "Escáner de diagnóstico THINKCAR Thinkdiag 2 / Ediag Plus, bidireccional con CAN FD y codificación ECU en línea", price: 1461000, category: "Automotriz", img: "img/p12/01-Se87bb56977b444568a67408a93e487914.webp",
+        id: 12, name: "Escáner de diagnóstico THINKCAR Thinkdiag 2 / Ediag Plus, bidireccional con CAN FD y codificación ECU en línea", price: 1476892, oldPrice: 2461528, category: "Automotriz", img: "https://ae-pic-a1.aliexpress-media.com/kf/Sf5be7836b93b41db83b4107c1883b5191.jpg",
         gallery: [
-            "img/p12/01-Se87bb56977b444568a67408a93e487914.webp",
-            "img/p12/02-Sb18518dda0e04c91b69f46f036e1e356o.webp",
-            "img/p12/03-S7ef3df60de0b4b04b0096dcd81e87973i.webp",
-            "img/p12/04-Safff9d22a98e4cf1a6b95b9620dfdefbi.webp",
-            "img/p12/05-S98b80d6c764441b2bc69171ae201b1a9C.webp",
-            "img/p12/06-Sd7930c7715bf4d0394b14710076c0df6R.webp",
-            "img/p12/07-Sd1828df06928429992fed1e766d4d55eb.webp",
-            "img/p12/08-S01b0cec9d23745f9b5b713f0ff365e918.webp"
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sf5be7836b93b41db83b4107c1883b5191.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sb31b13aed93942e0ba73869377c6e13cn.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S1aa297598efc493482c8c2d8fc681e3cV.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S7c77823f86c646a1ad348945e409f32e8.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sd2a8c7e874f64678862c123c6430f2c8b.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S8d97f1894e484cdcafb88e19a23042c5s.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Se87bb56977b444568a67408a93e487914.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S7ef3df60de0b4b04b0096dcd81e87973i.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Safff9d22a98e4cf1a6b95b9620dfdefbi.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S98b80d6c764441b2bc69171ae201b1a9C.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sd7930c7715bf4d0394b14710076c0df6R.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sd1828df06928429992fed1e766d4d55eb.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S01b0cec9d23745f9b5b713f0ff365e918.jpg"
         ],
-        desc: "Interfaz de diagnóstico OBD2 Bluetooth para el celular (Android e iOS), versión mejorada del Thinkdiag 1. La oferta se publica en dos variantes: Thinkdiag 2 (THINKCAR) y Ediag Plus (KINGBOLEN); el equipo de las fotos 01 a 06 y 08 es el Thinkdiag 2 y el de la foto 07 es el Ediag Plus.\n\n• Diagnóstico de todos los sistemas del vehículo: motor, ABS, SRS, airbag, ESP, EPB, TPMS, suspensión, puerta, faros, transmisión, refrigeración, inmovilizador y más\n• Protocolo CAN FD y pruebas activas bidireccionales (Active Test): accionar elevalunas, espejos, cerraduras, claxon y electroventilador en segundos\n• Codificación de ECU en línea y AutoAuth para funciones FCA (requiere cuenta FCA)\n• 15 funciones de reinicio; la app muestra Oil Reset, EPB, ABS Bleed, BMS, SAS, DPF e igualamiento de inmovilizador/llave, entre otras\n• 10 modos OBD2 completos de por vida: leer/borrar códigos, datos en vivo, congelar fotograma, prueba O2, apagar MIL, estado I/M, EVAP, modo onboard $9, información VIN y búsqueda de códigos DTC\n• Programación de llaves, 15 reinicios y datos en vivo 4 en 1\n• Auto VIN y soporte TPMS\n• Actualización gratuita durante 1 año\n• 22 idiomas disponibles en el software\n• Conexión Bluetooth, sin batería interna; carcasa compacta de 10 x 8 x 5 cm y 0,55 kg\n• Máximo 20 unidades por comprador a este precio",
-        features: ["Diagnóstico de todos los sistemas", "Pruebas activas bidireccionales", "Codificación ECU en línea", "Protocolo CAN FD", "15 funciones de reinicio", "10 modos OBD2 de por vida", "Actualización gratuita 1 año"],
-        specs: [["Marca", "THINKCAR"],["Tipo de artículo", "Lectores de códigos y herramientas de escaneo"],["Soporte inalámbrico", "Bluetooth"],["Ajuste automotriz", "Ajuste universal"],["Batería incluida", "No"],["Actualización de software", "No"],["Versión del software", "/"],["Versión de hardware", "/"],["Certificación", "CE"],["Número OEM", "/"],["Origen", "CN"],["Producto químico de alta preocupación", "Ninguno"]],
-        rating: 4.8, reviews: 14, sold: "190",
+        desc: "Interfaz de diagnóstico OBD2 Bluetooth para el celular (Android e iOS), versión mejorada del Thinkdiag 1. La oferta se publica en dos variantes: Thinkdiag 2 (THINKCAR) y Ediag Plus (KINGBOLEN); el equipo de las fotos 01 a 06 y 08 es el Thinkdiag 2 y el de la foto 07 es el Ediag Plus.\n\n• Diagnóstico de todos los sistemas del vehículo: motor, ABS, SRS, airbag, ESP, EPB, TPMS, suspensión, puerta, faros, transmisión, refrigeración, inmovilizador y más\n• Protocolo CAN FD y pruebas activas bidireccionales (Active Test): accionar elevalunas, espejos, cerraduras, claxon y electroventilador en segundos\n• Codificación de ECU en línea y AutoAuth para funciones FCA (requiere cuenta FCA)\n• 15 funciones de reinicio; la app muestra Oil Reset, EPB, ABS Bleed, BMS, SAS, DPF e igualamiento de inmovilizador/llave, entre otras\n• 10 modos OBD2 completos de por vida: leer/borrar códigos, datos en vivo, congelar fotograma, prueba O2, apagar MIL, estado I/M, EVAP, modo onboard $9, información VIN y búsqueda de códigos DTC\n• Programación de llaves, 15 reinicios y datos en vivo 4 en 1\n• Auto VIN y soporte TPMS\n• Actualización gratuita durante 1 año\n• 22 idiomas disponibles en el software\n• Conexión Bluetooth, sin batería interna; carcasa compacta de 10 x 8 x 5 cm y 0,55 kg\n• Ajuste universal: funciona con la mayoría de vehículos que usan el estándar OBD II; compatibilidad declarada Android 5.0+ e iOS 9.0+\n• Oferta de la tienda THINKCAR: 600+ vendidos y 4,8 de valoración con más de 120 calificaciones\n• Máximo 20 unidades por comprador a este precio",
+        features: ["Diagnóstico de todos los sistemas", "Pruebas activas bidireccionales", "Codificación ECU en línea", "Protocolo CAN FD", "15 funciones de reinicio", "10 modos OBD2 de por vida", "Actualización gratuita 1 año", "Ajuste universal OBD II"],
+        specs: [["Marca", "THINKCAR"],["Tipo de artículo", "Lectores de códigos y herramientas de escaneo"],["Soporte inalámbrico", "Bluetooth"],["Ajuste automotriz", "Ajuste universal"],["Batería incluida", "No"],["Actualización de software", "Sí (gratuita durante 1 año)"],["Versión del software", "/"],["Versión de hardware", "/"],["Sistema operativo compatible", "Android 5.0+ / iOS 9.0+"],["Certificación", "CE"],["Número OEM", "/"],["Origen", "CN"],["Producto químico de alta preocupación", "Ninguno"]],
+        rating: 4.8, reviews: [
+            { name: "Anónimo", stars: 5, date: "01 SEP 2026", text: "Funciona de maravilla, lo usé durante un año, solucionó el problema del inyector en mi Citroën Gampi, no le veo ningún defecto, es muy práctico y la actualización es gratuita durante 1 año.", imgs: [] },
+            { name: "C***a", stars: 5, date: "15 AGO 2026", text: "Producto excelente con envío rápido y instrucciones claras.", imgs: ["https://ae-pic-a1.aliexpress-media.com/kf/Ab8a3d75faa3f4bec86780fe031d9c115p.jpg"] },
+            { name: "Anónimo", stars: 4, date: "16 OCT 2026", text: "Le he comprado antes y todo funcionó bien. Esto también es bueno.", imgs: ["https://ae-pic-a1.aliexpress-media.com/kf/A7dbf7338c77e4ce19f6668c2e289ba2fI.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/A9c7ec88827cc462ea9fa519279432435e.jpg"] }
+        ], reviewsTotal: 120, sold: "600+",
         related: [1, 4]
     },
     {
-        id: 13, name: "Interfaz de diagnóstico VOCOM 2 II 88890400 con SSD, cable OBD2 para camiones, autobuses y excavadoras Volvo", price: 878000, category: "Automotriz", img: "img/p13/01-S4c952e33422742a6bed86fcd941a2194Y.webp",
+        id: 13, name: "Interfaz de diagnóstico VOCOM 2 II 88890400 con SSD, cable OBD2 para camiones, autobuses y excavadoras Volvo", price: 1119106, oldPrice: 1764356, category: "Automotriz", img: "https://ae-pic-a1.aliexpress-media.com/kf/S4c952e33422742a6bed86fcd941a2194Y.jpg",
         gallery: [
-            "img/p13/01-S4c952e33422742a6bed86fcd941a2194Y.webp",
-            "img/p13/02-Sf5845883e61c467b87b5f856b5f21043q.webp",
-            "img/p13/03-S89e7db4bd9364dc18db81878c20516eap.webp",
-            "img/p13/04-Sdf2c43e21ef9476e9a81bfb533764d35m.webp",
-            "img/p13/05-S680903aa9c2a40d9996733eaf4f762f1T.webp",
-            "img/p13/06-Sbd1ee4f892a44515855e4417563f8d498.webp",
-            "img/p13/07-S7acdedfe0bed49ffb6c25997af1464a9z.webp",
-            "img/p13/08-S0d8256fcdd5c4ed7a76cc9ccf7757573I.webp",
-            "img/p13/09-S933ffce2d60d41989469dfb1dc9d5fd7d.webp",
-            "img/p13/10-Sacd097c313ca41499e036c5411c61d09p.webp"
+            "https://ae-pic-a1.aliexpress-media.com/kf/S4c952e33422742a6bed86fcd941a2194Y.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sf5845883e61c467b87b5f856b5f21043q.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S89e7db4bd9364dc18db81878c20516eap.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sdf2c43e21ef9476e9a81bfb533764d35m.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S680903aa9c2a40d9996733eaf4f762f1T.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sbd1ee4f892a44515855e4417563f8d498.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S7acdedfe0bed49ffb6c25997af1464a9z.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S0d8256fcdd5c4ed7a76cc9ccf7757573I.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S933ffce2d60d41989469dfb1dc9d5fd7d.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sacd097c313ca41499e036c5411c61d09p.jpg"
         ],
-        desc: "Interfaz de diagnóstico VOCOM 2 II (referencia 88890400) con SSD integrado, para trabajar con el software Vocom de camiones, autobuses y maquinaria pesada Volvo.\n\n• Cable de diagnóstico OBD2 de uso pesado, diseñado específicamente para vehículos Volvo\n• Compatible con la interfaz VOCOM2 y con las herramientas de diagnóstico que llevan SSD integrado\n• Las fotos de la ficha muestran el SSD en versión V2.8.150 y en V2.8.241\n• Incluye juego de conectores y cables adaptadores, estuche rígido de transporte y CD\n• Conexión por cable: la ficha declara Soporte inalámbrico = No y Baterías incluidas = no\n• Carcasa de plástico de alta resistencia, pensada para taller y trabajo en campo\n• Peso del artículo 1,5 kg; dimensiones declaradas 10 x 5 x 5 inch (25,4 x 12,7 x 12,7 cm)\n• Certificación de pruebas externas CE\n• Una reseña verificada de la oferta: \"Vocom 2 de excelente calidad. El SSD funciona en un portátil antiguo con Windows 10\"\n• La ficha permite Máx. 1 unidad por comprador a este precio y el envío declarado es Gs. 88.037",
+        desc: "Interfaz de diagnóstico VOCOM 2 II (referencia 88890400) con SSD integrado, para trabajar con el software Vocom de camiones, autobuses y maquinaria pesada Volvo.\n\n• Cable de diagnóstico OBD2 de uso pesado, diseñado específicamente para vehículos Volvo\n• Compatible con la interfaz VOCOM2 y con las herramientas de diagnóstico que llevan SSD integrado\n• Las fotos de la ficha muestran el SSD en versión V2.8.150 y en V2.8.241\n• Incluye juego de conectores y cables adaptadores, estuche rígido de transporte y CD\n• Conexión por cable: la ficha declara Soporte inalámbrico = No y Baterías incluidas = no\n• Carcasa de plástico de alta resistencia, pensada para taller y trabajo en campo\n• Peso del artículo 1,5 kg; dimensiones declaradas 10 x 5 x 5 inch (25,4 x 12,7 x 12,7 cm)\n• Certificación de pruebas externas CE\n• La ficha declara Interfaz de comunicación OBD II, USB y Actualización de software: SÍ\n• La oferta en AliExpress acumula 26 vendidos y valoración media de 3,7 sobre 3 reseñas\n• La ficha permite Máx. 1 unidad por comprador a este precio y el envío declarado es Gs. 88.037",
         features: ["Referencia 88890400 para Volvo", "SSD integrado incluido", "Juego de conectores y cables", "Estuche rígido + CD", "Camiones, autobuses y excavadoras", "Conexión por cable"],
         specs: [["Nombre del modelo", "For Volvo Vocom"],["Tipo de artículo", "Cables y conectores para diagnóstico de automóviles"],["Número OEM", "For Volvo Vocom"],["Versión del software", "For Volvo Vocom"],["Versión de hardware", "For Volvo Vocom"],["Soporte inalámbrico", "No"],["Baterías incluidas", "No"],["Electrónico", "No"],["Material", "Plástico"],["Peso del artículo", "1,5 kg"],["Dimensiones (Largo x Ancho x Alto)", "10 x 5 x 5 inch"],["Certificación de pruebas externas", "CE"],["Voltaje", "0"],["Potencia (W)", "0"],["Origen", "CN"],["Producto químico de alta preocupación", "Ninguno"]],
-        rating: 3.7, reviews: 7, sold: "25",
+        rating: 3.7, reviews: [
+            { name: "Anónimo", stars: 5, date: "24 JUN 2026", text: "Vocom 2 de excelente calidad. El SSD funciona en un portátil antiguo con Windows 10 (no se puede hacer nada más al instalarlo).", imgs: [] },
+            { name: "Anónimo", stars: 5, date: "04 ENE 2026", text: "", imgs: [] },
+            { name: "Anónimo", stars: 5, date: "02 ENE 2026", text: "", imgs: [] }
+        ], reviewsTotal: 3, sold: "26",
         related: [11, 7]
     },
     {
-        id: 14, name: "Software SDP3 2.71 o 2.69 con keygen + XCOM 2.54 + SOPS, programador de diagnóstico para motores de camiones y autobuses Scania (funciona con más PC ilimitados)", price: 190000, category: "Automotriz", img: "img/p14/01-Sb60a6232d5d14324b38b7a921b4995a0N.webp",
+        id: 14, name: "Software SDP3 2.71 o 2.69 con keygen + XCOM 2.54 + SOPS, programador de diagnóstico para motores de camiones y autobuses Scania (funciona con más PC ilimitados)", price: 165104, oldPrice: 381856, category: "Automotriz", img: "https://ae-pic-a1.aliexpress-media.com/kf/Sb60a6232d5d14324b38b7a921b4995a0N.png",
         gallery: [
-            "img/p14/01-Sb60a6232d5d14324b38b7a921b4995a0N.webp",
-            "img/p14/02-Sf43882c6185f4233b1bfdf22c5d9ef2ci.webp",
-            "img/p14/03-Scbf0870a83f84074b53fca1dc9993be4k.webp",
-            "img/p14/04-S6e50f9d1a43c49f59870041d6b7983d1I.webp",
-            "img/p14/05-S997a53e8b2b34520a8fefe99e9eaddfdZ.webp",
-            "img/p14/06-Sb9889964360c4762ab1f2ab213a0f3a0r.webp",
-            "img/p14/07-Ae9dd204c9d82442aae3ee635f28220a4R.webp",
-            "img/p14/08-A4b0297ea664e45f0bedfa6655d414481d.webp",
-            "img/p14/09-S79d8ee2889b04999ab53efb4bc47bd6cl.webp",
-            "img/p14/10-A4f95de8ee6cc48f0bd3c9a9a4f0ca908a.webp",
-            "img/p14/11-S472c787538d34308a32b26c0d6bf04bet.webp",
-            "img/p14/12-S59b18e0755aa458cbc49479029c15ab07.webp"
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sb60a6232d5d14324b38b7a921b4995a0N.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sf43882c6185f4233b1bfdf22c5d9ef2ci.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Scbf0870a83f84074b53fca1dc9993be4k.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S6e50f9d1a43c49f59870041d6b7983d1I.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S997a53e8b2b34520a8fefe99e9eaddfdZ.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sb9889964360c4762ab1f2ab213a0f3a0r.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Ae9dd204c9d82442aae3ee635f28220a4R.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/A4b0297ea664e45f0bedfa6655d414481d.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S79d8ee2889b04999ab53efb4bc47bd6cl.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/A4f95de8ee6cc48f0bd3c9a9a4f0ca908a.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S472c787538d34308a32b26c0d6bf04bet.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S59b18e0755aa458cbc49479029c15ab07.jpg"
         ],
-        desc: "Paquete de software de diagnóstico Scania: SDP3 2.71 o 2.69 con su keygen, XCOM 2.54 y SOPS, para programar y diagnosticar motores de camiones y autobuses Scania desde tu propio PC. Es software y licencia, no la interfaz VCI (para el hardware buscá la ficha de VCI-3 o VOCOM).\n\n• SDP3 en versión 2.71 o 2.69 con keygen incluido para la activación\n• XCOM 2.54 con licencia de autorización de uso ilimitado (\"Unlimited Use All New 2.54 XCOM Authorization license full\")\n• SOPS 2019 para las funciones de reparación y programación de la ECU\n• Scaniamulti 2025.10 / Scania Multi + EPC: la ficha muestra la base de datos de 06.2025 con sus fechas de actualización\n• XCOM 2.54-0 trabaja sobre las listas de ECU reales: ECU3, CM1, TM22, AC3 y demás familias Scania\n• Soporta 21 idiomas (la ficha publica la tabla completa de idiomas)\n• Se instala y activa sin problemas: una reseña verificada del 08 NOV 2026 dice \"Scania Multi 25.50 se instaló y activó sin ningún problema\" y otra del 22 AGO 2026 \"El programa 2.69 está funcionando. Probado en la máquina.\"\n• La oferta se vende en 6 variantes a elegir: SOPS 2019, xcom 2.54, sdp3 2.69, Scaniamulti2025.10, SDP2.71 XCOM y SDP3 2.71 NEW\n• Funciona con más PC ilimitados, según declara la ficha\n• Stock declarado en la oferta: 2138 unidades disponibles",
+        desc: "Paquete de software de diagnóstico Scania: SDP3 2.71 o 2.69 con su keygen, XCOM 2.54 y SOPS, para programar y diagnosticar motores de camiones y autobuses Scania desde tu propio PC. Es software y licencia, no la interfaz VCI (para el hardware buscá la ficha de VCI-3 o VOCOM).\n\n• SDP3 en versión 2.71 o 2.69 con keygen incluido para la activación\n• XCOM 2.54 con licencia de autorización de uso ilimitado (\"Unlimited Use All New 2.54 XCOM Authorization license full\")\n• SOPS 2019 para las funciones de reparación y programación de la ECU\n• Scaniamulti 2025.10 / Scania Multi + EPC: la ficha muestra la base de datos de 06.2025 con sus fechas de actualización\n• XCOM 2.54-0 trabaja sobre las listas de ECU reales: ECU3, CM1, TM22, AC3 y demás familias Scania\n• Soporta 21 idiomas (la ficha publica la tabla completa de idiomas)\n• Se instala y activa sin problemas: una reseña verificada del 08 NOV 2026 dice \"Scania Multi 25.50 se instaló y activó sin ningún problema\" y otra del 22 AGO 2026 \"El programa 2.69 está funcionando. Probado en la máquina.\"\n• La oferta se vende en 6 variantes a elegir: SOPS 2019, xcom 2.54, sdp3 2.69, Scaniamulti2025.10, SDP2.71 XCOM y SDP3 2.71 NEW\n• Funciona con más PC ilimitados, según declara la ficha\n• Stock declarado en la oferta: 2138 unidades disponibles\n• La oferta en AliExpress acumula 459 vendidos con valoración de 4,8 sobre 103 calificaciones",
         features: ["SDP3 2.71 / 2.69 + keygen", "XCOM 2.54 licencia completa", "SOPS 2019 incluido", "Scania Multi + EPC 2025", "21 idiomas soportados", "PC ilimitados"],
         specs: [["Variantes de la oferta", "SOPS 2019 / xcom 2.54 / sdp3 2.69 / Scaniamulti2025.10 / SDP2.71 XCOM / SDP3 2.71 NEW"],["Software incluido", "SDP3 2.71 o 2.69 + keygen, XCOM 2.54, SOPS"],["Aplicación", "Diagnóstico y programación de motores Scania (camiones y autobuses)"],["Idiomas", "21 idiomas"],["Certificación", "EPA,GMP,CE,RoHS,UL,KC,NONE,pse,EAC,TGA,weee,FCC,punto,FDA"],["Producto químico de alta preocupación", "Ninguno"],["Origen", "CN(Origen)"]],
-        rating: 4.8, reviews: 103, sold: "457",
+        rating: 4.8, reviews: [
+            { name: "Anónimo", stars: 5, date: "08 NOV 2026", text: "Scania Multi 25.50 se instaló y activó sin ningún problema. ¡Buen vendedor!", imgs: [] },
+            { name: "Anónimo", stars: 5, date: "02 OCT 2026", text: "Muy satisfecho con la compra. Entrega rápida y, cuando necesité ayuda con la instalación, la comunicación fue excelente. Envié muchos correos electrónicos y respondieron a todos hasta que resolví mi situación.", imgs: [] },
+            { name: "Anónimo", stars: 5, date: "22 AGO 2026", text: "El programa 2.69 está funcionando. Probado en la máquina.", imgs: [] }
+        ], reviewsTotal: 103, sold: "459",
         related: [11, 13]
     },
     {
-        id: 15, name: "Anillo detector de inmovilizador y bobina de inducción, prueba de llave, señal de encendido, ECU y dispositivos antirrobo", price: 68000, category: "Automotriz", img: "img/p15/01-S4b4ecce60770457389f55a6c42edacbdR.webp",
+        id: 15, name: "Anillo detector de inmovilizador y bobina de inducción, prueba de llave, señal de encendido, ECU y dispositivos antirrobo", price: 13736, oldPrice: 148386, rating: 5.0, reviewsTotal: 1, sold: "11", category: "Automotriz", img: "https://ae-pic-a1.aliexpress-media.com/kf/S4b4ecce60770457389f55a6c42edacbdR.jpg",
         gallery: [
-            "img/p15/01-S4b4ecce60770457389f55a6c42edacbdR.webp",
-            "img/p15/02-S616fd3b7c0084f00a0472c7ab2443c70v.webp",
-            "img/p15/03-Sd3eb4e21760447fda801aabe0937adf0s.webp",
-            "img/p15/04-S09758a43990940afa546e19c72710a24m.webp",
-            "img/p15/05-Sd2fd804859a44886a6764bf50e1f9e20D.webp",
-            "img/p15/06-S4d263f2b93354b949c78a7505cc35d23e.webp",
-            "img/p15/07-S8138da054f034d5e827d513e8239e7d6i.webp",
-            "img/p15/08-Se6abad8ec5634a74b3a939e352f366f5J.webp",
-            "img/p15/09-S3b51d1fcb6a349379c36c8c901b4fdea0.webp"
+            "https://ae-pic-a1.aliexpress-media.com/kf/S4b4ecce60770457389f55a6c42edacbdR.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S616fd3b7c0084f00a0472c7ab2443c70v.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sd3eb4e21760447fda801aabe0937adf0s.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S09758a43990940afa546e19c72710a24m.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sd2fd804859a44886a6764bf50e1f9e20D.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S4d263f2b93354b949c78a7505cc35d23e.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S8138da054f034d5e827d513e8239e7d6i.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Se6abad8ec5634a74b3a939e352f366f5J.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S3b51d1fcb6a349379c36c8c901b4fdea0.jpg"
         ],
-        desc: "Anillo detector de bobina de inducción (\"Induction Coil Tester\"), una antena pasiva que se coloca alrededor del contacto o de la llave para saber si el sistema inmovilizador está enviando señal. Se usa en el diagnóstico de inmovilizador, llave y señal de encendido, en pruebas de ECU y en la detección de dispositivos antirrobo.\n\n• Detección instantánea de señal de llave: al pasar una llave/transponder válida frente al anillo, el LED del aro se enciende\n• Indicador LED de estado, sin pilas ni cables: el propio aro se alimenta de la señal inducida\n• Permite detectar el encendido independiente de cada cilindro: el LED rojo indica el estado de encendido de cada cilindro del motor (según la ficha)\n• Diseño compacto y portátil, con cordino de mano y orificios de montaje\n• La ficha lo vende por cantidad: 1 / 2 / 3 / 4 / 5 / 10 / 20 unidades\n• La oferta publicada es la variante Color: A, con stock declarado de \"Solo quedan 1\"\n• Envío gratis a Paraguay, entrega estimada del 18 al 29 de enero\n• La ficha declara Origen CN y \"Producto químico de alta preocupación: Ninguno\"",
+        reviews: [
+            { name: "Anónimo", stars: 5, date: "28 SEP 2026", text: "", imgs: [] }
+        ],
+        desc: "Anillo detector de bobina de inducción (\"Induction Coil Tester\"), una antena pasiva que se coloca alrededor del contacto o de la llave para saber si el sistema inmovilizador está enviando señal. Se usa en el diagnóstico de inmovilizador, llave y señal de encendido, en pruebas de ECU y en la detección de dispositivos antirrobo.\n\n• Detección instantánea de señal de llave: al pasar una llave/transponder válida frente al anillo, el LED del aro se enciende\n• Indicador LED de estado, sin pilas ni cables: el propio aro se alimenta de la señal inducida\n• Permite detectar el encendido independiente de cada cilindro: el LED rojo indica el estado de encendido de cada cilindro del motor (según la ficha)\n• Diseño compacto y portátil, con cordino de mano y orificios de montaje\n• La ficha lo vende por cantidad: 1 / 2 / 3 / 4 / 5 / 10 / 20 unidades\n• La oferta publicada es la variante Color: A, con stock declarado de \"Solo quedan 1\"\n• Envío gratis a Paraguay, entrega estimada del 18 al 29 de enero\n• La ficha declara Origen CN y \"Producto químico de alta preocupación: Ninguno\"\n• 11 vendidos en la publicación original, con valoración de 5,0 sobre 1 calificación\"",
         features: ["Detector de inmovilizador y transponder", "Detección instantánea de señal de llave", "Indicador LED de estado", "Prueba de encendido por cilindro", "Antena de inducción pasiva, sin pilas", "Compacto y portátil, con cordino"],
-        specs: [["Aplicación", "Diagnóstico de inmovilizador, llave y señal de encendido; prueba de bobinas de inducción, pruebas de ECU y detección de dispositivos antirrobo"],["Tipo de artículo", "Anillo / antena de inducción para diagnóstico"],["Variante de la oferta", "Color: A"],["Presentación", "Se vende por cantidad: 1 / 2 / 3 / 4 / 5 / 10 / 20 unidades"],["Alimentación", "Pasiva, por señal inducida (sin pilas)"],["Stock declarado", "Solo quedan 1"],["Envío", "Envío gratis · Entrega estimada 18 - 29 de ENE"],["Producto químico de alta preocupación", "Ninguno"],["Origen", "CN(Origen)"]],
+        specs: [["Aplicación", "Diagnóstico de inmovilizador, llave y señal de encendido; prueba de bobinas de inducción, pruebas de ECU y detección de dispositivos antirrobo"],["Tipo de artículo", "Anillo / antena de inducción para diagnóstico"],["Variante de la oferta", "Color: A"],["Presentación", "Se vende por cantidad: 1 / 2 / 3 / 4 / 5 / 10 / 20 unidades"],["Alimentación", "Pasiva, por señal inducida (sin pilas)"],["Stock declarado", "Solo quedan 1"],["Vendidos y valoración", "11 vendidos · 5,0 sobre 1 calificación"],["Envío", "Envío gratis · Entrega estimada 18 - 29 de ENE"],["Producto químico de alta preocupación", "Ninguno"],["Origen", "CN(Origen)"]],
         sold: "1",
         related: [10, 12]
     },
     {
-        id: 16, name: "KESS V2 V5.017 (EU Red) + KTAG V7.020 4 LED, programador OBD2 para chip tuning y reprogramación de ECU de coches, camiones, tractores y motos", price: 750000, category: "Automotriz", img: "img/p16/01-S372fd77458a54c7f896ecda0c7b5790cW.webp",
+        id: 16, name: "KESS V2 V5.017 (EU Red) + KTAG V7.020 4 LED, programador OBD2 para chip tuning y reprogramación de ECU de coches, camiones, tractores y motos", price: 663524, oldPrice: 1508020, category: "Automotriz", img: "https://ae-pic-a1.aliexpress-media.com/kf/S372fd77458a54c7f896ecda0c7b5790cW.jpg",
         gallery: [
-            "img/p16/01-S372fd77458a54c7f896ecda0c7b5790cW.webp",
-            "img/p16/02-S49f1473d5a5e46f18e9691c765e918bcI.webp",
-            "img/p16/03-Sbd81e47a617040dd8b9fb56931dfd1158.webp",
-            "img/p16/04-S5ddefcb7a5544ab4a88ace992a173d73L.webp",
-            "img/p16/05-S73197b55e97d4a729e20a6185742b76bA.webp",
-            "img/p16/06-S63750c77846541a794e0e645e42c6e13C.webp",
-            "img/p16/07-S40d430a9d50d4a60b790761cc63c3903N.webp",
-            "img/p16/08-S4168639238f54cab8f3ac34c44cc71a1X.webp",
-            "img/p16/09-Saaf6269c866a4ca2a08127d1516615a9W.webp",
-            "img/p16/10-Aabbcb9bbea60449481f70c10a37b5146m.webp",
-            "img/p16/11-A5377d5fcc574429c8c91ccded167cae3Y.webp",
-            "img/p16/12-Aaa068fb6b52d4e66a4076f9c873a2696z.webp",
-            "img/p16/13-Ab4657454f25e4adfab65c3b96f1ee6111.webp",
-            "img/p16/14-Af7c710df4cfd4670b46bdf650ee02a87s.webp",
-            "img/p16/15-Sd5c64052dae141ae91b5d1c6d396ec5bK.webp"
+            "https://ae-pic-a1.aliexpress-media.com/kf/S372fd77458a54c7f896ecda0c7b5790cW.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S49f1473d5a5e46f18e9691c765e918bcI.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sbd81e47a617040dd8b9fb56931dfd1158.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S5ddefcb7a5544ab4a88ace992a173d73L.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S73197b55e97d4a729e20a6185742b76bA.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S63750c77846541a794e0e645e42c6e13C.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S40d430a9d50d4a60b790761cc63c3903N.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S4168639238f54cab8f3ac34c44cc71a1X.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Saaf6269c866a4ca2a08127d1516615a9W.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Aabbcb9bbea60449481f70c10a37b5146m.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/A5377d5fcc574429c8c91ccded167cae3Y.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Aaa068fb6b52d4e66a4076f9c873a2696z.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Ab4657454f25e4adfab65c3b96f1ee6111.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Af7c710df4cfd4670b46bdf650ee02a87s.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sd5c64052dae141ae91b5d1c6d396ec5bK.jpg"
         ],
-        desc: "KESS V2 en su versión EU Red V5.017 junto al KTAG V7.020 de 4 LED: el kit de programador OBD2 para lectura y escritura de ECU y chip tuning, sin abrir la ECU. Trabaja por puerto OBD2 sobre coches, camiones, motos y tractores, y la versión 2.80/5.017 se anuncia como la que corrige los errores clásicos de las copias antiguas.\n\n• Lectura y escritura de ECU directamente por el puerto OBD2 del vehículo, sin desmontar la centralita\n• KESS V2 V5.017 EU Red (Master Version) + KTAG V7.020 de 4 LED para trabajo por banco/PCB\n• Software desbloqueado: la ficha declara las versiones Unlocked 0.01a / 2.80 / 2.53 / 2.47 / 2.25\n• Sin botón de reset de token: la ficha indica \"NO TOKEN RESET BUTTON IS REQUIRED FOR ALL VEHICLES\"\n• La versión 2.80 corrige bugs, optimiza la velocidad de trabajo, elimina el \"Wake Up Error\", el \"RSA Error\", el \"Checksum Error\" y el \"Unmatched key Error\", corrige el Pcr2.1 Unlock y mejora la escritura en muchas ECU\n• Idiomas del programa: español, inglés, alemán, portugués, italiano y francés\n• Incluye cables OBD2, conectores, correas planas, adaptadores, CD y maletín rígido (la ficha muestra el equipo dentro del estuche)\n• La oferta se vende en varias variantes (Color: KESS 5.017, Rojo, gris, BLANCO, Kess Plastic Box) y se envía desde China, Brasil o Polonia: confirmá qué variante incluye la ficha antes de comprar\n• Stock declarado en la oferta: \"Solo quedan 3\" unidades\n• Envío a Paraguay declarado: Gs. 212.442, entrega estimada el 10 de febrero\n• Tienda vendedora: Car Moto Acc Zone Store, 99,0 % de valoraciones positivas y 454 seguidores\n• Los compradores reportan que funciona en Windows 10, que sirve para diésel por OBD2 y que hay quien lo usó en una moto Honda Super Cub 50fi\n• Aviso de la ficha: la descripción está traducida automáticamente",
+        reviews: [
+            { name: "Anónimo", stars: 5, date: "01 MAY 2026", text: "Llegó rápidamente y fue fácil de instalar. Pude ejecutarlo perfectamente en Linux con VirtualBox. Ahora solo necesito soporte para entender cómo funciona esta nueva versión de KESS con OBD2, ya que no entendí cómo activar los módulos S2000 y ME7.4.4 en un banco de pruebas sin el vehículo.", imgs: ["https://ae-pic-a1.aliexpress-media.com/kf/Aabbcb9bbea60449481f70c10a37b5146m.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/A8452ebb8d8f04bac868878b5aa956173q.jpg"] },
+            { name: "Anónimo", stars: 5, date: "26 OCT 2026", text: "Muy bueno, lo recomiendo. Hice un reprogramado en mi Audi A3 1.8T 180hp 8L.", imgs: ["https://ae-pic-a1.aliexpress-media.com/kf/A5377d5fcc574429c8c91ccded167cae3Y.jpg", "https://ae-pic-a1.aliexpress-media.com/kf/A5258dfc7b4ad41ffaf7682d6bea40eb1e.jpg"] },
+            { name: "Anónimo", stars: 5, date: "19 JUN 2026", text: "Todo fue perfecto, bien empaquetado, sin daños. ¡El envío llegó a tiempo! ¡Recomiendo mucho a este vendedor!", imgs: [] }
+        ],
+        desc: "KESS V2 en su versión EU Red V5.017 junto al KTAG V7.020 de 4 LED: el kit de programador OBD2 para lectura y escritura de ECU y chip tuning, sin abrir la ECU. Trabaja por puerto OBD2 sobre coches, camiones, motos y tractores, y la versión 2.80/5.017 se anuncia como la que corrige los errores clásicos de las copias antiguas.\n\n• Lectura y escritura de ECU directamente por el puerto OBD2 del vehículo, sin desmontar la centralita\n• KESS V2 V5.017 EU Red (Master Version) + KTAG V7.020 de 4 LED para trabajo por banco/PCB\n• Software desbloqueado: la ficha declara las versiones Unlocked 0.01a / 2.80 / 2.53 / 2.47 / 2.25\n• Sin botón de reset de token: la ficha indica \"NO TOKEN RESET BUTTON IS REQUIRED FOR ALL VEHICLES\"\n• La versión 2.80 corrige bugs, optimiza la velocidad de trabajo, elimina el \"Wake Up Error\", el \"RSA Error\", el \"Checksum Error\" y el \"Unmatched key Error\", corrige el Pcr2.1 Unlock y mejora la escritura en muchas ECU\n• Idiomas del programa: español, inglés, alemán, portugués, italiano y francés\n• Incluye cables OBD2, conectores, correas planas, adaptadores, CD y maletín rígido (la ficha muestra el equipo dentro del estuche)\n• La oferta se vende en varias variantes (Color: KESS 5.017, Rojo, gris, BLANCO, Kess Plastic Box) y se envía desde China, Brasil o Polonia: confirmá qué variante incluye la ficha antes de comprar\n• Stock declarado en la oferta: \"Solo quedan 3\" unidades\n• Envío a Paraguay declarado: Gs. 212.442, entrega estimada el 10 de febrero\n• Tienda vendedora: Car Moto Acc Zone Store, 99,0 % de valoraciones positivas y 454 seguidores\n• Los compradores reportan que funciona en Windows 10, que sirve para diésel por OBD2 y que hay quien lo usó en una moto Honda Super Cub 50fi\n• Aviso de la ficha: la descripción está traducida automáticamente\n• 500+ vendidos en AliExpress con valoración de 4,7 sobre 72 calificaciones; reseñas reales verificadas (Audi A3 reprogramada, funciona en Linux con VirtualBox)",
         features: ["Lectura y escritura ECU por OBD2", "KESS V2 V5.017 EU Red + KTAG V7.020 4 LED", "Software desbloqueado 2.80 / 2.53 / 2.47 / 2.25", "Sin botón de reset de token", "Corrige RSA, Checksum y Wake Up Error", "Coches, camiones, tractores y motos"],
         specs: [["Versión de hardware", "Online EU Red KESS V5.017 / K-TAG 7.020"],["Versión del software", "Unlocked 0.01a / 2.80 / 2.53 / 2.47 / 2.25"],["Nombre del modelo", "KESS KTAG"],["Función principal", "Best ECU Programmer & Chip Tuning Tool For Car Truck Tractor Motor"],["Voltaje", "12V/24V"],["Variante de la oferta", "Color: KESS 5.017"],["Stock declarado", "Solo quedan 3"],["Envío a Paraguay", "Gs. 212.442 · entrega estimada 10 de FEB"],["Peso del artículo", "1,2 kg"],["Dimensiones (Alto x Ancho x Largo)", "15 x 10 x 20 cm"],["Material", "High Plastic & Metal"],["Baterías incluidas", "No"],["Electrónico", "No"],["Soporte inalámbrico", "No"],["Uso", "No telecomunicaciones"],["Certificación de pruebas externas", "NONE"],["Certificación", "NONE"],["Potencia (W)", "W"],["Producto químico de alta preocupación", "Ninguno"],["Origen", "CN(Origen)"]],
-        rating: 4.7, reviews: 74, sold: "500+",
+        rating: 4.7, reviewsTotal: 72, sold: "500+",
         related: [10, 14]
+    },
+    {
+        id: 17, name: "Red KTAG V7.020 Online versión ilimitada de la UE, programador de chip tuning y reprogramación de ECU por OBD2 y BDM", price: 1205390, oldPrice: 1285390, category: "Automotriz", img: "https://ae-pic-a1.aliexpress-media.com/kf/Sf1f123a2e85740f6915009b98d6e81c7i.png",
+        gallery: [
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sf1f123a2e85740f6915009b98d6e81c7i.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S8f3013e6178e4a929cfa2bb8ad1cf4abp.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sa9b09659b1924571b48231b7c9e53ef8J.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S3e6a7a30d48745b28dfd17b97aaccdcdw.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Se18c6edd2d0b484d871d26ffa2084d92i.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sc9e1b818bfe24963bde668a258381c2eo.jpg"
+        ],
+        desc: "Red KTAG V7.020 en su versión Online de la UE (ilimitada): el programador de chip tuning para leer y escribir la ECU por OBD2 y por BDM, sin abrir la centralita. Es la variante KTAG sola (sin KESS), con hardware y software en la misma versión 7.020.\n\n• Versión Online ilimitada de la UE: actualizaciones continuas y acceso a las funciones sin límite de uso ni de tiempo\n• Hardware KTAG 7.020 RED con software compatible con esa misma versión\n• Soporte para función BDM: programación por banco/PCB con funcionamiento estable\n• La ficha destaca que evita los errores de checksum, asegurando una escritura precisa de la ECU\n• Idiomas del programa: inglés, italiano, alemán, francés, portugués y español\n• Conexión por USB al PC; la oferta publicada es la variante Color: Ktag\n• Certificación CE (cumple normas europeas de seguridad y calidad)\n• Máximo 1 unidad por comprador a este precio\n• Precio de la ficha: Gs. 611.229 con descuento de nuevo comprador (Gs. 1.285.390 sin el descuento), precio mostrado antes de impuestos. En Market4.py se vende a Gs. 1.205.390, ya con envío e impuestos incluidos\n• Envío gratis a Paraguay, entrega estimada del 20 al 31 de enero\n• Tienda vendedora: Auto Diagnostic Tool Direct Store, 98,9 % de valoraciones positivas y 36 seguidores\n• La ficha declara \"Período de actualización gratuita: Ninguno\" y batería incluida: SÍ",
+        features: ["Versión Online ilimitada de la UE", "Hardware y software KTAG 7.020 RED", "Soporte para función BDM", "Evita errores de checksum", "Lectura y escritura ECU por OBD2", "6 idiomas, incluido español", "Certificación CE"],
+        specs: [["Nombre del artículo", "Red KTAG Online versión ilimitada de la UE V7.020"],["Versión de hardware", "KTAG 7.020 RED"],["Versión del software", "Compatible con 7.020 (Online ilimitada UE)"],["Variante de la oferta", "Color: Ktag"],["Interfaz de comunicación", "USB"],["Período de actualización gratuita", "Ninguno"],["Batería incluida", "SÍ"],["Tamaño de pantalla", "Otros"],["Soporte inalámbrico", "No"],["Certificación", "CE"],["Idiomas", "Inglés, italiano, alemán, francés, portugués y español"],["Límite de compra", "Máx. 1 uds./comprador a este precio"],["Envío", "Envío gratis · Entrega estimada 20 - 31 de ENE"],["Precio de lista", "Gs. 1.285.390 · con descuento de nuevo comprador Gs. 611.229"],["Precio en Paraguay", "Gs. 1.205.390 (envío e impuestos incluidos)"],["Producto químico de alta preocupación", "Ninguno"]],
+        rating: 4.9, reviewsTotal: 7, sold: "53",
+        related: [16, 14],
+        reviews: [
+            { name: "Anónimo", stars: 5, date: "08 DIC 2026", text: "Se ve bien, aún no lo pruebo." },
+            { name: "Y***r", stars: 5, date: "16 ABR 2026", text: "Recibido de Malasia, en buen estado." }
+        ]
+    },
+    {
+        id: 18, name: "Placa de desarrollo ESP32-S3-WROOM-1 N16R8, módulo WiFi 2.4G y Bluetooth para IA e IoT, 44 pines, USB Tipo-C, 16 MB Flash y 8 MB PSRAM", price: 100000, oldPrice: 110102, category: "Electrónica", img: "https://ae-pic-a1.aliexpress-media.com/kf/S41f588c0c4d14a25bdcebe527575b883a.jpg",
+        gallery: [
+            "https://ae-pic-a1.aliexpress-media.com/kf/S41f588c0c4d14a25bdcebe527575b883a.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S04773e43ab30430ea83ce238b856ffdcI.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sfcd4029bafe145f4ad7b01c0de5459487.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sd6f931f375304d599806a609193d7b1ax.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S401c6aa502964dfa85343ce0cd7fa703G.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S26b52803f182431881a1fb8447ce56d0i.jpg"
+        ],
+        desc: "Placa de desarrollo con el módulo ESP32-S3-WROOM-1 en su configuración N16R8: 16 MB de memoria Flash y 8 MB de PSRAM, con 44 pines liberados y conexión USB Tipo-C. Es la versión más completa del ESP32-S3 para proyectos de IA en el borde, IoT y DIY, y es la variante de 1 unidad (sin kits ni packs de 3, 5 o 10).\n\n• Módulo ESP32-S3-WROOM-1 N16R8: doble núcleo Xtensa LX7 a 240 MHz con aceleración por instrucciones para IA\n• 16 MB de Flash y 8 MB de PSRAM en modo opi: alcanza para interfaces gráficas, audio y modelos pequeños\n• WiFi 2.4 GHz y Bluetooth (BLE 5), la misma conectividad que el ESP32 clásico pero con más memoria\n• 44 pines con serigrafía correcta, ideales para prototipar y para placas de expansión de 44 pines\n• Alimentación y programación por USB Tipo-C\n• Compatible con Arduino IDE, ESP-IDF y PlatformIO; para aprovechar toda la memoria se ajusta el tamaño de Flash y PSRAM en la configuración de la placa\n• Los compradores confirman por medición que la Flash es de 16.777.216 bytes (16,00 MB) y la PSRAM de 8.386.279 bytes (8,00 MB)\n• Precio de la ficha: Gs. 20.739 con descuento de nuevo comprador (Gs. 55.051 sin el descuento), precio mostrado antes de impuestos. En Market4.py se vende a Gs. 100.000 (Gs. 110.102 sin descuento), ya con envío e impuestos incluidos\n• Oferta de 1 unidad; la ficha también publica kits de 3, 5 y 10 unidades que acá no se ofrecen",
+        features: ["Módulo ESP32-S3-WROOM-1 N16R8", "16 MB de Flash y 8 MB de PSRAM", "WiFi 2.4 GHz + Bluetooth BLE 5", "44 pines con serigrafía clara", "Conexión USB Tipo-C", "Compatible con Arduino, ESP-IDF y PlatformIO", "Aceleración por instrucciones para IA"],
+        specs: [["Nombre del artículo", "Placa de desarrollo ESP32-S3 N16R8, 44 pines, USB Tipo-C"],["Módulo", "ESP32-S3-WROOM-1 (N16R8)"],["Memoria Flash", "16 MB (16.777.216 bytes medidos por compradores)"],["PSRAM", "8 MB (8.386.279 bytes medidos por compradores), modo opi"],["Microcontrolador", "ESP32-S3, doble núcleo Xtensa LX7 a 240 MHz"],["Conectividad", "WiFi 2.4 GHz + Bluetooth / BLE 5"],["Pines disponibles", "44"],["Puerto", "USB Tipo-C"],["Variante de la oferta", "1 unidad (sin kits de 3, 5 o 10)"],["Uso recomendado", "IA en el borde, IoT, DIY, interfaces gráficas"],["Entorno de desarrollo", "Arduino IDE, ESP-IDF, PlatformIO"],["Precio de lista", "Gs. 55.051 · con descuento de nuevo comprador Gs. 20.739"],["Precio en Paraguay", "Gs. 110.102 · con descuento Gs. 100.000 (envío e impuestos incluidos)"],["Producto químico de alta preocupación", "Ninguno"]],
+        rating: 4.9, reviewsTotal: 517, sold: "5.000+",
+        reviews: [
+            { name: "o***r", stars: 5, date: "27 FEB 2026", text: "ESP32-S3 sólido. Probé el Flash y la PSRAM, y funcionaron perfectamente. Tamaño de la memoria flash: 16.777.216 bytes (16,00 MB). PSRAM encontrada: 8.386.279 bytes (8,00 MB), PSRAM libre: 8.386.035 bytes. Para el máximo rendimiento, usa la placa ESP32-S3-WROOM y añade en el archivo env: board_build.flash_size = 16MB, board_build.psram_size = 8MB, board_build.psram_mode = opi." },
+            { name: "J***l", stars: 5, date: "16 FEB 2026", text: "Esta placa se adapta perfectamente a los módulos de 44 pines del ESP32-S3, y la serigrafía es correcta. Perfecta para diseñar proyectos limpios y listos para usar." },
+            { name: "a***a", stars: 4, date: "30 ENE 2026", text: "Algo que podrías construir tú mismo, pero el esfuerzo sería demasiado grande en comparación con el precio. Aunque se anuncia como \"para ESP32-S3\", también sirve para otros ESP. Las abrazaderas son muy prácticas; las breadboards suelen tener problemas de contacto. Por el precio, una recomendación clara. 👍" },
+            { name: "Anónimo", stars: 5, date: "22 MAY 2026", text: "Probado y funciona perfectamente. Se conecta a mi router TP-Link AX en un abrir y cerrar de ojos. Tuve muchos problemas con el ESP32-D anteriormente, así que esta fue una excelente mejora. Entrega rápida y sin complicaciones." },
+            { name: "Anónimo", stars: 5, date: "31 MAY 2026", text: "Ideal para la visualización de gráficos con toda la PSRAM y flash. Muchos pines desplegados." },
+            { name: "a***r", stars: 5, date: "01 JUL 2026", text: "Lo recibí hoy y revisé todo. Subí un boceto de las especificaciones de la placa. Todo fue confirmado, estoy muy satisfecho. Recomiendo al vendedor." },
+            { name: "t***t", stars: 5, date: "22 OCT 2026", text: "Envío rápido, programa de ejemplo cargado y PSRAM detectado correctamente." },
+            { name: "S***a", stars: 5, date: "30 SEP 2026", text: "El producto es tal como se describe. Muy buena calidad. Entrega rápida. Recomiendo encarecidamente a este vendedor." },
+            { name: "R***a", stars: 5, date: "08 OCT 2026", text: "Todo funciona sin problema. Es la primera vez que compro uno y excelente, ya compré otro." },
+            { name: "Anónimo", stars: 5, date: "16 ABR 2026", text: "Buen producto y entrega rápida, gracias. Funciona muy bien, la memoria flash es de 16 MB." },
+            { name: "s***r", stars: 5, date: "17 ABR 2026", text: "Perfectamente compatible con el S3 de su tienda y ayuda a mantener los proyectos organizados." },
+            { name: "Anónimo", stars: 5, date: "15 OCT 2026", text: "Funciona perfectamente, cargué mi firmware directamente sin ningún problema." },
+            { name: "Anónimo", stars: 5, date: "25 NOV 2026", text: "Lo utilicé para el proyecto de \"asistente de IA\", y todo funciona perfectamente." },
+            { name: "P***n", stars: 5, date: "11 OCT 2026", text: "Funciona bien, pero algunos pines estaban doblados debido a un embalaje insuficiente. Tuve que soldar un puente para que el USB entregara 5V al pin de 5V. Es mi primera vez usando un ESP32." },
+            { name: "Anónimo", stars: 5, date: "27 ABR 2026", text: "Enviado rápidamente, empaquetado de manera excelente, funciona perfectamente." },
+            { name: "Anónimo", stars: 4, date: "26 ENE 2026", text: "Es un microcontrolador increíblemente asequible, sin embargo, los pines de conexión estaban desalineados. La sensibilidad de la radio es increíble para su tamaño." }
+        ]
+    },
+    {
+        id: 19, name: "Herramienta de llaves Xhorse VVDI BEE Key Tool Lite con detección de frecuencia y clonación de transpondedores, funciona con teléfono Android", price: 1000000, oldPrice: 1085702, category: "Automotriz", img: "https://ae-pic-a1.aliexpress-media.com/kf/S651f6a5365504b91a9dc5451e4825dd4E.png",
+        gallery: [
+            "https://ae-pic-a1.aliexpress-media.com/kf/S651f6a5365504b91a9dc5451e4825dd4E.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sefb99280ef4547e1b22aa2b06e73f61a5.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S657a7a48ff434fc1a57bb48d67a7598bV.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S50d2306ba0224296a86a2cf453330894k.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sa4246bf7a9074edcb72885917ba84813T.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S85b04a326a984e91a789620ecba43a962.jpg"
+        ],
+        desc: "Xhorse VVDI BEE Key Tool Lite: la herramienta compacta para trabajar llaves y transpondedores con el teléfono. Detecta la frecuencia del control remoto, clona transpondedores y se maneja desde una app en Android, así que no hace falta una PC dedicada.\n\n• Detección de frecuencia: identifica en qué frecuencia trabaja un control remoto sin desarmar ni adivinar\n• Clonación de transpondedores para duplicar llaves y chips\n• Funciona con teléfono Android a través de la app de Xhorse: la interfaz y el registro quedan en el celular\n• Incluye la promoción de 6 controles remotos de la serie XK gratis (número de parte: Get Free 6PCS XK Series Remotes)\n• Con función R/C (control remoto); no trae función inalámbrica integrada\n• Variante de la oferta: Color Negro, enviado desde China continental\n• Precio de la ficha: Gs. 402.813 con descuento de nuevo comprador (Gs. 542.851 sin el descuento), precio mostrado antes de impuestos. En Market4.py se vende a Gs. 1.000.000 (Gs. 1.085.702 sin descuento), ya con envío e impuestos incluidos\n• Tienda vendedora: AutoKey Pro, con 5 valoraciones y más de 900 unidades vendidas\n• La ficha publica manual del usuario disponible para descargar",
+        features: ["Detección de frecuencia de controles remotos", "Clonación de transpondedores", "Se usa con teléfono Android", "6 controles remotos serie XK gratis", "Función R/C (control remoto)", "Marca Xhorse, línea VVDI BEE"],
+        specs: [["Nombre del artículo", "Xhorse VVDI BEE Key Tool Lite"],["Marca / línea", "Xhorse VVDI BEE"],["Variante de la oferta", "Color: Negro"],["Origen del envío", "China Mainland"],["Detección de frecuencia", "Sí"],["Clonación de transpondedores", "Sí"],["Compatibilidad", "Teléfono Android"],["Función R/C", "Con"],["Función inalámbrica", "No"],["Promoción incluida", "6 controles remotos de la serie XK gratis"],["Número de parte intercambiable", "Xhorse VVDI BEE Key Tool Lite"],["Número de parte del fabricante", "Frequency Detection Transponder Clone"],["Manual del usuario", "Disponible en la ficha"],["Precio de lista", "Gs. 542.851 · con descuento de nuevo comprador Gs. 402.813"],["Precio en Paraguay", "Gs. 1.085.702 · con descuento Gs. 1.000.000 (envío e impuestos incluidos)"],["Producto químico de alta preocupación", "Ninguno"]],
+        rating: 5.0, reviewsTotal: 1, sold: "5",
+        related: [15, 3],
+        reviews: [
+            { name: "Anónimo", stars: 5, date: "06 NOV 2026", text: "Valoración de 5 estrellas: el comprador no escribió un comentario." }
+        ]
+    },
+    {
+        id: 20, name: "Catálogo Electrónico de Piezas DAF EPC RAPIDO 2015.11 + Nitro", price: 289968, oldPrice: 375832, category: "Software", img: "https://ae-pic-a1.aliexpress-media.com/kf/S9887b916a16d4390b5a3dbf69a43dac1u.jpg",
+        gallery: [
+            "https://ae-pic-a1.aliexpress-media.com/kf/S9887b916a16d4390b5a3dbf69a43dac1u.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sd0a3a6812c8945f8bc23e528aafcce2dp.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S9e463d61ec594e2998b00718d8402e37n.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S4ed4e7d2a08c40d0a3346733bf7adda6V.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S67ab8df5ba614df0ba654c18654a55e15.jpg"
+        ],
+        desc: "DAF EPC RAPIDO 2015.11 es el catálogo electrónico de piezas originales para camiones y autobuses DAF Trucks. Incluye el software Nitro PDF reader para visualizar los diagramas de explosión y localizar cada pieza por número de parte.\n\n• EPC (Electronic Parts Catalogue) oficial de DAF Trucks con datos técnicos y números de pieza actualizados a noviembre 2015\n• Interfaz RAPIDO para búsqueda rápida por categoría, sistema o número de chasis\n• Compatible con la mayoría de modelos DAF: CF, XF, XF105, LF, CF75, LF75, etc.\n• Incluye Nitro PDF para abrir los diagramas y manuales técnicos\n• Diagramas de explosión interactivos con numeración de piezas\n• Búsqueda por código de pieza OEM o descripción del componente\n• Ideal para concesionarios, talleres especializados y distribuidores de repuestos\n• Versión digital: se entrega por enlace de descarga o USB (confirmar con el vendedor)\n        • Precio de la oferta: Gs. 144.984 (precio original Gs. 187.916). En Market4.py se vende a Gs. 289.968, precio doble del de la ficha, con envío e impuestos incluidos\n• Valoración: 5,0 ★ (1 calificación) · 4 vendidos\n• Sin actualización de software incluida (la ficha declara 'Actualización de software: no')",
+        features: ["Catálogo electrónico de piezas DAF EPC", "Versión RAPIDO 2015.11", "Incluye lector Nitro PDF", "Diagramas de explosión interactivos", "Búsqueda por número de pieza o chasis", "Para camiones y autobuses DAF"],
+        specs: [["Nombre del artículo", "Catálogo Electrónico de Piezas DAF EPC RAPIDO 2015.11 + Nitro"],["Marca", "DAF Trucks"],["Autor", "alansh"],["Interfaz de comunicación", "Otros"],["Actualización de software", "No"],["Número de artículos", "1"],["Producto químico de alta preocupación", "Ninguno"],["Uso", "No telecomunicaciones"],["Modelos cubiertos", "CF, XF, XF105, LF, CF75, LF75, etc."],["Versión del catálogo", "RAPIDO 2015.11"],["Software incluido", "Nitro PDF Reader"],["Formato de entrega", "Digital (enlace o USB, confirmar con vendedor)"],["Precio de lista", "Gs. 187.916 · con descuento Gs. 144.984"],["Precio en Paraguay", "Gs. 289.968 (doble del precio de la ficha, envío e impuestos incluidos)"]],
+        rating: 5.0, reviewsTotal: 1, sold: "4",
+        related: [15, 19],
+        reviews: [
+            { name: "U***r", stars: 5, date: "21 OCT 2026", text: "Gran vendedor. Muy servicial. Lo recomiendo." }
+        ]
+    },
+    {
+        id: 21, name: "Paquete de Software IMMO OFF: IMMOFF 17, IMMOKiller v1.1, Calculadora PIN 1.3.9, IMMO Doctor V2.1 e IMMO Service v1.2", price: 221152, oldPrice: 819080, category: "Software", img: "https://ae-pic-a1.aliexpress-media.com/kf/S9faf64f4f44b4051bb0e556621db5296p.png",
+        gallery: [
+            "https://ae-pic-a1.aliexpress-media.com/kf/S9faf64f4f44b4051bb0e556621db5296p.png",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S743362a9dd304689abf8ad03bd2b1ef1T.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sd06aea8749a44a1593a596eb742c8ea2u.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S6927561d01d248b58413d09e2f196e9ey.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sea112284296540b7b7f9b6f717bbd0d8r.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Se808803ededb409eaaada70b4a8672547.jpg"
+        ],
+        desc: "Paquete completo de software para inmovilizadores automotrices (IMMO OFF / IMMOKILLER), pensado para talleres y cerrajeros automotrices. Incluye 5 herramientas profesionales en un solo pack:\n\n• IMMOFF 17: funciones de desactivación de inmovilizador para centrales y módulos\n• IMMOKiller v1.1: herramienta de cálculo y eliminación de IMMOKiller en ECU\n• Calculadora de código PIN 1.3.9: cálculo del PIN de inmovilizador por marca\n• IMMO Doctor V2.1: diagnóstico y servicio de sistemas IMMO\n• Herramienta de servicio IMMO v1.2: soporte de operaciones IMMO para distintos protocolos\n\n• Resolución de los materiales y capturas: 1080p\n• Actualización de software incluida según la ficha del producto\n• Entrega digital: el vendedor indica 'Autor: send by email' (los archivos se envían por correo)\n• Contenido destinado a profesionales, para uso responsable en vehículos de los que se acredite la propiedad\n        • Precio de la oferta: Gs. 110.576 (precio original Gs. 409.540). En Market4.py se vende a Gs. 221.152, precio doble del de la ficha, con envío e impuestos incluidos\n• Valoración: sin calificaciones aún (publicación nueva) · 1 vendido",
+        features: ["IMMOFF 17 + IMMOKiller v1.1", "Calculadora de código PIN 1.3.9", "IMMO Doctor V2.1", "Herramienta de servicio IMMO v1.2", "Actualización de software incluida", "Entrega digital por correo"],
+        specs: [["Nombre del artículo", "Nuevo paquete de software IMMO OFF, IMMOFF 17, IMMOKiller v1.1, Calculadora de código PIN 1.3.9, IMMO Doctor V2.1, Herramienta de servicio IMMO v1.2"],["Autor", "send by email"],["Tamaño de pantalla", "Otros"],["Interfaz", "Otros"],["Actualización de software", "SÍ"],["Resolución", "1080p"],["Número de artículos", "1"],["Herramientas incluidas", "IMMOFF 17, IMMOKiller v1.1, Calculadora PIN 1.3.9, IMMO Doctor V2.1, IMMO Service v1.2"],["Formato de entrega", "Digital (envío por correo electrónico)"],["Precio de lista", "Gs. 409.540 · con descuento Gs. 110.576"],["Precio en Paraguay", "Gs. 221.152 (doble del precio de la ficha, envío e impuestos incluidos)"]],
+        sold: "1",
+        related: [15, 19, 20]
+    },
+    {
+        id: 22, name: "IMMO OFF para KIA HYUNDAI: SIEMENS/CONTINENTAL SIMK42/43/47, DELPHI MT38/MT86, BOSCH/KEFICO EDC15C7", price: 539136, oldPrice: 630126, category: "Software", img: "https://ae-pic-a1.aliexpress-media.com/kf/S83ddf3107f234a09b03de49e08c782a8p.jpg",
+        gallery: [
+            "https://ae-pic-a1.aliexpress-media.com/kf/S83ddf3107f234a09b03de49e08c782a8p.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sb971572814bf42ff8fba9b40c84aca7bR.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S3d6ce6d7ff9747ce9c855093f2f0e0982.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sedabb605c9004da59b1da68fb5ce0669p.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/S65b10536906e4c258eca8133ff986000H.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sa0ee2dcc8c154d03b5b5fc84efe17e2a4.jpg"
+        ],
+        desc: "Software IMMO OFF (desactivación de inmovilizador) para centrales KIA/HYUNDAI de los sistemas más usados en la región. Compatible con centrales SIEMENS/CONTINENTAL SIMK42, SIMK43 y SIMK47, DELPHI MT38/MT86 y BOSCH/KEFICO EDC15C7.\n\n• IMMO OFF para SIMENS/CONTIMENTAL SIMK42, SIMK43 y SIMK47\n• Soporte para DELPHI MT38 y MT86\n• Soporte para BOSCH/KEFICO EDC15C7\n• Ideal para cambiar centrales usadas o nuevas sin tener que resolver el inmovilizador\n• Lectura/escritura vía banco o vía OBD según el caso (verificar con el software)\n• Entrega digital por correo electrónico: link de descarga\n• Para uso profesional en vehículos de los que se acredite la propiedad\n        • Precio de la oferta: Gs. 269.568 (precio original Gs. 315.063). En Market4.py se vende a Gs. 539.136, precio doble del de la ficha, con envío e impuestos incluidos\n• Valoración: 4,7 ★ (14 calificaciones) · 45 vendidos",
+        features: ["SIMK42 / SIMK43 / SIMK47 (Siemens/Continental)", "DELPHI MT38 y MT86", "BOSCH/KEFICO EDC15C7", "Desactivación de inmovilizador KIA/HYUNDAI", "Entrega digital por email"],
+        specs: [["Nombre del artículo", "Para KIA HYUNDAI IMMO OFF STUDIO para SIMENS/CONTIMENTAL SIMK42/43/47... para DELPHI-MT38-MT86 para BOSCH/KEFICO EDC15C7... IMMO OFF"],["Centrales compatibles", "SIMK42, SIMK43, SIMK47, DELPHI MT38/MT86, BOSCH/KEFICO EDC15C7"],["Marcas", "KIA / HYUNDAI"],["Peso del artículo", "0,01 kg"],["Baterías incluidas", "No"],["Producto químico de alta preocupación", "Ninguno"],["Uso", "No telecomunicaciones"],["Formato de entrega", "Digital (link de descarga por correo)"],["Precio de lista", "Gs. 315.063 · con descuento Gs. 269.568"],["Precio en Paraguay", "Gs. 539.136 (doble del precio de la ficha, envío e impuestos incluidos)"]],
+        rating: 4.7, reviewsTotal: 14, sold: "45",
+        related: [15, 19, 21],
+        reviews: [
+            { name: "T***n", stars: 5, date: "17 ABR 2026", text: "El proveedor fue excelente y la entrega fue muy rápida y eficiente. Altamente recomendado." },
+            { name: "Р***ч", stars: 5, date: "11 ENE 2026", text: "Todo está bien, funciona perfectamente, el vendedor es excelente, lo recomiendo." },
+            { name: "U***r", stars: 5, date: "03 SEP 2026", text: "Excelente software… envía link de descarga rápido." }
+        ]
+    },
+    {
+        id: 23, name: "XCOM 2.30 (2024) con bases de datos BD09, BD05, BD04 y BD03, compatible con Windows 11", price: 219284, oldPrice: 252050, category: "Software", img: "https://ae-pic-a1.aliexpress-media.com/kf/S4e6bdf19c6294e2e8ee9719ceb2842b4w.jpg",
+        gallery: [
+            "https://ae-pic-a1.aliexpress-media.com/kf/S4e6bdf19c6294e2e8ee9719ceb2842b4w.jpg",
+            "https://ae-pic-a1.aliexpress-media.com/kf/Sc98d8b12e7124d70a7fca82188714c521.jpg"
+        ],
+        desc: "XCOM 2.30 (versión 2024), el programa de diagnóstico y programación de centrales para vehículos Mercedes-Benz, incluyendo soporte para Windows 11. Se entrega con las bases de datos integradas para trabajar con los programadores más usados:\n\n• Compatible con los programadores BD09, BD05, BD04 y BD03 (bases de datos incluidas)\n• Programación y clonación de centrales Mercedes-Benz\n• Soporte para Windows 11 además de Windows 7/10\n• Lectura y escritura de EEPROM/Flash de centrales\n• Ideal para taller de electrónica automotriz y reparadores de centrales\n• Entrega digital: link de descarga (enviado por correo)\n• Uso profesional en vehículos de los que se acredite la propiedad\n        • Precio de la oferta: Gs. 109.642 (precio original Gs. 126.025). En Market4.py se vende a Gs. 219.284, precio doble del de la ficha, con envío e impuestos incluidos\n• Valoración: sin calificaciones aún · publicación nueva",
+        features: ["XCOM 2.30 versión 2024", "Bases de datos BD09, BD05, BD04 y BD03", "Compatible con Windows 11", "Programadores BD03/BD04/BD05/BD09", "Programación de centrales Mercedes-Benz", "Entrega digital por email"],
+        specs: [["Nombre del artículo", "2024 nuevo XCOM 2,30 + CRACK + bd09 bd05 bd04 bd03 soporte win11"],["Versión", "2.30 (2024)"],["Bases de datos incluidas", "BD09, BD05, BD04, BD03"],["Sistema operativo", "Windows 11 (también Windows 7/10)"],["Certificación de pruebas externas", "BQB"],["Origen", "CN"],["Formato de entrega", "Digital (link de descarga)"],["Precio de lista", "Gs. 126.025 · con descuento Gs. 109.642"],["Precio en Paraguay", "Gs. 219.284 (doble del precio de la ficha, envío e impuestos incluidos)"]],
+        sold: "0",
+        related: [22, 21, 20]
     }
 ];
 
@@ -882,7 +1086,7 @@ function showArticle(id) {
                 <div style="font-size:12px;font-weight:700;color:#ff4d1c;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;">Producto del catálogo</div>
                 <h3 style="font-size:15px;line-height:1.4;margin-bottom:8px;color:#1a1a1a;">${escapeHtml(prod.name.substring(0,90))}${prod.name.length>90?"…":""}</h3>
                 <div style="font-size:19px;font-weight:800;color:var(--acento-osc);margin-bottom:10px;">${fmtGs(prod.price)}</div>
-                <button onclick="showDetail(${prod.id})" style="background:#ff4d1c;color:#fff;font-weight:700;font-size:14px;padding:10px 22px;border-radius:22px;border:none;cursor:pointer;">Ver ficha completa →</button>
+                <button onclick="showDetail(${prod.id})" style="background:#0a0a0a;color:#fff;font-weight:700;font-size:14px;padding:10px 22px;border-radius:22px;border:none;cursor:pointer;">Ver ficha completa →</button>
             </div>
         </div>` : "";
 
@@ -914,6 +1118,7 @@ function showDetail(id) {
     const gallery = p.gallery || [p.img];
     
     var thumbsHtml = "";
+    // Generar thumbs solo con las fotos reales disponibles (sin placeholders vacíos)
     if (gallery.length > 1) {
         for (var i = 0; i < gallery.length; i++) {
             var g = gallery[i];
@@ -922,23 +1127,69 @@ function showDetail(id) {
             thumbsHtml += '<img src="' + g + '" alt="">';
             thumbsHtml += '</div>';
         }
-        // 2 casillas vacías placeholder para agregar fotos después
-        for (var j = 0; j < 2; j++) {
-            thumbsHtml += '<div class="thumb" style="border:3px dashed #d1d5db;background:#f9fafb;display:flex;align-items:center;justify-content:center;">';
-            thumbsHtml += '<span style="font-size:24px;color:#9ca3af;">+</span>';
-            thumbsHtml += '</div>';
-        }
     } else {
-        // Si solo hay 1 foto, mostrarla + 2 placeholders
+        // Si solo hay 1 foto, mostrarla
         var firstG = gallery[0] || p.img;
         thumbsHtml += '<div class="thumb active" onclick="changeMainImage(\'' + firstG.replace(/'/g, "\\'") + '\',this)">';
         thumbsHtml += '<img src="' + firstG + '" alt="">';
         thumbsHtml += '</div>';
-        for (var k = 0; k < 2; k++) {
-            thumbsHtml += '<div class="thumb" style="border:3px dashed #d1d5db;background:#f9fafb;display:flex;align-items:center;justify-content:center;">';
-            thumbsHtml += '<span style="font-size:24px;color:#9ca3af;">+</span>';
-            thumbsHtml += '</div>';
-        }
+    }
+
+    // RESEÑAS DE CLIENTES: se arman con los datos reales del producto (p.reviews)
+    const rvList = Array.isArray(p.reviews) ? p.reviews : [];
+    let reviewsHtml = "";
+    if (rvList.length) {
+        const total = rvList.length;
+        const avg = rvList.reduce((s, r) => s + r.stars, 0) / total;
+        const bars = [5, 4, 3].map(function(star) {
+            const n = rvList.filter(r => r.stars === star).length;
+            const pct = Math.round(n / total * 100);
+            const label = star + " estrellas";
+            const fill = star === 5 ? "linear-gradient(90deg,#ff4d1c,#ea580c)" : "#fbbf24";
+            return '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span style="font-size:13px;color:#6b7280;width:70px;">' + label + '</span><div style="flex:1;height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;"><div style="width:' + pct + '%;height:100%;background:' + fill + ';border-radius:999px;"></div></div><span style="font-size:13px;color:#6b7280;width:40px;text-align:right;">' + n + '</span></div>';
+        }).join("");
+        const low = rvList.filter(r => r.stars <= 2).length;
+        reviewsHtml = `
+            <div style="margin-bottom:8px;">
+                <h2 style="font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #ff4d1c;display:inline-block;">⭐ Reseñas de Clientes</h2>
+                <div style="display:flex;gap:24px;flex-wrap:wrap;margin-bottom:24px;padding:20px;background:#f9fafb;border-radius:12px;">
+                    <div style="text-align:center;min-width:120px;">
+                        <div style="font-size:48px;font-weight:800;color:#ea580c;">${avg.toFixed(1)}</div>
+                        <div style="color:var(--acento-osc);font-size:20px;margin-top:4px;">${"★★★★★".slice(0, Math.round(avg))}<span style="color:#d1d5db;">${"★★★★★".slice(0, 5 - Math.round(avg))}</span></div>
+                        <div style="font-size:13px;color:#6b7280;margin-top:4px;">Basado en ${p.reviewsTotal || total} reseña${(p.reviewsTotal || total) > 1 ? "s" : ""}</div>
+                    </div>
+                    <div style="flex:1;min-width:220px;">
+                        ${bars}
+                        <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:13px;color:#6b7280;width:70px;">2-1 estrellas</span><div style="flex:1;height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;"><div style="width:${Math.round(low / total * 100)}%;height:100%;background:#fbbf24;border-radius:999px;"></div></div><span style="font-size:13px;color:#6b7280;width:40px;text-align:right;">${low}</span></div>
+                    </div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:16px;">
+                    ${rvList.map(function(r){
+                        return '<div style="border:1.5px solid #e5e7eb;border-radius:12px;padding:16px;">' +
+                            '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px;flex-wrap:wrap;">' +
+                            '<div style="display:flex;align-items:center;gap:8px;"><span style="font-weight:600;font-size:14px;color:#374151;">' + escapeHtml(r.name) + '</span>' +
+                            '<span style="color:var(--acento-osc);font-size:12px;">' + "★★★★★".slice(0, r.stars) + '</span>' +
+                            '<span style="font-size:11px;color:#16a34a;font-weight:600;">✓ Compra verificada</span></div>' +
+                            '<span style="font-size:12px;color:#9ca3af;">' + escapeHtml(r.date) + '</span></div>' +
+                            (r.text ? '<p style="font-size:14px;color:#374151;line-height:1.6;">' + escapeHtml(r.text) + '</p>' : '') +
+                            (Array.isArray(r.imgs) && r.imgs.length ? '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">' + r.imgs.map(function(src){ return '<img src="' + src + '" referrerpolicy="no-referrer" alt="Foto del comprador" loading="lazy" style="width:90px;height:90px;object-fit:cover;border-radius:10px;border:1px solid #e5e7eb;cursor:zoom-in;" onclick="window.open(this.src,\'_blank\')">'; }).join("") + '</div>' : '') + '</div>';
+                    }).join("")}
+                </div>
+            </div>`;
+    } else if (p.rating) {
+        const n = p.reviews || 0;
+        reviewsHtml = `
+            <div style="margin-bottom:8px;">
+                <h2 style="font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #ff4d1c;display:inline-block;">⭐ Reseñas de Clientes</h2>
+                <div style="display:flex;gap:24px;flex-wrap:wrap;padding:20px;background:#f9fafb;border-radius:12px;">
+                    <div style="text-align:center;min-width:120px;">
+                        <div style="font-size:48px;font-weight:800;color:#ea580c;">${p.rating.toFixed(1)}</div>
+                        <div style="color:var(--acento-osc);font-size:20px;margin-top:4px;">${"★★★★★".slice(0, Math.round(p.rating))}<span style="color:#d1d5db;">${"★★★★★".slice(0, 5 - Math.round(p.rating))}</span></div>
+                        <div style="font-size:13px;color:#6b7280;margin-top:4px;">Basado en ${n} valoración${n === 1 ? "" : "es"}</div>
+                    </div>
+                    <p style="flex:1;min-width:220px;font-size:14px;color:#6b7280;line-height:1.6;">Todavía no publicamos reseñas escritas de este producto. Escribinos por WhatsApp si ya lo usaste: sumamos tu opinión verificada.</p>
+                </div>
+            </div>`;
     }
 
     document.querySelector("#detailPage .container").innerHTML = `
@@ -975,7 +1226,8 @@ function showDetail(id) {
                 ${p.rating ? `<span style="color:var(--acento-osc);font-size:16px;">★★★★★</span>
                 <span style="color:#ea580c;font-weight:700;">${p.rating.toFixed(1)}/5.0</span>
                 <span style="color:#9ca3af;">|</span>` : ''}
-                <span style="color:#6b7280;">${p.sold ? escapeHtml(p.sold) + " vendidos" : "Recién ingresado"}${p.reviews ? " · " + p.reviews + " valoraciones" : ""}</span>
+                <span style="color:#6b7280;">${p.sold ? escapeHtml(p.sold) + " vendidos" : "Recién ingresado"}${p.reviewsTotal || p.reviews ? " · " + (p.reviewsTotal || (Array.isArray(p.reviews) ? p.reviews.length : p.reviews)) + " valoraciones" : ""}</span>
+                ${p.price > 2000000 ? '<span style="color:#16a34a;font-size:13px;font-weight:700;">✓ Envío gratis</span>' : ""}
                 <span style="color:#9ca3af;">|</span>
                 <span style="color:#16a34a;font-weight:600;">✓ Equipo verificado antes de publicar</span>
             </div>
@@ -1112,41 +1364,7 @@ function showDetail(id) {
                 ${editorialHtml}
             </div>` : ''}
 
-            <!-- RESEÑAS DE CLIENTES -->
-            <div style="margin-bottom:8px;">
-                <h2 style="font-size:17px;font-weight:700;color:#1a1a1a;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #ff4d1c;display:inline-block;">⭐ Reseñas de Clientes</h2>
-                <div style="display:flex;gap:24px;margin-bottom:24px;padding:20px;background:#f9fafb;border-radius:12px;">
-                    <div style="text-align:center;min-width:120px;">
-                        <div style="font-size:48px;font-weight:800;color:#ea580c;">4.8</div>
-                        <div style="color:var(--acento-osc);font-size:20px;margin-top:4px;">★★★★★</div>
-                        <div style="font-size:13px;color:#6b7280;margin-top:4px;">Basado en 24 reseñas</div>
-                    </div>
-                    <div style="flex:1;">
-                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span style="font-size:13px;color:#6b7280;width:50px;">5 estrellas</span><div style="flex:1;height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;"><div style="width:85%;height:100%;background:linear-gradient(90deg,#ff4d1c,#ea580c);border-radius:999px;"></div></div><span style="font-size:13px;color:#6b7280;width:40px;text-align:right;">85%</span></div>
-                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span style="font-size:13px;color:#6b7280;width:50px;">4 estrellas</span><div style="flex:1;height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;"><div style="width:10%;height:100%;background:#fbbf24;border-radius:999px;"></div></div><span style="font-size:13px;color:#6b7280;width:40px;text-align:right;">10%</span></div>
-                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span style="font-size:13px;color:#6b7280;width:50px;">3 estrellas</span><div style="flex:1;height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;"><div style="width:3%;height:100%;background:#fbbf24;border-radius:999px;"></div></div><span style="font-size:13px;color:#6b7280;width:40px;text-align:right;">3%</span></div>
-                        <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:13px;color:#6b7280;width:50px;">2-1 estrellas</span><div style="flex:1;height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;"><div style="width:2%;height:100%;background:#fbbf24;border-radius:999px;"></div></div><span style="font-size:13px;color:#6b7280;width:40px;text-align:right;">2%</span></div>
-                    </div>
-                </div>
-
-                <!-- REVIEWS -->
-                <div style="display:flex;flex-direction:column;gap:16px;">
-                    <div style="border:1.5px solid #e5e7eb;border-radius:12px;padding:16px;">
-                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-weight:600;font-size:14px;color:#374151;">Carlos M.</span><span style="color:var(--acento-osc);font-size:12px;">★★★★★</span></div>
-                            <span style="font-size:12px;color:#9ca3af;">Hace 3 días</span>
-                        </div>
-                        <p style="font-size:14px;color:#37415;line-height:1.6;">Excelente producto, llegó rápido y bien empaquetado. Muy recomendable para usar en Paraguay.</p>
-                    </div>
-                    <div style="border:1.5px solid #e5e7eb;border-radius:12px;padding:16px;">
-                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-                            <div style="display:flex;align-items:center;gap:8px;"><span style="font-weight:600;font-size:14px;color:#374151;">María L.</span><span style="color:var(--acento-osc);font-size:12px;">★★★★★</span></div>
-                            <span style="font-size:12px;color:#9ca3af;">Hace 1 semana</span>
-                        </div>
-                        <p style="font-size:14px;color:#37415;line-height:1.6;">Muy buena calidad por el precio. El envío llegó antes de lo esperado. Volvería a comprar.</p>
-                    </div>
-                </div>
-            </div>
+            ${reviewsHtml}
 
             <!-- PRODUCTOS RELACIONADOS -->
             ${p.related && p.related.length ? `
@@ -1211,12 +1429,14 @@ const TOOL_CATS = [
       intro:'El punto de entrada al diagnóstico profesional. Un escáner OBD2 se conecta al puerto de diagnóstico del vehículo y lee códigos de falla, borra testigos en el tablero y muestra datos del motor en tiempo real. Los modelos actuales van más allá: prueban ABS, airbags, caja y hasta hacen pruebas de actuadores sin equipo de taller.' },
     { id:'diag',  icon:'🖥️', name:'Diagnóstico profesional multiprotocolo', products:[4,8,9,10,11,13],
       intro:'Cuando el OBD2 genérico se queda corto: interfaces y escáneres que hablan el idioma específico de cada marca (Mercedes, BMW, Volvo, Scania, Toyota). Permiten codificación de módulos, programación de claves y acceso a sistemas completos del vehículo, no solo al motor.' },
-    { id:'ecu',   icon:'⚙️', name:'Programación y chip tuning ECU', products:[14,16],
+    { id:'ecu',   icon:'⚙️', name:'Programación y chip tuning ECU', products:[14,16,17],
       intro:'Herramientas de banco para leer y reprogramar la centralita del vehículo: borrar modo limp mode, desactivar EGR/DPF por software, subir potencia o recuperar ECUs bloqueadas. Workaround para cuando el trabajo por OBD2 no alcanza.' },
     { id:'cables',icon:'🔌', name:'Cables y adaptadores de diagnóstico', products:[5,7],
       intro:'El eslabón que hace posible conectar: adaptadores de pines, reductores de voltaje 24V→12V para camiones y cables específicos por marca. Baratos pero indispensables — sin el conector correcto, el mejor escáner no habla con el vehículo.' },
-    { id:'inmo',  icon:'🔑', name:'Inmovilizadores y llaves', products:[3,15],
-      intro:'Todo lo relacionado con el sistema antirrobo: clones de mando 433 MHz para puertas y garajes, anillos detectores de inmovilizador, prueba de llaves, bobinas de inducción y señal de encendido. Esencial para cerrajería automotriz y taller eléctrico.' }
+    { id:'inmo',  icon:'🔑', name:'Inmovilizadores y llaves', products:[3,15,19,21,22],
+      intro:'Todo lo relacionado con el sistema antirrobo: clones de mando 433 MHz para puertas y garajes, anillos detectores de inmovilizador, prueba de llaves, bobinas de inducción y señal de encendido. Esencial para cerrajería automotriz y taller eléctrico.' },
+    { id:'soft',  icon:'💿', name:'Software y catálogos técnicos', products:[20,21,22,23],
+      intro:'Programas y documentación digital para el taller: catálogos electrónicos de piezas (EPC), software de diagnóstico y herramientas de programación. Con el catálogo correcto identificás cada repuesto por número de parte y ahorrás horas de búsqueda en el despiece.' }
 ];
 
 // ====== DATOS EDITORIALES: guías y reseñas (texto propio, fotos propias) ======
@@ -1518,7 +1738,7 @@ const ARTICLES = [
         { h:'El método', ul:['Conectar el anillo detector alrededor de la cerradura/bomba y ver si la llave responde (LED)','Probar la bobina de inducción sobre el chip: si hay señal, el problema es del otro lado (antena, módulo, ECU)','Descartar llave por descarte: una segunda llave válida elimina la duda en 5 minutos'] },
         { h:'Herramienta', p:'El anillo detector de inmovilizador + bobina de inducción de nuestro catálogo es el kit mínimo de cerrajería automotriz: cuesta una fracción de un escáner y resuelve el diagnóstico más común del rubro.' }
       ] },
-    { id:'comprar-usado', tag:'Consejos', date:'2026-12-14', prodId:14, img:'img/p14/01-Sb60a6232d5d14324b38b7a921b4995a0N.webp',
+    { id:'comprar-usado', tag:'Consejos', date:'2026-12-14', prodId:14, img:'https://ae-pic-a1.aliexpress-media.com/kf/Sb60a6232d5d14324b38b7a921b4995a0N.png',
       title:'Comprar herramientas de diagnóstico usadas o clonadas: la guía completa para no perder la plata (con evidencia)',
       teaser:'Clones, tokens, licencias, firmware y aduana: cómo verificar de verdad lo que comprás — con capturas de la interface real de SDP3, el menú por menú del sistema y el protocolo oficial de conexión usado como guion de prueba.',
       body:[
@@ -1772,7 +1992,7 @@ function showCompare() {
     const rows = [
         ["Precio", p => `<span class="cmp-price">${fmtGs(p.price)}</span>`],
         ["Categoría", p => escapeHtml(p.category)],
-        ["Valoración", p => p.rating ? "★ " + p.rating.toFixed(1) + "/5 (" + (p.reviews||0) + ")" : "—"],
+        ["Valoración", p => p.rating ? "★ " + p.rating.toFixed(1) + "/5 (" + (p.reviewsTotal || (Array.isArray(p.reviews) ? p.reviews.length : (p.reviews||0))) + ")" : "—"],
         ["Vendidos", p => p.sold ? escapeHtml(p.sold) + "+" : "—"],
         ["Descripción", p => escapeHtml((p.desc||"").substring(0,110)) + ((p.desc||"").length>110?"…":"")],
         ["Lo más destacado", p => p.features ? '<ul style="padding-left:16px;">' + p.features.slice(0,4).map(f=>'<li>'+escapeHtml(f)+'</li>').join("") + '</ul>' : "—"]
