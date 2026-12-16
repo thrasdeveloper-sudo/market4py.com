@@ -42,9 +42,12 @@
         .search-box input:focus { border-color:var(--acento); background:#fff; box-shadow:0 0 0 3px rgba(255,77,28,.12); }
         .search-box::before { content:""; position:absolute; left:12px; top:50%; transform:translateY(-50%); width:16px; height:16px; background:#9ca3af; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20.5 20.5-4.6-4.6'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20.5 20.5-4.6-4.6'/%3E%3C/svg%3E") center/contain no-repeat; pointer-events:none; }
 
-        .header-cart { background:var(--grad-oscuro); border:1px solid #2c2c33; color:#fff; padding:10px 18px; border-radius:10px; font-weight:700; display:flex; align-items:center; gap:8px; transition:transform .15s, box-shadow .2s, border-color .2s; }
+        .header-cart { background:var(--grad-oscuro); border:1px solid #2c2c33; color:#fff; padding:10px 18px; border-radius:10px; font-weight:700; display:flex; align-items:center; gap:8px; transition:transform .15s, box-shadow .2s, border-color .2s; margin-left:auto; }
         .header-cart::before { content:""; width:18px; height:18px; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='21' r='1.6'/%3E%3Ccircle cx='19' cy='21' r='1.6'/%3E%3Cpath d='M1.5 2h3l2.6 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21.5 6H5.6'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='21' r='1.6'/%3E%3Ccircle cx='19' cy='21' r='1.6'/%3E%3Cpath d='M1.5 2h3l2.6 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21.5 6H5.6'/%3E%3C/svg%3E") center/contain no-repeat; }
         .header-cart:hover { transform:translateY(-2px); box-shadow:0 8px 18px rgba(255,77,28,.25); border-color:var(--acento); }
+        /* Modo compacto (pantallas angostas): solo ícono, siempre a la derecha */
+        .header-cart.cart-compact { padding:10px 12px; gap:6px; }
+        .header-cart.cart-compact .cart-label { display:none; }
         .cart-count { background:var(--grad-acento); color:#fff; font-size:12px; min-width:20px; height:20px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; padding:0 5px; box-shadow:0 1px 4px rgba(255,77,28,.5); }
 
         .container { max-width:1240px; margin:28px auto; padding:0 16px; }
@@ -1950,6 +1953,27 @@ function renderProducts() {
 }
 
 // ====== CARRITO ======
+// Auto-detecta el ancho de pantalla y acomoda el botón del carrito:
+// en pantallas angostas (<=480px) queda solo con el ícono, a la derecha;
+// en pantallas más anchas muestra el texto completo.
+function adaptCartButton() {
+    const btn = document.querySelector('.header-cart');
+    if (!btn) return;
+    const w = window.innerWidth || document.documentElement.clientWidth;
+    const compact = w <= 480;
+    btn.classList.toggle('cart-compact', compact);
+    let label = btn.querySelector('.cart-label');
+    if (!label) {
+        label = document.createElement('span');
+        label.className = 'cart-label';
+        btn.insertBefore(label, btn.firstChild);
+    }
+    label.textContent = compact ? '' : 'Carrito';
+    btn.setAttribute('aria-label', compact ? 'Carrito de compras' : 'Abrir carrito');
+}
+window.addEventListener('resize', adaptCartButton);
+window.addEventListener('orientationchange', () => setTimeout(adaptCartButton, 250));
+adaptCartButton();
 function addToCart(id, qtyOverride) {
     let qty = qtyOverride || 1;
     // Si estamos en página de detalle, leer cantidad del selector
