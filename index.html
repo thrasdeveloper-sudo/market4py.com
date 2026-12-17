@@ -2460,7 +2460,16 @@ window.addEventListener("hashchange", routeFromHash);
 renderFilters(); renderSkeleton(); updateCart();
 // Permalinks viejos: #herramientas ahora es la tienda unificada
 if (location.hash === "#herramientas") { try { history.replaceState(null, "", location.pathname + location.search); } catch(e) { location.hash = ""; } }
-setTimeout(() => { routeFromHash(); renderProducts(); }, 400);
+setTimeout(() => {
+    // Si venimos de un link de compartir /pN/ (sin fragment), preservamos /pN/ en la URL
+    // para que el navegador pueda re-leer las meta tags estáticas al compartir de nuevo.
+    const fromShare = sessionStorage.getItem("m4p_from");
+    if (fromShare) {
+        sessionStorage.removeItem("m4p_from");
+        try { history.replaceState(null, "", fromShare + location.hash); } catch(e) {}
+    }
+    routeFromHash(); renderProducts();
+}, 400);
 
 // ====== VISTA PREVIA AL COMPARTIR: /pN/ muestra este producto con su propia tarjeta (og:image, título y precio) ======
 // El array PRODUCTS solo existe en tiempo de ejecución, así que las tarjetas estáticas de
