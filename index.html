@@ -2461,6 +2461,31 @@ renderFilters(); renderSkeleton(); updateCart();
 // Permalinks viejos: #herramientas ahora es la tienda unificada
 if (location.hash === "#herramientas") { try { history.replaceState(null, "", location.pathname + location.search); } catch(e) { location.hash = ""; } }
 setTimeout(() => { routeFromHash(); renderProducts(); }, 400);
+
+// ====== VISTA PREVIA AL COMPARTIR: /pN/ muestra este producto con su propia tarjeta (og:image, título y precio) ======
+// El array PRODUCTS solo existe en tiempo de ejecución, así que las tarjetas estáticas de
+// cada carpeta pN/ se regeneran acá al cargar, usando los mismos datos del catálogo.
+(function injectProductShareTags() {
+    const m = location.pathname.match(/\/p(\d+)\/?$/);
+    if (!m) return;
+    const p = getProduct(+m[1]);
+    if (!p) return;
+    const photo = (p.imgs && p.imgs[0]) || p.img || "";
+    const abs = u => /^(https?:)?\/\//.test(u) ? u : "https://market4py.com/" + u.replace(/^\//, "");
+    const priceTxt = "Gs " + fmtGs(p.price);
+    const setMeta = (prop, content) => {
+        let el = document.querySelector(`meta[property="${prop}"]`) || document.querySelector(`meta[name="${prop}"]`);
+        if (!el) { el = document.createElement("meta"); el.setAttribute("property", prop); document.head.appendChild(el); }
+        if (content) el.setAttribute("content", content);
+    };
+    document.title = `${p.name} — ${priceTxt} | Market4.py`;
+    setMeta("og:type", "product");
+    setMeta("og:title", `${p.name} — ${priceTxt} | Market4.py`);
+    if (photo) setMeta("og:image", abs(photo));
+    if (p.desc) setMeta("og:description", p.desc.replace(/\s+/g, " ").slice(0, 180));
+    setMeta("product:price:amount", String(p.price));
+    setMeta("product:price:currency", "PYG");
+})();
 </script>
 <!-- ====== DATOS ABIERTOS PARA IA: catálogo + guías en JSON-LD (ver llms.txt / llms-full.txt) ====== -->
 <script src="ai-data.js"></script>
