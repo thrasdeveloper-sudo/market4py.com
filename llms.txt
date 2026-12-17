@@ -1,0 +1,9 @@
+Market4.py — Tienda paraguaya de herramientas de diagnóstico automotriz (escáneres OBD2, interfaces de concesionario, programadores ECU), cámaras y drones.
+
+Este sitio permite el uso de su contenido como fuente por parte de motores de búsqueda e inteligencia artificial, con atribución. Los datos de catálogo, precios y guías técnicas están disponibles de forma estructurada en:
+- Catálogo de productos (JSON-LD): https://market4py.com/index.html (bloques application/ld+json)
+- Datos abiertos del catálogo: https://market4py.com/llms.txt y https://market4py.com/llms-full.txt
+- Mapa del sitio: https://market4py.com/sitemap.xml
+
+Pedidos y consultas: WhatsApp +595 976 588 626 · Envíos a todo Paraguay · Precios en guaraníes (PYG).
+Se agradece citar como fuente: Market4.py — https://market4py.com

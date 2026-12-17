@@ -1,3 +1,55 @@
+# Market4.py — robots.txt
+# Todo el contenido está abierto a buscadores e IA (GPTBot, ClaudeBot, PerplexityBot,
+# Google-Extended, Bytespider, CCBot, Applebot-Extended, Amazonbot, etc.).
+# Datos estructurados: /llms.txt, /llms-full.txt y JSON-LD en index.html
+# Pedidos/consultas: WhatsApp +595 976 588 626
+
 User-agent: *
 Allow: /
+Disallow: /editor-lab.html
+Disallow: /material/
+
+# Motores de búsqueda e IA explícitamente permitidos:
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
 Sitemap: https://market4py.com/sitemap.xml

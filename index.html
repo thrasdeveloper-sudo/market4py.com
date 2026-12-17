@@ -16,6 +16,12 @@
     <meta property="og:description" content="Escáneres OBD2, programadores ECU, cámaras y drones. Pedís por WhatsApp, envíos a todo Paraguay.">
     <meta property="og:image" content="https://market4py.com/favicon.png">
     <meta property="og:locale" content="es_PY">
+    <meta property="og:url" content="https://market4py.com/">
+    <link rel="canonical" href="https://market4py.com/">
+    <!-- Datos abiertos para buscadores e IA (llms.txt, sitemap y JSON-LD en el cuerpo) -->
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Datos abiertos del sitio para IA">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="icon" type="image/png" href="favicon.png">
     <style>
         :root { --negro:#0a0a0a; --rojo:var(--acento-osc); --gris-fondo:#f5f6f8; --blanco:#fff; --texto:#2b2b2b; --texto-suave:#6b7280; --borde:#e5e7eb; --exito:#16a34a;
@@ -2452,6 +2458,8 @@ renderFilters(); renderSkeleton(); updateCart();
 if (location.hash === "#herramientas") { try { history.replaceState(null, "", location.pathname + location.search); } catch(e) { location.hash = ""; } }
 setTimeout(() => { routeFromHash(); renderProducts(); }, 400);
 </script>
+<!-- ====== DATOS ABIERTOS PARA IA: catálogo + guías en JSON-LD (ver llms.txt / llms-full.txt) ====== -->
+<script src="ai-data.js"></script>
 
 </body>
 </html>
