@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KESS V2: cómo usarlo de verdad — modos OBD2 y por pines, y el caso del reemplazo de ECU | Market4.py Blog</title>
+    <meta name="description" content="Qué trae la caja, cuándo alcanza el puerto OBD2 y cuándo no queda otra que abrir la ECU, y la &quot;pregunta del millón&quot;: por qué la computadora nueva no prende el auto hasta que copiás la vieja. Incluye además: KESS V2 por OBD2 con Ksuite: leer ID, leer mapa y escribir sin abrir la ECU · EGR y DPF off por OBD2 con KESS V2: el paso a paso y la espera de 3 minutos que salva los inyectores · KESS V2 + KTAG: programar ECU sin abrir el auto (y cuándo sí conviene) · KESS V2 + KTAG: qué es la etapa 2 de tuning y dónde están los límites reales">
+    <link rel="canonical" href="https://market4py.com/blog/kess-como-usar/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Market4.py">
+    <meta property="og:title" content="KESS V2: cómo usarlo de verdad — modos OBD2 y por pines, y el caso del reemplazo de ECU">
+    <meta property="og:description" content="Qué trae la caja, cuándo alcanza el puerto OBD2 y cuándo no queda otra que abrir la ECU, y la &quot;pregunta del millón&quot;: por qué la computadora nueva no prende el auto hasta que copiás la vieja. Incluye además: KESS V2 por OBD2 con Ksuite: leer ID, leer mapa y escribir sin abrir la ECU · EGR y DPF off por OBD2 con KESS V2: el paso a paso y la espera de 3 minutos que salva los inyectores · KESS V2 + KTAG: programar ECU sin abrir el auto (y cuándo sí conviene) · KESS V2 + KTAG: qué es la etapa 2 de tuning y dónde están los límites reales">
+    <meta property="og:image" content="https://market4py.com/img/p16/11-A5377d5fcc574429c8c91ccded167cae3Y.webp">
+    <meta property="og:url" content="https://market4py.com/blog/kess-como-usar/">
+    <meta property="og:locale" content="es_PY">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="KESS V2: cómo usarlo de verdad — modos OBD2 y por pines, y el caso del reemplazo de ECU">
+    <meta name="twitter:description" content="Qué trae la caja, cuándo alcanza el puerto OBD2 y cuándo no queda otra que abrir la ECU, y la &quot;pregunta del millón&quot;: por qué la computadora nueva no prende el auto hasta que copiás la vieja. Incluye además: KESS V2 por OBD2 con Ksuite: leer ID, leer mapa y escribir sin abrir la ECU · EGR y DPF off por OBD2 con KESS V2: el paso a paso y la espera de 3 minutos que salva los inyectores · KESS V2 + KTAG: programar ECU sin abrir el auto (y cuándo sí conviene) · KESS V2 + KTAG: qué es la etapa 2 de tuning y dónde están los límites reales">
+    <meta name="twitter:image" content="https://market4py.com/img/p16/11-A5377d5fcc574429c8c91ccded167cae3Y.webp">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"KESS V2: cómo usarlo de verdad — modos OBD2 y por pines, y el caso del reemplazo de ECU","description":"Qué trae la caja, cuándo alcanza el puerto OBD2 y cuándo no queda otra que abrir la ECU, y la \"pregunta del millón\": por qué la computadora nueva no prende el auto hasta que copiás la vieja. Incluye además: KESS V2 por OBD2 con Ksuite: leer ID, leer mapa y escribir sin abrir la ECU · EGR y DPF off por OBD2 con KESS V2: el paso a paso y la espera de 3 minutos que salva los inyectores · KESS V2 + KTAG: programar ECU sin abrir el auto (y cuándo sí conviene) · KESS V2 + KTAG: qué es la etapa 2 de tuning y dónde están los límites reales","image":"https://market4py.com/img/p16/11-A5377d5fcc574429c8c91ccded167cae3Y.webp","datePublished":"2026-12-20","inLanguage":"es-PY","author":{"@type":"Organization","name":"Equipo Market4.py","url":"https://market4py.com/"},"publisher":{"@type":"Organization","name":"Market4.py","url":"https://market4py.com/","logo":{"@type":"ImageObject","url":"https://market4py.com/og-image.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://market4py.com/blog/kess-como-usar/"},"wordCount":2014,"articleSection":"Análisis"}</script>
+    <style>
+        :root { --negro:#0a0a0a; --texto:#2b2b2b; --texto-suave:#6b7280; --borde:#e5e7eb; --gris-fondo:#f5f6f8; --acento:#ff4d1c; --acento-osc:#c93305; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:var(--gris-fondo); color:var(--texto); line-height:1.6; }
+        a { text-decoration:none; color:inherit; }
+        .top-bar { background:var(--negro); color:#fff; padding:8px 16px; font-size:13.5px; text-align:center; }
+        .top-bar a { color:#fff; font-weight:700; }
+        .container { max-width:900px; margin:auto; padding:24px 16px 40px; }
+        .crumbs { font-size:14px; color:var(--texto-suave); margin-bottom:18px; }
+        .crumbs a { color:var(--acento-osc); font-weight:700; }
+        .blog-article { background:#fff; border-radius:12px; padding:34px 38px; box-shadow:0 2px 6px rgba(0,0,0,.05); }
+        .bc-tag { display:inline-block; background:rgba(255,77,28,.08); color:var(--acento-osc); font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        h1 { font-size:26px; margin-bottom:6px; color:var(--negro); }
+        .ba-meta { font-size:13px; color:#9ca3af; margin-bottom:22px; }
+        .ba-img { width:100%; max-height:300px; object-fit:contain; background:#fafafa; border-radius:10px; padding:10px; margin-bottom:18px; }
+        .blog-article h2 { font-size:19px; margin:26px 0 10px; color:var(--negro); }
+        .blog-article p { margin-bottom:14px; }
+        .blog-article ul { margin:0 0 14px 22px; }
+        .blog-article li { margin-bottom:6px; }
+        .prod-card { margin-top:30px; padding:20px; border:2px solid rgba(255,77,28,.35); border-radius:12px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; background:rgba(255,77,28,.05); }
+        .prod-card img { width:110px; height:110px; object-fit:contain; background:#fff; border-radius:8px; border:1px solid #eee; }
+        .prod-tag { font-size:12px; font-weight:700; color:var(--acento); text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+        .prod-card h3 { font-size:15px; line-height:1.4; margin-bottom:8px; color:#1a1a1a; }
+        .prod-price { font-size:19px; font-weight:800; color:var(--acento-osc); margin-bottom:10px; }
+        .prod-btn { display:inline-block; background:#0a0a0a; color:#fff !important; font-weight:700; font-size:14px; padding:10px 22px; border-radius:22px; }
+        .wa { display:inline-block; margin-top:22px; background:#25d366; color:#04341a !important; font-weight:700; padding:12px 24px; border-radius:24px; font-size:15px; }
+        footer { text-align:center; color:var(--texto-suave); font-size:13px; padding:26px 16px; }
+        footer a { color:var(--acento-osc); font-weight:700; }
+        @media (max-width:700px){ .blog-article{padding:20px 16px;} h1{font-size:22px;} .blog-article h2{font-size:17px;} }
+    </style>
+</head>
+<body>
+    <div class="top-bar">Market4.py — Herramientas de diagnóstico automotriz en Paraguay · <a href="https://market4py.com/">Ir a la tienda</a></div>
+    <main class="container">
+        <nav class="crumbs"><a href="https://market4py.com/">Inicio</a> › <a href="https://market4py.com/#blog">Blog</a> › <strong>KESS V2: cómo usarlo de verdad — modos OBD2 y por …</strong></nav>
+        <article class="blog-article">
+            <span class="bc-tag">Análisis</span>
+            <h1>KESS V2: cómo usarlo de verdad — modos OBD2 y por pines, y el caso del reemplazo de ECU</h1>
+            <div class="ba-meta">📅 2026-12-20 · ✍️ Equipo Market4.py</div>
+            <img class="ba-img" src="https://market4py.com/img/p16/11-A5377d5fcc574429c8c91ccded167cae3Y.webp" alt="KESS V2: cómo usarlo de verdad — modos OBD2 y por pines, y el caso del reemplazo de ECU">
+            <h2>Qué viene en la caja</h2>
+<p>El KESS V2 EU Red llega con el cable USB a la notebook, el LED verde de transmisión de datos y los adaptadores para sus dos modos de trabajo: por protocolo OBD2 (puerto de diagnóstico del vehículo, sin desarmar nada) y &quot;trícolor&quot; o directo por pines (la ECU afuera del auto, conectada con puntas al banco). Lo bueno es que el propio Ksuite te va indicando qué pines y qué conector usar en cada modo.</p>
+<figure style="margin:18px 0;text-align:center;"><img src="https://market4py.com/img/p16/05-S73197b55e97d4a729e20a6185742b76bA.webp" alt="Kit KESS V2 con cables, adaptadores BDM y maletín: los dos modos de conexión OBD2 y por pines" style="max-width:100%;border:1px solid #e5e7eb;border-radius:10px;background:#fff;" loading="lazy"><figcaption style="font-size:13px;color:#6b7280;margin-top:6px;">Kit KESS V2 con cables, adaptadores BDM y maletín: los dos modos de conexión OBD2 y por pines</figcaption></figure>
+<h2>Primeros pasos en Ksuite</h2>
+<p>Conectá el KESS por USB: el equipo queda con el LED rojo encendido. Antes de trabajar, desactivá las actualizaciones online del software — las versiones que corren en Paraguay no se actualizan y mezclar versiones es la vía rápida al error. La interfaz tiene pestañas para autos, motos, camiones, lanchas y maquinaria pesada, e idioma configurable a español.</p>
+<h2>OBD2 o pines: cómo saber cuál te toca</h2>
+<p>En &quot;Car&quot; vas a encontrar las dos pestañas de trabajo: &quot;Kess&quot; (conexión por OBD2) y &quot;Kit&quot; (trabajo esclavizado directo con la ECU, como el KTAG). Muchos vehículos se leen 100% por diagnóstico — pero hay casos donde el OBD2 no alcanza: el ejemplo del video es un Alfa Romeo 159 con ECU Siemens 2 MDD 17, que solo se lee abriéndola y conectándola por pines, tal como muestra el programa. Verificá el modo ANTES de prometerle el trabajo al cliente.</p>
+<h2>El modelo exacto de la ECU no es un trámite</h2>
+<p>El menú no acepta &quot;Chevrolet Aveo 1.8&quot;: pide el modelo EXACTO de la centralita (ej. Siemens, EDC, MS 3.7…). El video lo repite con razón: leer información de la computadora es un trabajo delicado y si entrás por el modelo equivocado, el pinado no va a coincidir. Si dudás, abrila y leé la etiqueta del módulo: es la forma de no equivocarte nunca.</p>
+<h2>La pregunta del millón: la ECU nueva que no prende</h2>
+<p>Compraste la computadora de reposición y el auto no arranca: no está &quot;rota&quot;, no está casada con el inmovilizador del vehículo. La solución con KESS es elegante: leés la ECU vieja (que sí funciona), guardás su archivo y lo grabás en la nueva. El auto la reconoce y arranca. Para esto y para recuperar mapas originales, KESS es exactamente la herramienta indicada.</p>
+<h2>Y el backup, como siempre</h2>
+<p>El propio programa lo recomienda y nosotros lo confirmamos: hacé el backup de la memoria de la ECU antes de cualquier lectura o escritura. Con esa regla, los dos modos de conexión y el modelo exacto del módulo en la mano, el KESS cubre el grueso del trabajo de taller: diagnóstico, reprogramaciones, recuperaciones y reemplazos.</p>
+<h2>Conclusión</h2>
+<p>Guía basada en el video del canal SoloParaMecanicos (74 mil vistas). En nuestro catálogo el KESS V2 V5.017 lleva 4,7/5 de calificación dentro del combo con KTAG. ¿No sabés si tu auto se lee por OBD2 o requiere pines? Mandanos marca, año y modelo de ECU por WhatsApp y te lo confirmamos antes de comprar.</p>
+<h2>📚 KESS V2 por OBD2 con Ksuite: leer ID, leer mapa y escribir sin abrir la ECU</h2>
+<p>El ciclo de contacto que pide el software paso a paso, por qué el tiempo de lectura &quot;miente&quot; los primeros segundos, y el archivo ID que tenés que guardar siempre. Flujo completo en un Sprinter.</p>
+<h2>Todo por el puerto de diagnóstico</h2>
+<p>El flujo completo del video se hace sobre un Mercedes Sprinter Euro 4 (2009) sin abrir ni desconectar la ECU: todo pasa por el puerto OBD2 y el software Ksuite. En el equipo se elige la marca, el modelo, el año y la conexión &quot;on the CAN&quot; — y a partir de ahí, todo son tres funciones: ID, lectura y escritura.</p>
+<h2>Paso 1 — Leer y guardar el ID</h2>
+<p>Función ID → Select → OK, y arranca el ciclo que pide el software: contacto ON → OK, contacto OFF → OK, contacto ON de nuevo → OK. Al terminar, Ksuite ofrece guardar el archivo de ID — renombralo y guardalo. Ese archivito contiene el código exacto de la ECU: es tu comprobante del trabajo y lo vas a necesitar para cualquier escritura posterior.</p>
+<h2>Paso 2 — Lectura del mapa (y el detalle del tiempo)</h2>
+<p>Función Reading → Select, mismo ciclo de contacto. Si la conexión está bien, la lectura arranca con un tiempo estimado… que los primeros 10 a 20 segundos da bastante más largo y después baja al real: no te asustes ni canceles — la advertencia del video es explicita: no apretes OK hasta que la lectura esté TOTALMENTE terminada. Al cerrar, renombrá el archivo con el vehículo y el modelo de ECU y guardá.</p>
+<h2>Paso 3 — Escritura del archivo modificado</h2>
+<p>Función Writing → Select, cargás el archivo preparado (en la demo, un archivo de EGR off), Open → OK, ciclo de contacto y confirmación de que el archivo es el correcto. La escritura muestra barra de progreso; al terminar, contacto OFF → OK y la ECU queda lista para arrancar y manejar. Simple… siempre que la alimentación y la conexión no fallen en medio.</p>
+<h2>Las dos reglas que evitan dramas</h2>
+<ul><li>Batería del auto en buen estado y, si podés, una fuente auxiliar: un corte durante la lectura o la escritura es el clásico trabajo perdido</li><li>Guardar SIEMPRE los tres archivos del trabajo: ID, lectura original y archivo escrito — trazabilidad total para el próximo arreglo</li></ul>
+<h2>Conclusión</h2>
+<p>Guía basada en el video de Universal Information &amp; Entertainment TV (147 mil vistas). Si tu ECU es legible por OBD2, este flujo es la puerta de entrada a las reprogramaciones sin banco — y el KESS V2 es la herramienta más usada para eso. Escribinos por WhatsApp con tu vehículo y confirmamos cobertura y modo de conexión antes de comprar.</p>
+<h2>📚 EGR y DPF off por OBD2 con KESS V2: el paso a paso y la espera de 3 minutos que salva los inyectores</h2>
+<p>Por qué se borran los códigos ANTES de conectar, la doble lectura por seguridad, y la advertencia que evita tener que registrar los inyectores: flujo completo de EGR off en un Peugeot 308.</p>
+<h2>El trabajo más pedido del tuner</h2>
+<p>EGR off y DPF off son de las intervenciones más frecuentes con KESS V2: eliminan por software las funciones que saturan el vehículo y generan los códigos que obligan a entrar al taller. La demo de la guía es un Peugeot 308, y el procedimiento es representativo de cualquier trabajo de este estilo.</p>
+<h2>Antes de conectar: dos condiciones no negociables</h2>
+<ul><li>Borrar TODOS los códigos de error (DTC) de la ECU — el trabajo arranca con la centralita limpia</li><li>Batería del auto en buen estado: el video repite esta advertencia dos veces, porque un corte a mitad de lectura o escritura arruina el archivo y el día</li></ul>
+<h2>Lectura: ID primero, mapa doble después</h2>
+<p>En Ksuite se elige el vehículo, se lee el ID (con su ciclo de contacto) y se guarda la información del auto. Después viene la lectura del mapa con el mismo ciclo encendido/apagado que pide el software. Acá va la buena práctica del video: leer el mapa original DOS VECES. La doble lectura permite comparar que ambas lecturas coincidan antes de tocar nada — si difieren, hubo un problema de conexión y no se avanza.</p>
+<h2>La advertencia de los 3 minutos</h2>
+<p>Con el mapa modificado (EGR off) ya en el equipo, se escribe con la función Writing. Y recién ahí llega el punto crítico que marca la demo: después de insertar el mapa nuevo, NO enciendas el auto por 3 minutos (esperá ~4 para ir tranquilo) — si lo encendés antes, tendrás que registrar los inyectores. Es una espera tonta que evita un paso de programación más; vale la pena.</p>
+<h2>Verificación y el complemento físico</h2>
+<p>Pasada la espera, el vehículo arranca normal y el trabajo queda verificado. El video muestra además el complementos clásico del oficio: bloquear la EGR físicamente (en la demo, con una placa hecha a mano) para que ningún flujo de gases vuelva a ensuciar el múltiple — en vehículos que siguen rodando mucho en off-road es lo que cierra el trabajo del todo.</p>
+<h2>Contexto honesto</h2>
+<p>Estas intervenciones están pensadas para vehículos que no pasan inspección emissions (flotas, trabajo fuera de ruta, motores que deben seguir operando). Si tu vehículo circula con controles de emisiones estrictos, consultanos caso por caso antes de comprar el equipo.</p>
+<h2>Conclusión</h2>
+<p>Guía basada en el video de Auto Moto how to? (91 mil vistas). Con doble lectura, batería estable y la espera de los 3 minutos, el EGR off por OBD2 es un trabajo prolijo y repetible. En Market4.py el KESS V2 tiene 4,7/5 en el combo con KTAG — mandanos tu vehículo por WhatsApp y te decimos si cubrimos esa ECU.</p>
+<h2>📚 KESS V2 + KTAG: programar ECU sin abrir el auto (y cuándo sí conviene)</h2>
+<p>El combo clásico del tuner: KESS por OBD2 y KTAG por banco. Nuestro análisis honesto de versiones, variantes y limitaciones.</p>
+<h2>Qué es el combo</h2>
+<p>KESS V2 (versión EU Red V5.017) trabaja por el puerto OBD2 del vehículo: lee y escribe la ECU sin desarmar nada. KTAG V7.020 de 4 LED va un paso más allá: se conecta directamente a la centralita en banco (boot/BDM) y permite trabajo en ECUs bloqueadas, conectorizadas o de vehículos sin OBD2 funcional.</p>
+<h2>Para qué se usa</h2>
+<ul><li>Borrar DPF/EGR por software y modo limp mode</li><li>Stage 1: subir potencia leyendo y reescribiendo mapas</li><li>Recuperar ECUs brickeadas y corrección de checksums</li><li>Trabajo en coches, camiones, tractores y motos</li></ul>
+<h2>Limitaciones honestas</h2>
+<ul><li>Las versiones clon tienen token: cada cierta cantidad de trabajos pedís uno nuevo (gratis en la mayoría de los sellers)</li><li>La versión 2.80/5.017 corrigió los errores clásicos (RSA, Wake Up, Checksum) pero conviene confirmar con el seller qué software trae la unidad</li><li>En ECUs nuevas (Bootmod3, MG, DCB...) siempre existe el riesgo: hacé backup completo antes de escribir</li></ul>
+<h2>Veredicto</h2>
+<p>Para un taller de reparación que además hace tuning, el combo cubre el 90% de los trabajos. Nuestro consejo: backup siempre, y verificá la variante exacta antes de pagar.</p>
+<h2>📚 KESS V2 + KTAG: qué es la etapa 2 de tuning y dónde están los límites reales</h2>
+<p>Lectura y escritura de ECU por BDM, boot y OBD2, backup antes de tocar nada, y por qué un archivo &quot;stage 1&quot; no es para cualquier auto: la guía honesta del kit de banco.</p>
+<figure style="margin:18px 0;text-align:center;"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S49f1473d5a5e46f18e9691c765e918bcI.jpg" alt="Kit KESS V2 + KTAG V7.020: programador de ECU para chip tuning con lectura y escritura por OBD2, BDM y boot" style="max-width:100%;border:1px solid #e5e7eb;border-radius:10px;background:#fff;" loading="lazy"><figcaption style="font-size:13px;color:#6b7280;margin-top:6px;">Kit KESS V2 + KTAG V7.020: programador de ECU para chip tuning con lectura y escritura por OBD2, BDM y boot</figcaption></figure>
+<h2>Qué es, en una frase</h2>
+<p>Es el equipamiento de banco de la segunda etapa: KESS V2 lee y modifica el contenido de la ECU directamente del hardware (sin depender del conector OBD), y KTAG hace lo propio con ECUs en circuito abierto (bancada). Sirve para stage 1 (borrar funciones limitantes: EGR, DPF, AdBlue según el país), recuperaciones y correcciones de software de fábrica.</p>
+<h2>Qué podés hacer</h2>
+<ul><li>Leer y escribir la ECU por protocolo OBD2 (KESS), por BDM/JTAG/boot (KTAG con adaptadores) o directamente soldando pines</li><li>Hacer backup completo de la ECU original antes de cualquier modificación — el paso más importante del trabajo</li><li>Recuperar ECUs dañadas por escritura interruptida (con el backup correcto)</li><li>Aplicar archivos de preparación de tuning ya elaborados y verificados para cada modelo de ECU</li></ul>
+<h2>Límites reales (sin humo)</h2>
+<ul><li>No crea archivos de tuning: el &quot;cerebro&quot; del stage lo elabora un preparador con experiencia; el kit ejecuta</li><li>No funciona en cualquier ECU: requiere adaptador BDM/boot específico para cada familia (EDC16/17, MG1CS, SID, etc.)</li><li>Los clones con firmware bloqueado tienen límite de tokens/archivos y no se actualizan; verificá qué firmware trae tu unidad antes de comprar</li><li>Trabajo de responsabilidad: escribir en la ECU es permanente; sin backup y sin fuente estable, podés destruir el módulo</li></ul>
+<h2>Flujo de trabajo real</h2>
+<ul><li>1) Identificar la ECU y el adaptador correcto (connectores y pinout por familia de módulo)</li><li>2) Conexión en banco con alimentación estable 13,0-13,8 V — nunca con la batería del auto sola</li><li>3) Lectura completa de la ECU y verificación (checksum/ID) antes de escribir</li><li>4) Escritura del archivo preparado y segunda lectura para verificar</li><li>5) Guardar el original, el modificado y los datos del trabajo: trazabilidad total</li></ul>
+<h2>Qué consultar antes de comprar</h2>
+<p>Mandanos por WhatsApp la ECU exacta (ej. Bosch EDC17C47) y el vehículo: confirmamos si tu kit cubre ese módulo y qué adaptadores hacen falta. Es la forma más rápida de no comprar un equipo que no sirve para tu trabajo.</p>
+
+            
+        <div class="prod-card">
+            <img src="https://ae-pic-a1.aliexpress-media.com/kf/S372fd77458a54c7f896ecda0c7b5790cW.jpg" alt="KESS V2 V5.017 (EU Red) + KTAG V7.020 4 LED, programador OBD2 para chip tuning y reprogramación de ECU de coches, camiones, tractores y motos" loading="lazy">
+            <div>
+                <div class="prod-tag">Producto del catálogo</div>
+                <h3>KESS V2 V5.017 (EU Red) + KTAG V7.020 4 LED, programador OBD2 para chip tuning y reprogram…</h3>
+                <div class="prod-price">Gs 1.200.000</div>
+                <a class="prod-btn" href="https://market4py.com/p16/">Ver ficha completa →</a>
+            </div>
+        </div>
+            <a class="wa" href="https://wa.me/595976588626?text=%C2%A1Hola%20Market4.py!%20Le%C3%AD%20el%20art%C3%ADculo%20%22KESS%20V2%3A%20c%C3%B3mo%20usarlo%20de%20verdad%20%E2%80%94%20modos%20OBD2%20y%20por%20pines%2C%20y%20el%20caso%20del%20reemplazo%20de%20ECU%22%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n.">💬 Consultanos por WhatsApp</a>
+        </article>
+    </main>
+    <footer>© 2026 <strong>Market4.py</strong> — Asunción, Paraguay 🇵🇾 · <a href="https://market4py.com/">Tienda</a> · <a href="https://market4py.com/#blog">Blog</a></footer>
+</body>
+</html>

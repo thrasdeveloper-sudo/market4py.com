@@ -321,6 +321,7 @@
         .blog-card h3 { font-size:15.5px; line-height:1.4; color:var(--negro); }
         .blog-card p { font-size:13px; color:var(--texto-suave); line-height:1.55; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
         .blog-card .bc-meta { margin-top:auto; font-size:12px; color:#9ca3af; }
+        .blog-card-link { display:flex; color:inherit; }
         .blog-article { background:var(--blanco); border-radius:12px; padding:34px 38px; box-shadow:0 2px 6px rgba(0,0,0,.05); max-width:860px; margin:auto; }
         @media (max-width:600px){ .blog-article{padding:22px 18px;} }
         .blog-article h1 { font-size:26px; margin-bottom:6px; }
@@ -1160,7 +1161,8 @@ function renderBlog() {
     const pageList = list.slice((blogPage - 1) * BLOG_PER_PAGE, blogPage * BLOG_PER_PAGE);
     const grid = document.getElementById("blogGrid");
     grid.innerHTML = list.length ? pageList.map(function(a){
-        return '<div class="blog-card" onclick="showArticle(\'' + a.id + '\')">' +
+        return '<a class="blog-card-link" href="/blog/' + a.id + '/">' +
+            '<div class="blog-card">' +
             '<img src="' + a.img + '" alt="' + escapeHtml(a.title) + '" loading="lazy">' +
             '<div class="bc-body">' +
                 '<span class="bc-tag">' + escapeHtml(a.tag) + '</span>' +
@@ -1168,7 +1170,7 @@ function renderBlog() {
                 '<p>' + escapeHtml(a.teaser) + '</p>' +
                 '<div class="bc-meta">📅 ' + a.date + '</div>' +
             '</div>' +
-        '</div>';
+            '</div></a>';
     }).join("") : '<div style="grid-column:1/-1;text-align:center;padding:48px 20px;color:#6b7280;">📭 <strong>Sin resultados</strong> para "' + escapeHtml(blogSearchTerm) + '"<br><span style="font-size:14px;">Probá con otro término o revisá los chips de categoría.</span></div>';
     renderBlogPagination(totalPages);
 }
@@ -2611,6 +2613,12 @@ window.addEventListener("hashchange", routeFromHash);
 (function injectCatalogJsonLd() {
     const items = PRODUCTS.map(function(p, i) {
         const img = p.img.indexOf("http") === 0 ? p.img : "https://market4py.com/" + p.img;
+        let url = "https://market4py.com/#producto-" + p.id;
+        try {
+            // Si el producto tiene página real de blog (generada por tools/gen-blog.js), apuntamos ahí: es indexable por Google.
+            const art = ARTICLES.find(a => a.prodId === p.id);
+            if (art) url = "https://market4py.com/blog/" + art.id + "/";
+        } catch(e) {}
         return {
             "@type": "ListItem",
             "position": i + 1,
@@ -2625,7 +2633,7 @@ window.addEventListener("hashchange", routeFromHash);
                     "priceCurrency": "PYG",
                     "price": p.price,
                     "availability": "https://schema.org/InStock",
-                    "url": "https://market4py.com/#producto-" + p.id
+                    "url": url
                 }
             }
         };

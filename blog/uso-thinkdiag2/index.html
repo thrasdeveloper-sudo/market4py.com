@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thinkdiag 2: guía para sacar provecho de cada función (y no pagar de más) | Market4.py Blog</title>
+    <meta name="description" content="Qué hace de verdad este dongle Bluetooth: los 15 reinicios, el Active Test bidireccional, la codificación de ECU y la diferencia entre lo que es gratis de por vida y lo que dura un año. Incluye además: Thinkdiag 2 el primer día: qué viene en la caja, activación y tu primer diagnóstico completo · Thinkdiag 2: ¿vale la pena? Review honesta y qué agrega sobre el Thinkdiag 1 · Thinkdiag 2 en el taller: active tests reales, gráficas en vivo y el reporte PDF (y la advertencia del año)">
+    <link rel="canonical" href="https://market4py.com/blog/uso-thinkdiag2/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Market4.py">
+    <meta property="og:title" content="Thinkdiag 2: guía para sacar provecho de cada función (y no pagar de más)">
+    <meta property="og:description" content="Qué hace de verdad este dongle Bluetooth: los 15 reinicios, el Active Test bidireccional, la codificación de ECU y la diferencia entre lo que es gratis de por vida y lo que dura un año. Incluye además: Thinkdiag 2 el primer día: qué viene en la caja, activación y tu primer diagnóstico completo · Thinkdiag 2: ¿vale la pena? Review honesta y qué agrega sobre el Thinkdiag 1 · Thinkdiag 2 en el taller: active tests reales, gráficas en vivo y el reporte PDF (y la advertencia del año)">
+    <meta property="og:image" content="https://market4py.com/img/p12/03-S7ef3df60de0b4b04b0096dcd81e87973i.webp">
+    <meta property="og:url" content="https://market4py.com/blog/uso-thinkdiag2/">
+    <meta property="og:locale" content="es_PY">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Thinkdiag 2: guía para sacar provecho de cada función (y no pagar de más)">
+    <meta name="twitter:description" content="Qué hace de verdad este dongle Bluetooth: los 15 reinicios, el Active Test bidireccional, la codificación de ECU y la diferencia entre lo que es gratis de por vida y lo que dura un año. Incluye además: Thinkdiag 2 el primer día: qué viene en la caja, activación y tu primer diagnóstico completo · Thinkdiag 2: ¿vale la pena? Review honesta y qué agrega sobre el Thinkdiag 1 · Thinkdiag 2 en el taller: active tests reales, gráficas en vivo y el reporte PDF (y la advertencia del año)">
+    <meta name="twitter:image" content="https://market4py.com/img/p12/03-S7ef3df60de0b4b04b0096dcd81e87973i.webp">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Thinkdiag 2: guía para sacar provecho de cada función (y no pagar de más)","description":"Qué hace de verdad este dongle Bluetooth: los 15 reinicios, el Active Test bidireccional, la codificación de ECU y la diferencia entre lo que es gratis de por vida y lo que dura un año. Incluye además: Thinkdiag 2 el primer día: qué viene en la caja, activación y tu primer diagnóstico completo · Thinkdiag 2: ¿vale la pena? Review honesta y qué agrega sobre el Thinkdiag 1 · Thinkdiag 2 en el taller: active tests reales, gráficas en vivo y el reporte PDF (y la advertencia del año)","image":"https://market4py.com/img/p12/03-S7ef3df60de0b4b04b0096dcd81e87973i.webp","datePublished":"2026-12-14","inLanguage":"es-PY","author":{"@type":"Organization","name":"Equipo Market4.py","url":"https://market4py.com/"},"publisher":{"@type":"Organization","name":"Market4.py","url":"https://market4py.com/","logo":{"@type":"ImageObject","url":"https://market4py.com/og-image.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://market4py.com/blog/uso-thinkdiag2/"},"wordCount":2179,"articleSection":"Análisis"}</script>
+    <style>
+        :root { --negro:#0a0a0a; --texto:#2b2b2b; --texto-suave:#6b7280; --borde:#e5e7eb; --gris-fondo:#f5f6f8; --acento:#ff4d1c; --acento-osc:#c93305; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:var(--gris-fondo); color:var(--texto); line-height:1.6; }
+        a { text-decoration:none; color:inherit; }
+        .top-bar { background:var(--negro); color:#fff; padding:8px 16px; font-size:13.5px; text-align:center; }
+        .top-bar a { color:#fff; font-weight:700; }
+        .container { max-width:900px; margin:auto; padding:24px 16px 40px; }
+        .crumbs { font-size:14px; color:var(--texto-suave); margin-bottom:18px; }
+        .crumbs a { color:var(--acento-osc); font-weight:700; }
+        .blog-article { background:#fff; border-radius:12px; padding:34px 38px; box-shadow:0 2px 6px rgba(0,0,0,.05); }
+        .bc-tag { display:inline-block; background:rgba(255,77,28,.08); color:var(--acento-osc); font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        h1 { font-size:26px; margin-bottom:6px; color:var(--negro); }
+        .ba-meta { font-size:13px; color:#9ca3af; margin-bottom:22px; }
+        .ba-img { width:100%; max-height:300px; object-fit:contain; background:#fafafa; border-radius:10px; padding:10px; margin-bottom:18px; }
+        .blog-article h2 { font-size:19px; margin:26px 0 10px; color:var(--negro); }
+        .blog-article p { margin-bottom:14px; }
+        .blog-article ul { margin:0 0 14px 22px; }
+        .blog-article li { margin-bottom:6px; }
+        .prod-card { margin-top:30px; padding:20px; border:2px solid rgba(255,77,28,.35); border-radius:12px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; background:rgba(255,77,28,.05); }
+        .prod-card img { width:110px; height:110px; object-fit:contain; background:#fff; border-radius:8px; border:1px solid #eee; }
+        .prod-tag { font-size:12px; font-weight:700; color:var(--acento); text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+        .prod-card h3 { font-size:15px; line-height:1.4; margin-bottom:8px; color:#1a1a1a; }
+        .prod-price { font-size:19px; font-weight:800; color:var(--acento-osc); margin-bottom:10px; }
+        .prod-btn { display:inline-block; background:#0a0a0a; color:#fff !important; font-weight:700; font-size:14px; padding:10px 22px; border-radius:22px; }
+        .wa { display:inline-block; margin-top:22px; background:#25d366; color:#04341a !important; font-weight:700; padding:12px 24px; border-radius:24px; font-size:15px; }
+        footer { text-align:center; color:var(--texto-suave); font-size:13px; padding:26px 16px; }
+        footer a { color:var(--acento-osc); font-weight:700; }
+        @media (max-width:700px){ .blog-article{padding:20px 16px;} h1{font-size:22px;} .blog-article h2{font-size:17px;} }
+    </style>
+</head>
+<body>
+    <div class="top-bar">Market4.py — Herramientas de diagnóstico automotriz en Paraguay · <a href="https://market4py.com/">Ir a la tienda</a></div>
+    <main class="container">
+        <nav class="crumbs"><a href="https://market4py.com/">Inicio</a> › <a href="https://market4py.com/#blog">Blog</a> › <strong>Thinkdiag 2: guía para sacar provecho de cada func…</strong></nav>
+        <article class="blog-article">
+            <span class="bc-tag">Análisis</span>
+            <h1>Thinkdiag 2: guía para sacar provecho de cada función (y no pagar de más)</h1>
+            <div class="ba-meta">📅 2026-12-14 · ✍️ Equipo Market4.py</div>
+            <img class="ba-img" src="https://market4py.com/img/p12/03-S7ef3df60de0b4b04b0096dcd81e87973i.webp" alt="Thinkdiag 2: guía para sacar provecho de cada función (y no pagar de más)">
+            <h2>Qué es y cómo funciona</h2>
+<p>Es un dongle Bluetooth que enchufás al puerto OBD2 del auto y se conecta a tu celular (app ThinkDiag para Android e iOS). No trae batería: se alimenta del puerto. La diferencia de fondo con un lector genérico es que no se queda en los códigos de motor: entra a todos los sistemas del auto al nivel del concesionario —transmisión, airbag, ABS, ESP, dirección, cuerpo de cierre— y puede trabajar en ambos sentidos: leer Y actuar.</p>
+<h2>Lo primero que tenés que entender: dos capas de software</h2>
+<ul><li>Los 10 modos OBD2 completos (leer y borrar códigos, datos en vivo, freeze frame, prueba O2, apagado de MIL, estado I/M, EVAP, monitor onboard, VIN y búsqueda de códigos) son la base del equipo</li><li>Las funciones de sistemas (los 15 reinicios, Active Test, codificación) vienen con 1 año de actualización gratuita desde la activación</li><li>CAN FD es lo que lo distingue del Thinkdiag 1: el protocolo nuevo de los autos GM desde 2020, con tramas de 8 a 64 bytes. Sin CAN FD, esos autos simplemente no entran</li></ul>
+<h2>Los 15 reinicios: cuándo se usa cada uno</h2>
+<ul><li>Oil Reset: después de cada cambio de aceite, para que la luz no vuelva a encenderse</li><li>Battery Matching (BMS): SIEMPRE que cambiés la batería. Error clásico: cambiar la batería sin equalizar y que el alternador cargue de más y la mata en meses</li><li>EPB Reset: para meternos los frenos de estacionamiento eléctrico en modo servicio al cambiar pastillas traseras</li><li>SAS: calibración del ángulo de dirección después de alinear o de trabajar en dirección</li><li>Throttle Relearn: después de limpiar el cuerpo de aceleración electrónico</li><li>Injector Coding: al colocar inyectores nuevos, cada uno tiene su código propio que hay que grabar</li><li>ABS Bleeding: purgar el ABS sin bombear el pedal a mano</li><li>Gearbox Relearn, EGR Adaption, Brake Reset, TPMS, Sunroof, Air Level, Adaptive Front Lighting e Immobilizer Reset completan la lista</li></ul>
+<figure style="margin:18px 0;text-align:center;"><img src="https://ae-pic-a1.aliexpress-media.com/kf/Ab8a3d75faa3f4bec86780fe031d9c115p.jpg" alt="Thinkdiag 2 conectado al puerto OBD2 del auto y vinculado por Bluetooth al celular con la app ThinkDiag" style="max-width:100%;border:1px solid #e5e7eb;border-radius:10px;background:#fff;" loading="lazy"><figcaption style="font-size:13px;color:#6b7280;margin-top:6px;">Thinkdiag 2 conectado al puerto OBD2 del auto y vinculado por Bluetooth al celular con la app ThinkDiag</figcaption></figure>
+<h2>Active Test: la función que más se subestima</h2>
+<p>En vez de accionar el electroventilador esperando a que el motor alcance temperatura, lo prendés desde la app y confirmás en segundos que el relé, el fusible y el motor del ventilador están vivos. Igual con elevalunas, espejos, claxon, luces y cerraduras: el actuar es directo, sin depender de los controles del auto. Para diagnóstico eléctrico es oro puro.</p>
+<h2>Codificación de ECU: qué cambia y qué no</h2>
+<p>Después de cambiar o reparar un módulo, la app reescribe los datos adaptativos para que el auto reconozca la pieza: elevalunas, luces, techo corredizo, display, unidades de medida, acceso y arranque, asientos. Ojo: codificar no es programar llaves desde cero en todos los autos —la programación IMMO (aprendizaje de llaves y de controles) depende de la marca y del modelo.</p>
+<h2>Qué NO podés esperar de este dongle</h2>
+<ul><li>No reprograma mapas de potencia: eso es trabajo de programadores ECU (KESS/KTAG)</li><li>No cubre camiones ni sistemas pesados: es para vehículos livianos</li><li>Las funciones de reinicio varían según auto: el fabricante lo dice en su propia documentación, y nosotros te confirmamos tu caso antes de comprar</li><li>Funciones FCA (Stellantis) requieren AutoAuth con cuenta de concesionario: es política de la marca, no del escáner</li></ul>
+<h2>Al llegar: primer encendido en 4 pasos</h2>
+<ul><li>Descargá la app ThinkDiag e instalá (Android 5.0+ o iOS 9.0+)</li><li>Enchufá el dongle antes de abrir la app: se alimenta del auto, no tiene botón de prendido</li><li>Registrá y activá el equipo: eso libera el año de software completo</li><li>Usá Auto VIN: detecta año, modelo y VIN en unos 10 segundos y te lleva al menú correcto solo</li></ul>
+<h2>Thinkdiag 2 en Paraguay: precio, garantía y soporte</h2>
+<p>Vendemos el Thinkdiag 2 con actualización, asesoría por WhatsApp antes y después de la compra, y garantía del vendedor de la tienda THINKCAR (4,8 de valoración con más de 120 calificaciones). Si tenés una marca específica —Renault, Citroën, Peugeot, GM, Ford o Toyota— mandanos el modelo y año y confirmamos qué funciones de reinicio y codificación cubre tu vehículo antes de que gastes un guaraní de más. Una reseña verificada de un comprador lo cuenta bien: lo usó un año entero para diagnosticar un inyector en una Citroën, y no pagó ni una actualización.</p>
+<h2>📚 Thinkdiag 2 el primer día: qué viene en la caja, activación y tu primer diagnóstico completo</h2>
+<p>El desglose real del Thinkdiag 2 según una presentación oficial de THINKCAR Venezuela: la caja, los tres modos de diagnóstico y la prueba de compresión relativa por cilindro que casi nadie conoce.</p>
+<h2>Qué es y qué trae la caja</h2>
+<p>El Thinkdiag 2 es el dongle Bluetooth de THINKCAR que se enchufa al puerto OBD2 y trabaja con la app ThinkDiag en tu celular. Según la presentación oficial de la marca, el equipo declara soporte para 140 marcas de vehículos, 15 funciones especiales de reinicio y aprendizaje, Bluetooth 5.0, procesamiento interno más rápido que la generación anterior y protección interna contra sobretensiones. En la caja viene el manual, el cable/conector OBD2 y el estuche de transporte.</p>
+<figure style="margin:18px 0;text-align:center;"><img src="https://market4py.com/img/p12/06-Sd7930c7715bf4d0394b14710076c0df6R.webp" alt="Thinkdiag 2 conectado al puerto OBD2 de la consola central con el celular mostrando la app de diagnóstico" style="max-width:100%;border:1px solid #e5e7eb;border-radius:10px;background:#fff;" loading="lazy"><figcaption style="font-size:13px;color:#6b7280;margin-top:6px;">Thinkdiag 2 conectado al puerto OBD2 de la consola central con el celular mostrando la app de diagnóstico</figcaption></figure>
+<h2>La app y los tres modos de diagnóstico</h2>
+<p>La app ThinkDiag abre con un perfil, el centro de mensajería y la tienda de accesorios integrados, y al detectar el vehículo te ofrece tres formas de trabajar: prueba rápida (escaneo general de todos los módulos), reporte de salud completo (informe profundo con anomalías por sistema) y selección de un sistema puntual (cuando ya sabés dónde está el problema). En la demo oficial, un Ford Explorer 2008 V6, la selección puede ser automática o manual.</p>
+<h2>Dentro del módulo: de los códigos a los actuadores</h2>
+<p>Entrando al módulo de motor (PCM) encontrás la información del propio módulo (VIN y calibración), lectura y borrado de códigos, datos en vivo —sensores de oxígeno, tiempo de inyección e inyección por cilindro— y la prueba de actuadores. En la demostración se accionó el indicador de velocidad del tablero y el nivel de combustible directamente desde la app: el auto responde sin que nadie toque la llave.</p>
+<h2>La función que casi nadie conoce: compresión relativa</h2>
+<p>El Thinkdiag 2 puede hacer una prueba de compresión relativa y equilibrio de potencia por cilindro: con el freno de mano enganchado, la transmisión en Park y el motor encendido, mide cómo trabajan los cilindros entre sí (en la demo, cilindros 2 y 4) y permite grabar o borrar los resultados. Es una radiografía rápida de motores con falta de potencia o vibración, sin herramientas mecánicas.</p>
+<h2>Informes profesionales para mostrarle al cliente</h2>
+<p>El equipo genera informes con VIN, año y anomalías por módulo, compartibles por WhatsApp o email y exportables a PDF. Para un taller, el reporte en PDF es la diferencia entre &quot;creo que es esto&quot; y entregarle al cliente un documento con lo que encontró el escáner.</p>
+<h2>Recomendación oficial que conviene seguir</h2>
+<p>La propia presentación de THINKCAR recomienda usar un breakout box para proteger el equipo ante fallas en la línea de comunicación del conector de diagnóstico (DLC): la protección interna contra sobretensiones ayuda, pero en vehículos con el puerto OBD dañado o con líneas CAN en corto, el breakout box es el seguro del escáner.</p>
+<h2>Conclusión</h2>
+<p>Guía basada en la presentación oficial de Launch&amp;Thinkcar Venezuela (84 mil vistas). En Market4.py vendemos el Thinkdiag 2 con activación, garantía y soporte por WhatsApp: si querés, te acompañamos en el primer diagnóstico de tu auto antes de que compres nada — mandanos modelo y año.</p>
+<h2>📚 Thinkdiag 2: ¿vale la pena? Review honesta y qué agrega sobre el Thinkdiag 1</h2>
+<p>La review del canal AutoFun (197 mil vistas) sin humo: las cinco secciones de la app, qué hace el módulo de práctica y la respuesta honesta a la pregunta del millón —cuándo alcanza el modelo anterior.</p>
+<h2>La app por dentro: cinco secciones</h2>
+<p>La review de AutoFun recorre la app ThinkDiag sección por sección: All Systems (todos los módulos del vehículo), Maintenance (las funciones de servicio), OBD2 Functions (los modos estándar), Reports (informes) e History (histórico de escaneos). Dentro de cada módulo: leer y borrar códigos, freeze frame, datos en vivo, pruebas de actuadores y funciones especiales — la misma arquitectura de un escáner de concesionario, en el bolsillo.</p>
+<h2>Las funciones de mantenimiento se descargan por módulo</h2>
+<p>Cada servicio es un módulo descargable dentro de la app: SRS, igualamiento de batería (BMS), frenos, DPF, EGR, EPB, inmovilizador (IMO), inyectores, aceite, techo corredizo, suspensión y TPMS. Y hay guía de aprendizaje por vehículo: para cada modelo, la app te indica qué hacer — el ejemplo del video es un Toyota Corolla con reset del sensor de presión de neumáticos y del testigo, y programación de llaves en IMO.</p>
+<h2>Un vehículo simulado para practicar</h2>
+<p>Detalle que pasó desapercibido en otras reseñas: el Thinkdiag 2 trae un módulo de práctica que simula un vehículo completo. Se puede explorar la app y aprender las funciones sin tener un auto encima — ideal para el que recién llega al diagnóstico o para capacitar ayudantes.</p>
+<h2>Qué agrega el 2 sobre el 1 (y no es poco)</h2>
+<p>El ThinkDiag 1 cubría cinco protocolos (KWP2000, CAN, ISO 9141-2, UDS y FPW/PWM). El 2 suma CAN FD — el protocolo de los GM 2020 en adelante, que los autos nuevos simplemente ignoran sin él (el video lo prueba con un Trailrunner y una Escalade 2021). Suma Bluetooth 5.0 (vs 4.2), cable extensor separable, LEDs en ambos lados del conector y estuche de transporte. Físicamente parecidos; por dentro, otra liga.</p>
+<h2>La suscripción sin misterios</h2>
+<p>Al activar el equipo se registran 12 meses de actualizaciones de software. Vencido ese año el equipo NO se apaga: los 10 modos OBD2 y todo lo ya descargado siguen funcionando; lo que deja de llegar es software nuevo para modelos recientes. La renovación es anual y opcional — el reviewer calcula que en promociones la actualización queda bastante por debajo del precio de lista, y conviene confirmar el valor del día con nosotros antes de comprar.</p>
+<h2>Veredicto honesto del reviewer (y el nuestro)</h2>
+<p>AutoFun lo resume bien: si tus autos son anteriores a 2020 y no necesitás CAN FD, el ThinkDiag 1 puede alcanzarte; si trabajás con vehículos recientes o querés quedarte tranquilo unos años, la diferencia de precio es chica y el 2 la gana. Nosotros lo vendemos en su versión 2 con activación y soporte: consultanos por tu vehículo y te decimos si le hace falta CAN FD antes de que gastes de más.</p>
+<h2>📚 Thinkdiag 2 en el taller: active tests reales, gráficas en vivo y el reporte PDF (y la advertencia del año)</h2>
+<p>Una demo real en español con un Chevrolet Equinox y una RAM: cómo se ve el &quot;bidireccional&quot; trabajando, el reporte PDF con 45 anomalías detectadas y lo que pasa cuando vence el año de actualizaciones.</p>
+<h2>Bidireccional no es una palabra linda: es actuar sobre el auto</h2>
+<p>El canal el Panin Auto Diagnostics lleva el Thinkdiag 2 a un taller real — un Chevrolet Equinox 2014 y una RAM— y muestra qué significa la prueba activa: prender y apagar el relé del electroventilador desde la app, accionar el relé del arranque, subir y bajar la ventana del conductor y encender las luces exteriores. El diagnóstico eléctrico deja de ser &quot;mido y supongo&quot;: se comandita cada componente y se escucha, se ve y se mide su respuesta.</p>
+<figure style="margin:18px 0;text-align:center;"><img src="https://market4py.com/img/p12/04-Safff9d22a98e4cf1a6b95b9620dfdefbi.webp" alt="Detalle del conector OBD2 del Thinkdiag 2 con sus indicadores LED" style="max-width:100%;border:1px solid #e5e7eb;border-radius:10px;background:#fff;" loading="lazy"><figcaption style="font-size:13px;color:#6b7280;margin-top:6px;">Detalle del conector OBD2 del Thinkdiag 2 con sus indicadores LED</figcaption></figure>
+<h2>Datos en vivo como en un osciloscopio económico</h2>
+<p>Dentro del módulo de motor se puede graficar hasta cuatro parámetros a la vez — sensores de oxígeno 1 y 2, flujo de aire (MAF) y posición del acelerador— y convertir unidades en línea (PSI a kPa) sin salir de la pantalla. Además la app graba la sesión completa para reprocharla y volver a graficar después: la evidencia del problema se queda guardada para mostrársela al cliente.</p>
+<h2>El informe que cierra el trabajo</h2>
+<p>Con los datos del escaneo genera un reporte PDF con VIN, año y la lista de anomalías por módulo — en la demo, el Equinox marcó un sensor de impacto delantero derecho con circuito abierto y la RAM arrojó 45 issues— compartible por email o impresión. Y un consejo práctico del video: mirar los reportes guardados en &quot;Local&quot; en vez de &quot;Online&quot; para que nada se pierda si falla la conexión.</p>
+<h2>Las funciones de reinicio del día a día</h2>
+<p>El equipo también cubre el mantenimiento de taller: reset de aceite, EPB (freno de estacionamiento eléctrico) y cuerpo de aceleración, con aprendizaje posterior tras cambiar el pedal de freno, el sensor de oxígeno, el cuerpo de mariposa o la propia computadora. Y para los FCA (Dodge, RAM, Jeep 2017 en adelante) las funciones especiales usan la autorización AutoAuth — la cuenta que te damos de alta y explicamos al comprar.</p>
+<h2>La advertencia que él comprobó en carne propia</h2>
+<p>Punto crítico que marca el video: vencido el año de actualizaciones, el equipo queda limitado a las funciones OBD2 estándar — las bidireccionales y los módulos de las marcas dejan de funcionar hasta renovar. No es una amenaza: es el modelo de negocio del equipo (software de escáner profesional a precio de dongle, con renovación anual). Calculá la renovación dentro del costo y elegí el seller que da soporte — como nosotros.</p>
+<h2>Conclusión</h2>
+<p>Guía basada en la demo de el Panin Auto Diagnostics (94 mil vistas), que lo compara con escáneres de varios cientos de dólares y le encuentra el mismo nivel de software. En Market4.py te confirmamos qué cubre tu vehículo específico, te activamos el equipo y te acompañamos con el reporte PDF desde el día uno.</p>
+
+            
+        <div class="prod-card">
+            <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sf5be7836b93b41db83b4107c1883b5191.jpg" alt="Escáner de diagnóstico THINKCAR Thinkdiag 2 / Ediag Plus, bidireccional con CAN FD y codificación ECU en línea" loading="lazy">
+            <div>
+                <div class="prod-tag">Producto del catálogo</div>
+                <h3>Escáner de diagnóstico THINKCAR Thinkdiag 2 / Ediag Plus, bidireccional con CAN FD y codif…</h3>
+                <div class="prod-price">Gs 1.476.892</div>
+                <a class="prod-btn" href="https://market4py.com/p12/">Ver ficha completa →</a>
+            </div>
+        </div>
+            <a class="wa" href="https://wa.me/595976588626?text=%C2%A1Hola%20Market4.py!%20Le%C3%AD%20el%20art%C3%ADculo%20%22Thinkdiag%202%3A%20gu%C3%ADa%20para%20sacar%20provecho%20de%20cada%20funci%C3%B3n%20(y%20no%20pagar%20de%20m%C3%A1s)%22%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n.">💬 Consultanos por WhatsApp</a>
+        </article>
+    </main>
+    <footer>© 2026 <strong>Market4.py</strong> — Asunción, Paraguay 🇵🇾 · <a href="https://market4py.com/">Tienda</a> · <a href="https://market4py.com/#blog">Blog</a></footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PD60+: el banco de pruebas para computadoras que está en todos los talleres — qué puede y qué no puede | Market4.py Blog</title>
+    <meta name="description" content="Reseñas reales del PD60+ (simulador de inyección y encendido): qué permite comprobar de una ECU fuera del vehículo, por qué tiene 4 salidas de inyector y 2 de bobina, cómo se usa la resistencia de 50 W para diésel y la terminating de 120 Ω en CAN — y cuáles son sus límites honestos.">
+    <link rel="canonical" href="https://market4py.com/blog/pd60-banco-pruebas/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Market4.py">
+    <meta property="og:title" content="PD60+: el banco de pruebas para computadoras que está en todos los talleres — qué puede y qué no puede">
+    <meta property="og:description" content="Reseñas reales del PD60+ (simulador de inyección y encendido): qué permite comprobar de una ECU fuera del vehículo, por qué tiene 4 salidas de inyector y 2 de bobina, cómo se usa la resistencia de 50 W para diésel y la terminating de 120 Ω en CAN — y cuáles son sus límites honestos.">
+    <meta property="og:image" content="https://market4py.com/img/p26/01.jpg">
+    <meta property="og:url" content="https://market4py.com/blog/pd60-banco-pruebas/">
+    <meta property="og:locale" content="es_PY">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PD60+: el banco de pruebas para computadoras que está en todos los talleres — qué puede y qué no puede">
+    <meta name="twitter:description" content="Reseñas reales del PD60+ (simulador de inyección y encendido): qué permite comprobar de una ECU fuera del vehículo, por qué tiene 4 salidas de inyector y 2 de bobina, cómo se usa la resistencia de 50 W para diésel y la terminating de 120 Ω en CAN — y cuáles son sus límites honestos.">
+    <meta name="twitter:image" content="https://market4py.com/img/p26/01.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"PD60+: el banco de pruebas para computadoras que está en todos los talleres — qué puede y qué no puede","description":"Reseñas reales del PD60+ (simulador de inyección y encendido): qué permite comprobar de una ECU fuera del vehículo, por qué tiene 4 salidas de inyector y 2 de bobina, cómo se usa la resistencia de 50 W para diésel y la terminating de 120 Ω en CAN — y cuáles son sus límites honestos.","image":"https://market4py.com/img/p26/01.jpg","datePublished":"2026-12-18","inLanguage":"es-PY","author":{"@type":"Organization","name":"Equipo Market4.py","url":"https://market4py.com/"},"publisher":{"@type":"Organization","name":"Market4.py","url":"https://market4py.com/","logo":{"@type":"ImageObject","url":"https://market4py.com/og-image.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://market4py.com/blog/pd60-banco-pruebas/"},"wordCount":938,"articleSection":"Análisis"}</script>
+    <style>
+        :root { --negro:#0a0a0a; --texto:#2b2b2b; --texto-suave:#6b7280; --borde:#e5e7eb; --gris-fondo:#f5f6f8; --acento:#ff4d1c; --acento-osc:#c93305; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:var(--gris-fondo); color:var(--texto); line-height:1.6; }
+        a { text-decoration:none; color:inherit; }
+        .top-bar { background:var(--negro); color:#fff; padding:8px 16px; font-size:13.5px; text-align:center; }
+        .top-bar a { color:#fff; font-weight:700; }
+        .container { max-width:900px; margin:auto; padding:24px 16px 40px; }
+        .crumbs { font-size:14px; color:var(--texto-suave); margin-bottom:18px; }
+        .crumbs a { color:var(--acento-osc); font-weight:700; }
+        .blog-article { background:#fff; border-radius:12px; padding:34px 38px; box-shadow:0 2px 6px rgba(0,0,0,.05); }
+        .bc-tag { display:inline-block; background:rgba(255,77,28,.08); color:var(--acento-osc); font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        h1 { font-size:26px; margin-bottom:6px; color:var(--negro); }
+        .ba-meta { font-size:13px; color:#9ca3af; margin-bottom:22px; }
+        .ba-img { width:100%; max-height:300px; object-fit:contain; background:#fafafa; border-radius:10px; padding:10px; margin-bottom:18px; }
+        .blog-article h2 { font-size:19px; margin:26px 0 10px; color:var(--negro); }
+        .blog-article p { margin-bottom:14px; }
+        .blog-article ul { margin:0 0 14px 22px; }
+        .blog-article li { margin-bottom:6px; }
+        .prod-card { margin-top:30px; padding:20px; border:2px solid rgba(255,77,28,.35); border-radius:12px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; background:rgba(255,77,28,.05); }
+        .prod-card img { width:110px; height:110px; object-fit:contain; background:#fff; border-radius:8px; border:1px solid #eee; }
+        .prod-tag { font-size:12px; font-weight:700; color:var(--acento); text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+        .prod-card h3 { font-size:15px; line-height:1.4; margin-bottom:8px; color:#1a1a1a; }
+        .prod-price { font-size:19px; font-weight:800; color:var(--acento-osc); margin-bottom:10px; }
+        .prod-btn { display:inline-block; background:#0a0a0a; color:#fff !important; font-weight:700; font-size:14px; padding:10px 22px; border-radius:22px; }
+        .wa { display:inline-block; margin-top:22px; background:#25d366; color:#04341a !important; font-weight:700; padding:12px 24px; border-radius:24px; font-size:15px; }
+        footer { text-align:center; color:var(--texto-suave); font-size:13px; padding:26px 16px; }
+        footer a { color:var(--acento-osc); font-weight:700; }
+        @media (max-width:700px){ .blog-article{padding:20px 16px;} h1{font-size:22px;} .blog-article h2{font-size:17px;} }
+    </style>
+</head>
+<body>
+    <div class="top-bar">Market4.py — Herramientas de diagnóstico automotriz en Paraguay · <a href="https://market4py.com/">Ir a la tienda</a></div>
+    <main class="container">
+        <nav class="crumbs"><a href="https://market4py.com/">Inicio</a> › <a href="https://market4py.com/#blog">Blog</a> › <strong>PD60+: el banco de pruebas para computadoras que e…</strong></nav>
+        <article class="blog-article">
+            <span class="bc-tag">Análisis</span>
+            <h1>PD60+: el banco de pruebas para computadoras que está en todos los talleres — qué puede y qué no puede</h1>
+            <div class="ba-meta">📅 2026-12-18 · ✍️ Equipo Market4.py</div>
+            <img class="ba-img" src="https://market4py.com/img/p26/01.jpg" alt="PD60+: el banco de pruebas para computadoras que está en todos los talleres — qué puede y qué no puede">
+            <h2>Qué es el PD60+</h2>
+<p>No es un escáner ni un OBD: es un simulador de inyección y encendido para comprobar computadoras de motor fuera del vehículo. Conectás la ECU al banco, alimentás con 12 o 24 V y el equipo te permite verificar si la computadora está enviando las señales correctas a inyectores, bobinas y relés — sin necesidad de tener el auto al lado. Es la forma más rápida de saber si la falla está en la computadora o en el vehículo. En el catálogo lo tenemos a Gs. 1.400.000, y viene con cables de alimentación, adaptadores para distintos terminales de ECU y la resistencia de carga de 50 W / 10 Ω.</p>
+<figure style="margin:18px 0;text-align:center;"><img src="https://market4py.com/img/p26/02.jpg" alt="PD60+ montado en banco de pruebas con ECU conectada y salidas de bobinas e inyectores activas" style="max-width:100%;border:1px solid #e5e7eb;border-radius:10px;background:#fff;" loading="lazy"><figcaption style="font-size:13px;color:#6b7280;margin-top:6px;">PD60+ montado en banco de pruebas con ECU conectada y salidas de bobinas e inyectores activas</figcaption></figure>
+<h2>Qué podés hacer con él</h2>
+<p>Un reviewer lo desarmó función por función: las salidas de LED se activan con positivo (5, 12 o 24 V) y sirven para ver alimentaciones de ignición o activaciones de módulos; la columna de negativos detecta los pulsos de bobinas (los COP transistorizados dan onda cuadrada y funcionan en cualquiera de los dos); las salidas de inyector de gasolina aceptan el pulso negativo real y suenan como un inyector trabajando. También podés activar relés —testigo, relé de bomba de combustible, relé de ignición— porque la salida de relé tiene baja impedancia (se midió entre 240 y 300 Ω, mucho menos que un relé común) y no jode a relés sensibles. El display muestra voltaje de entrada y consumo en tiempo real: si algo consume de más, lo ves al instante.</p>
+<h2>El punto fuerte: 4 inyectores y 2 bobinas</h2>
+<p>Una de las diferencias más concretas contra simuladores de la misma categoría: el PD60+ trae 4 salidas de inyector (1-5 A) y 2 salidas de bobina, donde otros equipos solo tienen 1 inyector y 2 bobinas. Para ECU de 4, 6 y 8 cilindros esto es la diferencia entre probarlo completo o hacer malabares. Además los inyectores diésel de solenoide (bobina, tipo 50-80 V de pico) entran por sus propia salida de mayor consumo — picos de 10 a casi 20 A. Ojo: los inyectores piezoeléctricos (activados con más de 100 V) NO se pueden probar, es límite del equipo.</p>
+<figure style="margin:18px 0;text-align:center;"><img src="https://market4py.com/img/p26/03.jpg" alt="Panel trasero del PD60+ con conexiones CAN high/low, línea K, OBD2 y la resistencia de carga" style="max-width:100%;border:1px solid #e5e7eb;border-radius:10px;background:#fff;" loading="lazy"><figcaption style="font-size:13px;color:#6b7280;margin-top:6px;">Panel trasero del PD60+ con conexiones CAN high/low, línea K, OBD2 y la resistencia de carga</figcaption></figure>
+<h2>Diésel: para qué sirve la resistencia de 50 W</h2>
+<p>La resistencia de 10 Ω / 50 W que viene en la bolsa no es un adorno: en la mayoría de los vehículos diésel la válvula reguladora de presión necesita una carga tipo inyector para que la computadora trabaje en banco. Se conecta en serie y la ECU &quot;cree&quot; que tiene el inyector puesto — así podés verificar que la válvula reguladora reciba su señal aunque el inyector esté afuera.</p>
+<h2>Red CAN y diagnóstico: el matás del equipo</h2>
+<p>Por el lateral pasa la red completa: CAN high y CAN low (pines 6 y 14), K-line, pin 7 y pin 15, con una salida OBD2 en medio para conectar el escáner sin cortar el arnés. Trae switch de terminación de 120 Ω: se activa cuando hace falta, por ejemplo con paneles VW que no comunican si la red CAN del tablero no está terminada. Un tester lo comprobó en la práctica: con un panel de VW Fox conectado al banco, el escáner leyó el VIN y hizo una prueba activa de velozímetro — la comunicación pasó limpia a través del PD60+.</p>
+<h2>Los límites honestos</h2>
+<p>El PD60+ NO simula sensores: no genera señal de cigüeñal (CKP) ni de árbol de levas (CMP), ni temperatura ni presión — no reemplaza un simulador completo de motor, solo verifica las SALIDAS de la computadora. Para eso se complementa con un generador de señales (como el MN300, del mismo fabricante — de hecho los creadores del PD60+ son los del MN300 y del JDC600) o un generador de señales externo con patrones 60-2, 36-1. Otras carencias que mencionan los usuarios: no trae switch de ignición (línea 15) — varios le adaptan un botoncito por fuera — y tampoco relé principal ni de bomba integrados, aunque la salida de relé alcanza para ver si activan. Con pinout a mano y algo de práctica, un banco completo de 15 a 20 minutos es lo normal.</p>
+<h2>Nuestra recomendación</h2>
+<p>Si tu taller recibe computadoras — ya sea para reparación, programación o diagnóstico de la falla — el PD60+ es de las herramientas con mejor relación precio/cobertura del mercado: las 4 salidas de inyector, el display de consumo y la terminación CAN son lo que más se usa en el día a día, y todo lo que trae viene incluido. En Market4.py lo vendemos verificado, con asesoría por WhatsApp antes y después de la compra: escribinos con el modelo de ECU que más te entra y te contamos qué adaptadores conviene pedir.</p>
+
+            
+        <div class="prod-card">
+            <img src="https://market4py.com/img/p26/01.jpg" alt="Simulador de bobina de encendido e inyector diésel PD60 / PD60+, herramienta de mantenimiento y prueba de computadoras de automóviles" loading="lazy">
+            <div>
+                <div class="prod-tag">Producto del catálogo</div>
+                <h3>Simulador de bobina de encendido e inyector diésel PD60 / PD60+, herramienta de mantenimie…</h3>
+                <div class="prod-price">Gs 1.400.000</div>
+                <a class="prod-btn" href="https://market4py.com/p26/">Ver ficha completa →</a>
+            </div>
+        </div>
+            <a class="wa" href="https://wa.me/595976588626?text=%C2%A1Hola%20Market4.py!%20Le%C3%AD%20el%20art%C3%ADculo%20%22PD60%2B%3A%20el%20banco%20de%20pruebas%20para%20computadoras%20que%20est%C3%A1%20en%20todos%20los%20talleres%20%E2%80%94%20qu%C3%A9%20puede%20y%20qu%C3%A9%20no%20puede%22%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n.">💬 Consultanos por WhatsApp</a>
+        </article>
+    </main>
+    <footer>© 2026 <strong>Market4.py</strong> — Asunción, Paraguay 🇵🇾 · <a href="https://market4py.com/">Tienda</a> · <a href="https://market4py.com/#blog">Blog</a></footer>
+</body>
+</html>

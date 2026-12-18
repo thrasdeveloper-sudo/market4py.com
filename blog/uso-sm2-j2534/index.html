@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scanmatik 2 Pro (J2534 + Pcmflash): guía de uso, qué podés y qué no podés programar | Market4.py Blog</title>
+    <meta name="description" content="Qué es un passthrough J2534, con qué programas trabaja de verdad (PCMFlash, FORScan, Vediamo, Xentry, ISTA), y las reglas de oro para reprogramar ECU sin quemar nada. Incluye además: SM2 ProMax + PCMFlash: instalación paso a paso y el error que arruina la herramienta · Chip tuning sin locura: qué se puede y qué no se debe reprogramar en una ECU">
+    <link rel="canonical" href="https://market4py.com/blog/uso-sm2-j2534/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Market4.py">
+    <meta property="og:title" content="Scanmatik 2 Pro (J2534 + Pcmflash): guía de uso, qué podés y qué no podés programar">
+    <meta property="og:description" content="Qué es un passthrough J2534, con qué programas trabaja de verdad (PCMFlash, FORScan, Vediamo, Xentry, ISTA), y las reglas de oro para reprogramar ECU sin quemar nada. Incluye además: SM2 ProMax + PCMFlash: instalación paso a paso y el error que arruina la herramienta · Chip tuning sin locura: qué se puede y qué no se debe reprogramar en una ECU">
+    <meta property="og:image" content="https://market4py.com/img/p10/02-Sc4c70dfb96ff4670b8fc0164bb875fdcZ.webp">
+    <meta property="og:url" content="https://market4py.com/blog/uso-sm2-j2534/">
+    <meta property="og:locale" content="es_PY">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Scanmatik 2 Pro (J2534 + Pcmflash): guía de uso, qué podés y qué no podés programar">
+    <meta name="twitter:description" content="Qué es un passthrough J2534, con qué programas trabaja de verdad (PCMFlash, FORScan, Vediamo, Xentry, ISTA), y las reglas de oro para reprogramar ECU sin quemar nada. Incluye además: SM2 ProMax + PCMFlash: instalación paso a paso y el error que arruina la herramienta · Chip tuning sin locura: qué se puede y qué no se debe reprogramar en una ECU">
+    <meta name="twitter:image" content="https://market4py.com/img/p10/02-Sc4c70dfb96ff4670b8fc0164bb875fdcZ.webp">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Scanmatik 2 Pro (J2534 + Pcmflash): guía de uso, qué podés y qué no podés programar","description":"Qué es un passthrough J2534, con qué programas trabaja de verdad (PCMFlash, FORScan, Vediamo, Xentry, ISTA), y las reglas de oro para reprogramar ECU sin quemar nada. Incluye además: SM2 ProMax + PCMFlash: instalación paso a paso y el error que arruina la herramienta · Chip tuning sin locura: qué se puede y qué no se debe reprogramar en una ECU","image":"https://market4py.com/img/p10/02-Sc4c70dfb96ff4670b8fc0164bb875fdcZ.webp","datePublished":"2026-12-14","inLanguage":"es-PY","author":{"@type":"Organization","name":"Equipo Market4.py","url":"https://market4py.com/"},"publisher":{"@type":"Organization","name":"Market4.py","url":"https://market4py.com/","logo":{"@type":"ImageObject","url":"https://market4py.com/og-image.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://market4py.com/blog/uso-sm2-j2534/"},"wordCount":1382,"articleSection":"Análisis"}</script>
+    <style>
+        :root { --negro:#0a0a0a; --texto:#2b2b2b; --texto-suave:#6b7280; --borde:#e5e7eb; --gris-fondo:#f5f6f8; --acento:#ff4d1c; --acento-osc:#c93305; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:var(--gris-fondo); color:var(--texto); line-height:1.6; }
+        a { text-decoration:none; color:inherit; }
+        .top-bar { background:var(--negro); color:#fff; padding:8px 16px; font-size:13.5px; text-align:center; }
+        .top-bar a { color:#fff; font-weight:700; }
+        .container { max-width:900px; margin:auto; padding:24px 16px 40px; }
+        .crumbs { font-size:14px; color:var(--texto-suave); margin-bottom:18px; }
+        .crumbs a { color:var(--acento-osc); font-weight:700; }
+        .blog-article { background:#fff; border-radius:12px; padding:34px 38px; box-shadow:0 2px 6px rgba(0,0,0,.05); }
+        .bc-tag { display:inline-block; background:rgba(255,77,28,.08); color:var(--acento-osc); font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        h1 { font-size:26px; margin-bottom:6px; color:var(--negro); }
+        .ba-meta { font-size:13px; color:#9ca3af; margin-bottom:22px; }
+        .ba-img { width:100%; max-height:300px; object-fit:contain; background:#fafafa; border-radius:10px; padding:10px; margin-bottom:18px; }
+        .blog-article h2 { font-size:19px; margin:26px 0 10px; color:var(--negro); }
+        .blog-article p { margin-bottom:14px; }
+        .blog-article ul { margin:0 0 14px 22px; }
+        .blog-article li { margin-bottom:6px; }
+        .prod-card { margin-top:30px; padding:20px; border:2px solid rgba(255,77,28,.35); border-radius:12px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; background:rgba(255,77,28,.05); }
+        .prod-card img { width:110px; height:110px; object-fit:contain; background:#fff; border-radius:8px; border:1px solid #eee; }
+        .prod-tag { font-size:12px; font-weight:700; color:var(--acento); text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+        .prod-card h3 { font-size:15px; line-height:1.4; margin-bottom:8px; color:#1a1a1a; }
+        .prod-price { font-size:19px; font-weight:800; color:var(--acento-osc); margin-bottom:10px; }
+        .prod-btn { display:inline-block; background:#0a0a0a; color:#fff !important; font-weight:700; font-size:14px; padding:10px 22px; border-radius:22px; }
+        .wa { display:inline-block; margin-top:22px; background:#25d366; color:#04341a !important; font-weight:700; padding:12px 24px; border-radius:24px; font-size:15px; }
+        footer { text-align:center; color:var(--texto-suave); font-size:13px; padding:26px 16px; }
+        footer a { color:var(--acento-osc); font-weight:700; }
+        @media (max-width:700px){ .blog-article{padding:20px 16px;} h1{font-size:22px;} .blog-article h2{font-size:17px;} }
+    </style>
+</head>
+<body>
+    <div class="top-bar">Market4.py — Herramientas de diagnóstico automotriz en Paraguay · <a href="https://market4py.com/">Ir a la tienda</a></div>
+    <main class="container">
+        <nav class="crumbs"><a href="https://market4py.com/">Inicio</a> › <a href="https://market4py.com/#blog">Blog</a> › <strong>Scanmatik 2 Pro (J2534 + Pcmflash): guía de uso, q…</strong></nav>
+        <article class="blog-article">
+            <span class="bc-tag">Análisis</span>
+            <h1>Scanmatik 2 Pro (J2534 + Pcmflash): guía de uso, qué podés y qué no podés programar</h1>
+            <div class="ba-meta">📅 2026-12-14 · ✍️ Equipo Market4.py</div>
+            <img class="ba-img" src="https://market4py.com/img/p10/02-Sc4c70dfb96ff4670b8fc0164bb875fdcZ.webp" alt="Scanmatik 2 Pro (J2534 + Pcmflash): guía de uso, qué podés y qué no podés programar">
+            <h2>Qué es, en una frase</h2>
+<p>No es un escáner con pantalla: es una interfaz passthrough que conectás por USB a una notebook y que &quot;deja pasar&quot; el diagnóstico y la reprogramación hacia el auto, usando el software del fabricante o de terceros (PCMFlash, FORScan, Xentry, etc.). El trabajo pesado lo hace el programa; la interfaz es el puente certificado J2534-1/2 y RP1210C.</p>
+<figure style="margin:18px 0;text-align:center;"><img src="https://ae-pic-a1.aliexpress-media.com/kf/S247b569a8b5d4493bd42bc34b3a7b58d9.png" alt="Interfaz SM2 ProMax v2.21.22 (estilo Scanmatik 2 Pro): passthrough J2534 con cable USB y conector OBD2" style="max-width:100%;border:1px solid #e5e7eb;border-radius:10px;background:#fff;" loading="lazy"><figcaption style="font-size:13px;color:#6b7280;margin-top:6px;">Interfaz SM2 ProMax v2.21.22 (estilo Scanmatik 2 Pro): passthrough J2534 con cable USB y conector OBD2</figcaption></figure>
+<h2>Con qué programas trabaja</h2>
+<ul><li>PCMFlash: lectura y escritura de ECU por OBD o banco, muy usado para Toyota y no solo</li><li>FORScan: diagnóstico y programación profunda de Ford/Mazda</li><li>Xentry/DAS (Mercedes), ODIS (Volkswagen/Audi), ISTA (BMW), Vediamo/DTS Monaco: passthrough para diagnóstico y programación según licencia</li><li>Cummins INSITE / Calterm, Ford Module Programming, GM SPS, Hino, Honda HDS y más software que soporte el estándar J2534/RP1210</li></ul>
+<h2>Capacidades de hardware (verificadas)</h2>
+<ul><li>Multiplexor interno: 13 canales K-Line, 4 CAN, 1 CAN de un solo hilo, J1850 VPW y PWM</li><li>Entrega voltaje de programación (5-24V) por los pines OBD 6, 8, 11, 12, 13 y 14 — los que los escáneres genéricos no pueden conmutar</li><li>Cable Boot/Bench V4 con línea K para leer y escribir ECU fuera del vehículo (banco)</li><li>Aislamiento galvánico del USB y protección load-dump contra picos del alternador</li></ul>
+<h2>Qué NO podés (ni nadie) hacer con esta interfaz sola</h2>
+<ul><li>Esperar actualizaciones oficiales de software: los módulos de PCMFlash y los software de marca se compran/licencian aparte, según el programa</li><li>Garantizar programación de cualquier ECU: depende de la compatibilidad del módulo con el software flasher y de la conexión (OBD o banco)</li><li>Usarlo como escáner autónomo: no tiene pantalla; siempre necesita una notebook con el software</li><li>Conexión Bluetooth: esta variante es solo por USB</li></ul>
+<h2>Reglas de oro antes de escribir en una ECU</h2>
+<ul><li>Fuente de alimentación estable: una batería auxiliar regulada a 13,5-13,8V. Con la fuente barata que a veces trae el kit, la tensión cae a mitad de escritura y la ECU queda inservible</li><li>Backup SIEMPRE: leé y guardá la ECU completa antes de tocar nada; sin backup no hay vuelta atrás</li><li>Corte de energía = desastre: si la notebook se suspende o el cable se mueve durante la escritura, la ECU puede quedar brick</li><li>Verificá la versión: el software debe coincidir con el hardware (las versiones 2.21.21 y 2.21.22 NO son compatibles entre sí)</li></ul>
+<h2>Errores comunes reportados por la comunidad</h2>
+<ul><li>Forzar el cable bench en modo AUTO con fuente de baja calidad: el regulador se recalienta; con fuente externa estable trabaja perfecto</li><li>Usar software viejo con hardware nuevo (o al revés): da error &quot;USB hardware not supported&quot;</li><li>Conectar ECU en banco sin cuidado con los pines: el cable Boot/Bench exige el pinout exacto del módulo</li></ul>
+<h2>📚 SM2 ProMax + PCMFlash: instalación paso a paso y el error que arruina la herramienta</h2>
+<p>Cómo instalar el programador sin perder la licencia: qué es el dongle Guardant, por qué la versión del software debe coincidir con la del dongle, y el truco del firewall de Windows para bloquear las actualizaciones.</p>
+<h2>Qué viene en el kit</h2>
+<p>El programador con su firmware grabado (por ejemplo, versión 2.21.22), el dongle USB tipo &quot;pendrive&quot; (que en realidad es un hardlock Guardant), el cable USB tipo A-B para conectarlo a la notebook, el cable con pines GPT/Bench para leer y grabar módulos fuera del vehículo, y el medio con los drivers de instalación.</p>
+<figure style="margin:18px 0;text-align:center;"><img src="https://market4py.com/img/p10/09-S1fd9c56c96144392b95a5905ee1e8aa5N.webp" alt="Contenido del kit SM2 ProMax + PCMFlash: interfaz, dongle Guardant USB, cable con pines GPT, cable USB y fuente de alimentación" style="max-width:100%;border:1px solid #e5e7eb;border-radius:10px;background:#fff;" loading="lazy"><figcaption style="font-size:13px;color:#6b7280;margin-top:6px;">Contenido del kit SM2 ProMax + PCMFlash: interfaz, dongle Guardant USB, cable con pines GPT, cable USB y fuente de alimentación</figcaption></figure>
+<h2>La regla de oro: las versiones van casadas</h2>
+<p>El error más común es confundir la versión del software con la del hardware. Cada pieza tiene su número y entre las tres hay una correspondencia exacta: el firmware del programador (ej. 2.21.22), la versión de software que trae el dongle grabado (ej. 1.20, con su cantidad de licencias) y el instalador que hay que usar. Si instalás una versión de PCMFlash distinta a la del dongle, el programa da error y podés corromper la licencia: la herramienta queda inservible. Con el equipo de nuestro catálogo —hardware 2.21.22 con software 1.20/1.21— la regla es simple: instalás exactamente lo que dice tu dongle.</p>
+<h2>Truco de taller: una carpeta por versión</h2>
+<p>Instalá cada versión en su propia carpeta (ej. SM2_2.21.22 y PCM_Flash_1.20). Si mañana conseguís un dongle con otra versión, instalás una carpeta nueva y conviven las dos sin mezclarse: un dongle para cada software, sin pelear con el instalador.</p>
+<h2>Orden de instalación (Windows)</h2>
+<ul><li>1. Drivers Guardant: clic derecho → ejecutar como administrador. Al conectar el dongle, el Administrador de dispositivos lo reconoce como Guardant Code</li><li>2. Software del Scanmatik: instalá el controlador del firmware que compraste (ej. 2.21.22), también como administrador, en la carpeta de esa versión</li><li>3. Verificar: en el Administrador de dispositivos deben aparecer el Scanmatik y el Guardant Code reconocidos, y en Help → About del programa se ve la versión exacta del firmware</li><li>4. PCMFlash: instalá únicamente la versión que coincide con tu dongle (ej. 1.20). Ninguna otra</li></ul>
+<h2>⚠️ Lo más importante: bloqueá las actualizaciones ANTES de usarlo</h2>
+<p>Al abrir PCMFlash con internet prendido, el programa busca actualizaciones. Si aceptás una —por error o por curiosidad— podés corromper el dongle y perder la herramienta para siempre. La solución es cortarle internet a PCMFlash desde el firewall de Windows, en cuatro pasos: abrí el menú Inicio y buscá &quot;firewall&quot; → entrá a Windows Defender Firewall; andá a Configuración avanzada → Reglas de salida → Nueva regla; elegí Programa y apuntá al .exe de tu carpeta de versión (ej. PCM_Flash_1.20); y en la acción, Bloquear la conexión, aplicalo a todas las redes y ponele un nombre reconocible (ej. &quot;PCM Flasher block&quot;). Con la regla activa, el programa deja de consultar actualizaciones y nadie puede hacer clic en &quot;Sí&quot; por accidente en el día a día.</p>
+<h2>Cómo comprobar que quedó bien</h2>
+<p>Abrí PCMFlash y lanzá una identificación: el programa debe reconocer la herramienta, el firmware del hardware y el serial del dongle. Si no hay ningún módulo conectado, se queda buscando hasta dar error — eso es normal. Con el dongle desconectado, el programa no debe arrancar: es la prueba de que la licencia viaja con el hardware, como tiene que ser.</p>
+<figure style="margin:18px 0;text-align:center;"><img src="https://market4py.com/img/p10/07-Abda95c5342284ccea62137a5139ba511U.webp" alt="PCMFlash abierto en Windows: el programa reconoce la herramienta y el dongle USB — la verificación final de que la instalación quedó correcta" style="max-width:100%;border:1px solid #e5e7eb;border-radius:10px;background:#fff;" loading="lazy"><figcaption style="font-size:13px;color:#6b7280;margin-top:6px;">PCMFlash abierto en Windows: el programa reconoce la herramienta y el dongle USB — la verificación final de que la instalación quedó correcta</figcaption></figure>
+<h2>Errores comunes y cómo evitarlos</h2>
+<ul><li>Software que no arranca: instalaste otra versión de la que trae tu dongle → reinstalá la versión exacta de tu licencia</li><li>Herramienta &quot;muerta&quot; después de actualizar: se aceptó una actualización online — no hay vuelta atrás; por eso se bloquea el firewall desde el día uno</li><li>Windows no reconoce el programador: falta el driver correcto → instalá el del firmware que compraste</li><li>El dongle no aparece: faltan los drivers Guardant → instalalos como administrador antes de conectarlo</li></ul>
+<h2>Soporte de Market4.py</h2>
+<p>El SM2 ProMax v2.21.22 + Pcmflash de nuestro catálogo viene con los dongles Pflasher incluidos y asesoría por WhatsApp antes y después de la compra: te confirmamos la versión exacta de tu kit, te acompañamos en la instalación y te ayudamos a configurar el bloqueo del firewall. Escribinos antes de instalar tu primera vez: perder la herramienta por una actualización es 100% evitable.</p>
+<h2>📚 Chip tuning sin locura: qué se puede y qué no se debe reprogramar en una ECU</h2>
+<p>Stage 1, DPF off, limp mode borrado: nuestra regla de oro para usar programadores ECU sin arruinar trabajos ni motores.</p>
+<h2>Las tres cosas que sí</h2>
+<ul><li>Modo limp mode por EGR/DPF saturados: el Stage &quot;limpio&quot; más pedido en diésel</li><li>Stage 1 sensato: +10-15% de potencia manteniendo el motor dentro de rangos sanos</li><li>Recuperar ECUs con software corrupto tras una escritura fallida</li></ul>
+<h2>Las que no</h2>
+<p>Borrar códigos y &quot;arreglar&quot; sensores con mapas trucho: el cliente vuelve con la falla en 200 km. Y los Stage agresivos en motores con kilometraje alto: el programador no repara un motor cansado, lo esconde.</p>
+<h2>Regla de oro</h2>
+<ul><li>Backup completo de la ECU original antes de escribir, siempre</li><li>Confirmar versión de hardware/software del tool con el vendedor</li><li>Probar compresión y estado general antes de prometer resultados</li></ul>
+<h2>Herramienta</h2>
+<p>Para este trabajo usamos el combo KESS+KTAG (ver review) o, en específico Toyota, la interface SM2 ProMax con Pcmflash que cubre también inmovilizadores.</p>
+
+            
+        <div class="prod-card">
+            <img src="https://ae-pic-a1.aliexpress-media.com/kf/S247b569a8b5d4493bd42bc34b3a7b58d9.png" alt="Interfaz VCI J2534 SM2 ProMax v2.21.22 con Pcmflash para reprogramar ECU Toyota (Scanmatik 2 Pro)" loading="lazy">
+            <div>
+                <div class="prod-tag">Producto del catálogo</div>
+                <h3>Interfaz VCI J2534 SM2 ProMax v2.21.22 con Pcmflash para reprogramar ECU Toyota (Scanmatik…</h3>
+                <div class="prod-price">Gs 1.200.000</div>
+                <a class="prod-btn" href="https://market4py.com/p10/">Ver ficha completa →</a>
+            </div>
+        </div>
+            <a class="wa" href="https://wa.me/595976588626?text=%C2%A1Hola%20Market4.py!%20Le%C3%AD%20el%20art%C3%ADculo%20%22Scanmatik%202%20Pro%20(J2534%20%2B%20Pcmflash)%3A%20gu%C3%ADa%20de%20uso%2C%20qu%C3%A9%20pod%C3%A9s%20y%20qu%C3%A9%20no%20pod%C3%A9s%20programar%22%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n.">💬 Consultanos por WhatsApp</a>
+        </article>
+    </main>
+    <footer>© 2026 <strong>Market4.py</strong> — Asunción, Paraguay 🇵🇾 · <a href="https://market4py.com/">Tienda</a> · <a href="https://market4py.com/#blog">Blog</a></footer>
+</body>
+</html>

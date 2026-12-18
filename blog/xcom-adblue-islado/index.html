@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El camión que no consume AdBlue y no da falla: el diagnóstico con XCOM que ahorra el dosificador | Market4.py Blog</title>
+    <meta name="description" content="Un Scania R480 llega al taller: el cliente dice que no consume AdBlue pero no marca ninguna falla. Antes de cambiar el dosificador, XCOM lee los parámetros de la DCU y en dos datos está el problema: el sistema de AdBlue está en 0 — aislado por configuración, no por pieza quemada. Incluye además: Scania sin bomba de AdBlue y sin corte de potencia: el ajuste remoto con XCOM que saca el camión a trabajar">
+    <link rel="canonical" href="https://market4py.com/blog/xcom-adblue-islado/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Market4.py">
+    <meta property="og:title" content="El camión que no consume AdBlue y no da falla: el diagnóstico con XCOM que ahorra el dosificador">
+    <meta property="og:description" content="Un Scania R480 llega al taller: el cliente dice que no consume AdBlue pero no marca ninguna falla. Antes de cambiar el dosificador, XCOM lee los parámetros de la DCU y en dos datos está el problema: el sistema de AdBlue está en 0 — aislado por configuración, no por pieza quemada. Incluye además: Scania sin bomba de AdBlue y sin corte de potencia: el ajuste remoto con XCOM que saca el camión a trabajar">
+    <meta property="og:image" content="https://market4py.com/img/p23/01-S4e6bdf19c6294e2e8ee9719ceb2842b4w.jpg">
+    <meta property="og:url" content="https://market4py.com/blog/xcom-adblue-islado/">
+    <meta property="og:locale" content="es_PY">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="El camión que no consume AdBlue y no da falla: el diagnóstico con XCOM que ahorra el dosificador">
+    <meta name="twitter:description" content="Un Scania R480 llega al taller: el cliente dice que no consume AdBlue pero no marca ninguna falla. Antes de cambiar el dosificador, XCOM lee los parámetros de la DCU y en dos datos está el problema: el sistema de AdBlue está en 0 — aislado por configuración, no por pieza quemada. Incluye además: Scania sin bomba de AdBlue y sin corte de potencia: el ajuste remoto con XCOM que saca el camión a trabajar">
+    <meta name="twitter:image" content="https://market4py.com/img/p23/01-S4e6bdf19c6294e2e8ee9719ceb2842b4w.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"El camión que no consume AdBlue y no da falla: el diagnóstico con XCOM que ahorra el dosificador","description":"Un Scania R480 llega al taller: el cliente dice que no consume AdBlue pero no marca ninguna falla. Antes de cambiar el dosificador, XCOM lee los parámetros de la DCU y en dos datos está el problema: el sistema de AdBlue está en 0 — aislado por configuración, no por pieza quemada. Incluye además: Scania sin bomba de AdBlue y sin corte de potencia: el ajuste remoto con XCOM que saca el camión a trabajar","image":"https://market4py.com/img/p23/01-S4e6bdf19c6294e2e8ee9719ceb2842b4w.jpg","datePublished":"2026-12-17","inLanguage":"es-PY","author":{"@type":"Organization","name":"Equipo Market4.py","url":"https://market4py.com/"},"publisher":{"@type":"Organization","name":"Market4.py","url":"https://market4py.com/","logo":{"@type":"ImageObject","url":"https://market4py.com/og-image.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://market4py.com/blog/xcom-adblue-islado/"},"wordCount":1243,"articleSection":"Análisis"}</script>
+    <style>
+        :root { --negro:#0a0a0a; --texto:#2b2b2b; --texto-suave:#6b7280; --borde:#e5e7eb; --gris-fondo:#f5f6f8; --acento:#ff4d1c; --acento-osc:#c93305; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:var(--gris-fondo); color:var(--texto); line-height:1.6; }
+        a { text-decoration:none; color:inherit; }
+        .top-bar { background:var(--negro); color:#fff; padding:8px 16px; font-size:13.5px; text-align:center; }
+        .top-bar a { color:#fff; font-weight:700; }
+        .container { max-width:900px; margin:auto; padding:24px 16px 40px; }
+        .crumbs { font-size:14px; color:var(--texto-suave); margin-bottom:18px; }
+        .crumbs a { color:var(--acento-osc); font-weight:700; }
+        .blog-article { background:#fff; border-radius:12px; padding:34px 38px; box-shadow:0 2px 6px rgba(0,0,0,.05); }
+        .bc-tag { display:inline-block; background:rgba(255,77,28,.08); color:var(--acento-osc); font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        h1 { font-size:26px; margin-bottom:6px; color:var(--negro); }
+        .ba-meta { font-size:13px; color:#9ca3af; margin-bottom:22px; }
+        .ba-img { width:100%; max-height:300px; object-fit:contain; background:#fafafa; border-radius:10px; padding:10px; margin-bottom:18px; }
+        .blog-article h2 { font-size:19px; margin:26px 0 10px; color:var(--negro); }
+        .blog-article p { margin-bottom:14px; }
+        .blog-article ul { margin:0 0 14px 22px; }
+        .blog-article li { margin-bottom:6px; }
+        .prod-card { margin-top:30px; padding:20px; border:2px solid rgba(255,77,28,.35); border-radius:12px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; background:rgba(255,77,28,.05); }
+        .prod-card img { width:110px; height:110px; object-fit:contain; background:#fff; border-radius:8px; border:1px solid #eee; }
+        .prod-tag { font-size:12px; font-weight:700; color:var(--acento); text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+        .prod-card h3 { font-size:15px; line-height:1.4; margin-bottom:8px; color:#1a1a1a; }
+        .prod-price { font-size:19px; font-weight:800; color:var(--acento-osc); margin-bottom:10px; }
+        .prod-btn { display:inline-block; background:#0a0a0a; color:#fff !important; font-weight:700; font-size:14px; padding:10px 22px; border-radius:22px; }
+        .wa { display:inline-block; margin-top:22px; background:#25d366; color:#04341a !important; font-weight:700; padding:12px 24px; border-radius:24px; font-size:15px; }
+        footer { text-align:center; color:var(--texto-suave); font-size:13px; padding:26px 16px; }
+        footer a { color:var(--acento-osc); font-weight:700; }
+        @media (max-width:700px){ .blog-article{padding:20px 16px;} h1{font-size:22px;} .blog-article h2{font-size:17px;} }
+    </style>
+</head>
+<body>
+    <div class="top-bar">Market4.py — Herramientas de diagnóstico automotriz en Paraguay · <a href="https://market4py.com/">Ir a la tienda</a></div>
+    <main class="container">
+        <nav class="crumbs"><a href="https://market4py.com/">Inicio</a> › <a href="https://market4py.com/#blog">Blog</a> › <strong>El camión que no consume AdBlue y no da falla: el …</strong></nav>
+        <article class="blog-article">
+            <span class="bc-tag">Análisis</span>
+            <h1>El camión que no consume AdBlue y no da falla: el diagnóstico con XCOM que ahorra el dosificador</h1>
+            <div class="ba-meta">📅 2026-12-17 · ✍️ Equipo Market4.py</div>
+            <img class="ba-img" src="https://market4py.com/img/p23/01-S4e6bdf19c6294e2e8ee9719ceb2842b4w.jpg" alt="El camión que no consume AdBlue y no da falla: el diagnóstico con XCOM que ahorra el dosificador">
+            <h2>1. El caso: &quot;no consume AdBlue&quot; sin falla es sospecha, no pieza muerta</h2>
+<p>Un Scania R480 del 2014 entra al taller con un relato claro: no consume AdBlue y el escáner no marca nada. Cuando el sistema de urea deja de funcionar de verdad (dosificador quemado, arnés cortado), el módulo SIEMPRE termina marcando falla — como la 8263 del artículo anterior. Si no hay falla, hay una tercera opción: alguien AISLÓ el sistema por configuración, o le sacó el corte de potencia por una falla vieja. Ese es el caso que se diagnostica con XCOM.</p>
+<h2>2. Por qué XCOM y no SDP3 para este caso</h2>
+<p>SDP3 cubre los parámetros más corrientes del camión, pero los parámetros de ingeniería — parametrización, cambio de chasis, ajustes de la DCU y recovery de ECU con problemas — viven en XCOM. Es el equivalente al parámetro de programación de Volvo dentro del Tech Tool, pero para Scania. En la demo se usa el XCOM nuevo, que trabaja sobre la VCI-3.</p>
+<h2>3. La conexión: bitrate y lectura de la DCU</h2>
+<ul><li>Autodetección del bitrate: en este camión, 250 kbps — el programa lo toma solo</li><li>Se puede conectar solo a la ECU puntual o a TODAS las unidades (tarda más pero cubre todo)</li><li>Ruta del diagnóstico: modo motor MS-S6 → Configuration (doble click) → Read — lee los parámetros de la DCU</li><li>Los parámetros del sistema de emisiones están hacia el final de la lista</li></ul>
+<figure style="margin:18px 0;text-align:center;"><img src="https://market4py.com/img/p23/02-Sc98d8b12e7124d70a7fca82188714c521.jpg" alt="XCOM 2.30 con la interfaz VCI-3 para camiones Scania" style="max-width:100%;border:1px solid #e5e7eb;border-radius:10px;background:#fff;" loading="lazy"><figcaption style="font-size:13px;color:#6b7280;margin-top:6px;">XCOM 2.30 con la interfaz VCI-3 para camiones Scania</figcaption></figure>
+<h2>4. Los tres parámetros que resuelven el caso</h2>
+<ul><li>Norma de emisiones: el vehículo estaba marcado Euro 5 — correcto para su año</li><li>Sistema de AdBlue: debería estar en 1 (activo) — estaba en 0. Ahí está el aislamiento: el sistema fue desactivado por configuración</li><li>Reducción de torque: lógica 0/1 (0 = no, 1 = sí). Estaba en 0 → se descarta que le hayan sacado el corte de potencia; el camión NO va a perder potencia por la urea aislada</li></ul>
+<h2>5. El truco de la norma: Euro 4 consume menos AdBlue</h2>
+<p>Si el objetivo es que el AdBlue siga funcionando pero gaste menos, se pasa la norma a Euro 4: el sistema sigue activo con una norma un poco distinta y consume menos. Referencias de normas: Euro 5 = Proconve P7, Euro 6 = Proconve P8 (Brasil); para vehículos que no consumen nada o para el corte a 0, Euro 3 también es opción. El mismo menú de parámetros permite incluso cambiar laventedilla de eléctrica a mecánica y viceversa.</p>
+<h2>6. Si aislado DEBERÍA dar falla… y no la da</h2>
+<p>Acá queda la duda técnica del caso: con el AdBlue aislado por este parámetro, el camión debería marcar falla — y no la marca. Eso apunta a que también pudo ser aislado con otro software (del tipo CATA), o a la otra causa clásica de &quot;no consumir&quot;: que el catalizador no llegue a 200 °C (tarda más en dar falla, pero la da). El cierre profesional: reprogramar el software original y dar una vuelta con el camión para confirmar el comportamiento.</p>
+<h2>7. Para tu taller</h2>
+<p>Antes de cambiar el dosificador de AdBlue, leé los parámetros de la DCU: si el sistema está en 0, el problema es configuración, no pieza. El kit VCI-3 Full Chip + SDP3 + XCOM está en el catálogo y te acompañamos por WhatsApp con la lectura, el ajuste de la norma y el reflash cuando haga falta. Mandanos el modelo y el año del camión y te confirmamos compatibilidad antes de comprar.</p>
+<h2>📚 Scania sin bomba de AdBlue y sin corte de potencia: el ajuste remoto con XCOM que saca el camión a trabajar</h2>
+<p>Un Scania R quema la bomba de AdBlue en plena zafra y el repuesto tarda una semana. El técnico no mueve el camión: entra por XCOM al modo motor MS-S6, lee la configuración de la DCU y en tres parámetros saca el corte de potencia para que la cosecha no pare.</p>
+<h2>1. El caso: bomba quemada en plena cosecha, repuesto a una semana</h2>
+<p>Un Scania R (en el video, un 440) trabaja en circuito de campo y quema la bomba de AdBlue. Esperar el repuesto significa perder la zafra, y mover el camión hasta un taller no es viable. La salida que muestra el técnico: trabajar temporalmente sin la bomba, quitando el corte de potencia desde la configuración de la ECU — todo en remoto con XCOM, sin herramientas físicas extra.</p>
+<figure style="margin:18px 0;text-align:center;"><img src="https://market4py.com/img/p14/02-Sf43882c6185f4233b1bfdf22c5d9ef2ci.webp" alt="Interfaz XCOM conectada al camión para la configuración remota de la ECU" style="max-width:100%;border:1px solid #e5e7eb;border-radius:10px;background:#fff;" loading="lazy"><figcaption style="font-size:13px;color:#6b7280;margin-top:6px;">Interfaz XCOM conectada al camión para la configuración remota de la ECU</figcaption></figure>
+<h2>2. La ruta exacta dentro de XCOM</h2>
+<ul><li>Modo motor MS-S6 → Configuration (doble click) → Read: lee los parámetros de la DCU</li><li>Los parámetros del sistema de emisiones están hacia el final de la lista</li><li>Hay tres parámetros relacionados con el tema: los camiones más modernos pueden tener solo uno, la mayoría los tres — conviene leerlos todos antes de tocar nada</li></ul>
+<h2>3. Los tres ajustes para trabajar sin la bomba</h2>
+<ul><li>Norma de emisiones: pasar a Euro 3. En los vehículos nacionales de Brasil aparece Proconve P7 (que es Euro 5; Euro 6 = Proconve P8) — no te confundas por el nombre</li><li>Parámetro &quot;sin ARLA&quot;: le avisa a la ECU que el sistema no está, y el motor lo suelta en vez de marcarlo como falla viva</li><li>Parámetro de corte (lógica de NOx control): de 1 a 0. Este es el que corta la potencia del motor</li></ul>
+<h2>4. Si solo querés sacar el corte, sin aislar el ARLA</h2>
+<p>No hace falta tocar los tres: si el objetivo es únicamente quitar el corte de potencia y el sistema de urea sigue instalado y funcionando, se pone a 0 solo el parámetro de corte y los otros dos quedan como están. En el video del Scania había que aislar todo porque la bomba no funcionaba en nada — si no aislaste, la ECU seguiría marcando falla por comunicación con la bomba y podría interferir.</p>
+<h2>5. Programar, resetear y qué esperar después</h2>
+<p>Se graba la programación (ojo: el aviso puede decir &quot;2 cambios&quot; cuando en realidad son 3, si otro parámetro ya estaba modificado de antes) y al terminar se resetea la ECU. El camión va a generar fallas — comunicación con la bomba, por ejemplo — y la luz amarilla del tablero va a quedar encendida, pero ya no corta: sale a trabajar. Es el comportamiento esperado, no un error del ajuste.</p>
+<h2>6. La letra chica que hay que decir</h2>
+<ul><li>Esto es para esperar el repuesto o un trabajo puntual, no para eliminar el sistema de emisiones de forma permanente</li><li>Queda falla guardada y camión marcado: al poner la bomba nueva se devuelve la configuración original (norma y parámetros a su valor) y se borran las fallas</li><li>Los nombres de los parámetros pueden variar según la versión de XCOM y la calibración: identificá por función (norma, presencia del sistema, corte), no copies códigos a ciegas</li></ul>
+<h2>7. Para tu taller</h2>
+<p>Este ajuste vive en XCOM — el software de parametrización de Scania que cubre lo que SDP3 no toca. Lo vendemos con la interfaz y te acompañamos por WhatsApp paso a paso antes de que toques la configuración de un camión que trabaja. Mandanos el modelo, el año y la norma del vehículo y te confirmamos qué parámetros corresponden antes de comprar.</p>
+
+            
+        <div class="prod-card">
+            <img src="https://ae-pic-a1.aliexpress-media.com/kf/S4e6bdf19c6294e2e8ee9719ceb2842b4w.jpg" alt="XCOM 2.30 (2024) con bases de datos BD09, BD05, BD04 y BD03, compatible con Windows 11" loading="lazy">
+            <div>
+                <div class="prod-tag">Producto del catálogo</div>
+                <h3>XCOM 2.30 (2024) con bases de datos BD09, BD05, BD04 y BD03, compatible con Windows 11</h3>
+                <div class="prod-price">Gs 219.284</div>
+                <a class="prod-btn" href="https://market4py.com/p23/">Ver ficha completa →</a>
+            </div>
+        </div>
+            <a class="wa" href="https://wa.me/595976588626?text=%C2%A1Hola%20Market4.py!%20Le%C3%AD%20el%20art%C3%ADculo%20%22El%20cami%C3%B3n%20que%20no%20consume%20AdBlue%20y%20no%20da%20falla%3A%20el%20diagn%C3%B3stico%20con%20XCOM%20que%20ahorra%20el%20dosificador%22%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n.">💬 Consultanos por WhatsApp</a>
+        </article>
+    </main>
+    <footer>© 2026 <strong>Market4.py</strong> — Asunción, Paraguay 🇵🇾 · <a href="https://market4py.com/">Tienda</a> · <a href="https://market4py.com/#blog">Blog</a></footer>
+</body>
+</html>

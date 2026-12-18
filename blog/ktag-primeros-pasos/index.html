@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KTAG V7.020: primeros pasos leyendo una ECU en banco (guía desde cero) | Market4.py Blog</title>
+    <meta name="description" content="Por qué NO debés usar el regulador de voltaje que trae el equipo, cómo elegir el protocolo correcto cuando el software &quot;recomienda otro&quot;, y cómo organizar los backups como un profesional. Incluye además: KTAG por BDM: cómo leer microcontroladores y EEPROMs sin quemar la ECU · KTAG: IMMO OFF paso a paso por boot (Kia/Hyundai ME17.9) y el protocolo 339">
+    <link rel="canonical" href="https://market4py.com/blog/ktag-primeros-pasos/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Market4.py">
+    <meta property="og:title" content="KTAG V7.020: primeros pasos leyendo una ECU en banco (guía desde cero)">
+    <meta property="og:description" content="Por qué NO debés usar el regulador de voltaje que trae el equipo, cómo elegir el protocolo correcto cuando el software &quot;recomienda otro&quot;, y cómo organizar los backups como un profesional. Incluye además: KTAG por BDM: cómo leer microcontroladores y EEPROMs sin quemar la ECU · KTAG: IMMO OFF paso a paso por boot (Kia/Hyundai ME17.9) y el protocolo 339">
+    <meta property="og:image" content="https://market4py.com/img/p17/04-S3e6a7a30d48745b28dfd17b97aaccdcdw.jpg">
+    <meta property="og:url" content="https://market4py.com/blog/ktag-primeros-pasos/">
+    <meta property="og:locale" content="es_PY">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="KTAG V7.020: primeros pasos leyendo una ECU en banco (guía desde cero)">
+    <meta name="twitter:description" content="Por qué NO debés usar el regulador de voltaje que trae el equipo, cómo elegir el protocolo correcto cuando el software &quot;recomienda otro&quot;, y cómo organizar los backups como un profesional. Incluye además: KTAG por BDM: cómo leer microcontroladores y EEPROMs sin quemar la ECU · KTAG: IMMO OFF paso a paso por boot (Kia/Hyundai ME17.9) y el protocolo 339">
+    <meta name="twitter:image" content="https://market4py.com/img/p17/04-S3e6a7a30d48745b28dfd17b97aaccdcdw.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"KTAG V7.020: primeros pasos leyendo una ECU en banco (guía desde cero)","description":"Por qué NO debés usar el regulador de voltaje que trae el equipo, cómo elegir el protocolo correcto cuando el software \"recomienda otro\", y cómo organizar los backups como un profesional. Incluye además: KTAG por BDM: cómo leer microcontroladores y EEPROMs sin quemar la ECU · KTAG: IMMO OFF paso a paso por boot (Kia/Hyundai ME17.9) y el protocolo 339","image":"https://market4py.com/img/p17/04-S3e6a7a30d48745b28dfd17b97aaccdcdw.jpg","datePublished":"2026-12-20","inLanguage":"es-PY","author":{"@type":"Organization","name":"Equipo Market4.py","url":"https://market4py.com/"},"publisher":{"@type":"Organization","name":"Market4.py","url":"https://market4py.com/","logo":{"@type":"ImageObject","url":"https://market4py.com/og-image.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://market4py.com/blog/ktag-primeros-pasos/"},"wordCount":1489,"articleSection":"Análisis"}</script>
+    <style>
+        :root { --negro:#0a0a0a; --texto:#2b2b2b; --texto-suave:#6b7280; --borde:#e5e7eb; --gris-fondo:#f5f6f8; --acento:#ff4d1c; --acento-osc:#c93305; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:var(--gris-fondo); color:var(--texto); line-height:1.6; }
+        a { text-decoration:none; color:inherit; }
+        .top-bar { background:var(--negro); color:#fff; padding:8px 16px; font-size:13.5px; text-align:center; }
+        .top-bar a { color:#fff; font-weight:700; }
+        .container { max-width:900px; margin:auto; padding:24px 16px 40px; }
+        .crumbs { font-size:14px; color:var(--texto-suave); margin-bottom:18px; }
+        .crumbs a { color:var(--acento-osc); font-weight:700; }
+        .blog-article { background:#fff; border-radius:12px; padding:34px 38px; box-shadow:0 2px 6px rgba(0,0,0,.05); }
+        .bc-tag { display:inline-block; background:rgba(255,77,28,.08); color:var(--acento-osc); font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        h1 { font-size:26px; margin-bottom:6px; color:var(--negro); }
+        .ba-meta { font-size:13px; color:#9ca3af; margin-bottom:22px; }
+        .ba-img { width:100%; max-height:300px; object-fit:contain; background:#fafafa; border-radius:10px; padding:10px; margin-bottom:18px; }
+        .blog-article h2 { font-size:19px; margin:26px 0 10px; color:var(--negro); }
+        .blog-article p { margin-bottom:14px; }
+        .blog-article ul { margin:0 0 14px 22px; }
+        .blog-article li { margin-bottom:6px; }
+        .prod-card { margin-top:30px; padding:20px; border:2px solid rgba(255,77,28,.35); border-radius:12px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; background:rgba(255,77,28,.05); }
+        .prod-card img { width:110px; height:110px; object-fit:contain; background:#fff; border-radius:8px; border:1px solid #eee; }
+        .prod-tag { font-size:12px; font-weight:700; color:var(--acento); text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+        .prod-card h3 { font-size:15px; line-height:1.4; margin-bottom:8px; color:#1a1a1a; }
+        .prod-price { font-size:19px; font-weight:800; color:var(--acento-osc); margin-bottom:10px; }
+        .prod-btn { display:inline-block; background:#0a0a0a; color:#fff !important; font-weight:700; font-size:14px; padding:10px 22px; border-radius:22px; }
+        .wa { display:inline-block; margin-top:22px; background:#25d366; color:#04341a !important; font-weight:700; padding:12px 24px; border-radius:24px; font-size:15px; }
+        footer { text-align:center; color:var(--texto-suave); font-size:13px; padding:26px 16px; }
+        footer a { color:var(--acento-osc); font-weight:700; }
+        @media (max-width:700px){ .blog-article{padding:20px 16px;} h1{font-size:22px;} .blog-article h2{font-size:17px;} }
+    </style>
+</head>
+<body>
+    <div class="top-bar">Market4.py — Herramientas de diagnóstico automotriz en Paraguay · <a href="https://market4py.com/">Ir a la tienda</a></div>
+    <main class="container">
+        <nav class="crumbs"><a href="https://market4py.com/">Inicio</a> › <a href="https://market4py.com/#blog">Blog</a> › <strong>KTAG V7.020: primeros pasos leyendo una ECU en ban…</strong></nav>
+        <article class="blog-article">
+            <span class="bc-tag">Análisis</span>
+            <h1>KTAG V7.020: primeros pasos leyendo una ECU en banco (guía desde cero)</h1>
+            <div class="ba-meta">📅 2026-12-20 · ✍️ Equipo Market4.py</div>
+            <img class="ba-img" src="https://market4py.com/img/p17/04-S3e6a7a30d48745b28dfd17b97aaccdcdw.jpg" alt="KTAG V7.020: primeros pasos leyendo una ECU en banco (guía desde cero)">
+            <h2>Qué es este equipo</h2>
+<p>El Red KTAG V7.020 Online es el programador de banco para ECU: lee y escribe el contenido de las centralitas conectándose directamente a la placa (BDM, JTAG, boot o pistas soldadas), sin depender del puerto OBD del vehículo. Es la herramienta para ECUs fuera del auto, sin conexión o bloqueadas. En esta guía seguimos el flujo documentado del canal CENTRO TECNOLOGICO AUTOMOTRIZ H (68 mil vistas) sobre una ECU Mitsubishi E6T348, y los tres aprendizajes valen para cualquier módulo.</p>
+<h2>La advertencia que salva tu ECU</h2>
+<p>El regulador de voltaje que trae el equipo chino NO alcanza: entrega menos de 1 A reales, y los picos de consumo durante lectura y escritura pueden dañar la ECU que estás reparando. Usá una fuente de laboratorio de 5 a 10 A con la tensión exacta del módulo. Este es el error más común y el más caro del mundo KTAG.</p>
+<h2>Elegí la entrada correcta (no te fíes de la primera)</h2>
+<p>El software ofrece dos caminos: buscar por vehículo (ej. &quot;Sorento&quot;) o por modelo de ECU. Ojo: la búsqueda por vehículo puede mostrar un pinado totalmente distinto al de tu placa real. Verificá que el conector mostrado coincida EXACTO con el de tu ECU antes de continuar; si no coincide, cancelá y buscá por modelo directo.</p>
+<h2>Cuando el plugin detectado no coincide con el recomendado</h2>
+<p>Situación real del video: el equipo detecta un plugin &quot;utilizado&quot; distinto al que &quot;recomienda&quot; el software, y la ficha dice &quot;Kefico&quot; aunque la ECU es una Mitsubishi. La solución: cancelar, ir al menú de protocolos, elegir boot Mitsubishi y buscar E6T348. Aunque &quot;la estructura electrónica no es la misma&quot;, lo que manda es el conexionado de las pistas — y así se lee perfecto. Regla: el protocolo correcto es el que hace que el hardware converse con la placa, no el que aparece primero en la lista.</p>
+<h2>Backup total y carpeta por trabajo</h2>
+<p>Antes de cualquier lectura o escritura: backup completo, siempre. Y organizá como un profesional: una carpeta por trabajo, el nombre del archivo incluyendo el plugin usado, y un archivito &quot;ID&quot; con todos los datos del ECU y el microcontrolador. Cuando termines, guardá los archivos por separado: vas a recibir uno comprimido (formato propio del KTAG, sirve para restaurar backups totales) y otro descomprimido (por ejemplo el del micro MPC), que es el que se usa cuando escribís solo ese archivo. Los Tricore, además, guardan micro, EEPROM y flash por separado.</p>
+<h2>Conclusión</h2>
+<p>El KTAG no perdona la improvisación con la alimentación ni con los protocolos, pero con fuente de laboratorio correcta y verificación del pinado, es una herramienta seria para arrancar en el mundo de la lectura y escritura de ECU. En el catálogo de Market4.py lo encontrás con calificación 4,9/5. ¿Dudás si cubre la ECU de tu trabajo? Mandanos el modelo exacto por WhatsApp y confirmamos antes de comprar.</p>
+<h2>📚 KTAG por BDM: cómo leer microcontroladores y EEPROMs sin quemar la ECU</h2>
+<p>La regla del multímetro antes de alimentar, por qué los tres cables BDM &quot;casi idénticos&quot; NO son el mismo, y la regla de oro del backup completo: guía basada en un video con más de 108 mil vistas.</p>
+<h2>Conexión BDM/JTAG en banco</h2>
+<p>La lectura por BDM se conecta directo a la zona del microcontrolador en la placa: los puntos de trabajo quedan junto al procesador y las resistencias de la línea. El KTAG usa su BDM frame con cable ribbon (T100) que debe orientarse &quot;mirando el mismo lado&quot; que el procesador — si lo invertís, no lee. El equipo se alimenta por USB y una fuente propia; el 12V va con pinza caimán al borne correspondiente.</p>
+<figure style="margin:18px 0;text-align:center;"><img src="https://market4py.com/img/p17/02-S8f3013e6178e4a929cfa2bb8ad1cf4abp.png" alt="Diagrama de pines BDM del KTAG: conexión directa a microcontroladores y EEPROMs en banco" style="max-width:100%;border:1px solid #e5e7eb;border-radius:10px;background:#fff;" loading="lazy"><figcaption style="font-size:13px;color:#6b7280;margin-top:6px;">Diagrama de pines BDM del KTAG: conexión directa a microcontroladores y EEPROMs en banco</figcaption></figure>
+<h2>La regla del multímetro (leer esto dos veces)</h2>
+<p>Después de soldar o pinchar las pistas, ANTES de alimentar la placa, verificá continuidad pin por pin con el multímetro. Cualquier puente entre pines adyacentes — literalmente un pelito de estaño — puede crear un corto en el momento exacto en que entra la corriente y dañar la ECU de forma irreversible. Cinco minutos de paciencia con el óhmetro valen más que una centralita.</p>
+<h2>Backup completo: la regla de oro</h2>
+<p>El primer trabajo con cualquier ECU nueva SIEMPRE es el backup completo: dejá tildada la opción &quot;backup&quot; y pulsá &quot;read&quot;. Los archivos que genera el KTAG están en su formato propietario (no se abren con otro equipo), pero permiten restauración selectiva: si reemplazás la EEPROM dañada, recuperás solo ese archivo sin reescribir toda la centralita. Y si el software llega corrupto, el propio equipo lo avisa.</p>
+<h2>Los cables BDM casi idénticos NO son iguales</h2>
+<p>El kit trae tres cables ribbon que parecen intercambiables, pero el video lo advierte textualmente: &quot;no son el mismo — cuidado&quot;. El software indica qué adaptador corresponde y hay que respetar el número de referencia del adaptador. Forzar el cable equivocado o mal orientado es otra vía directa al daño.</p>
+<h2>Detalles de conexión que marcan la diferencia</h2>
+<p>En ECUs con dos conectores (A y B), el trabajo se hace sobre el conector A: positivo en el pin 23, masses en los pines 16 y 24. Verificá estos datos con el diagrama de tu familia de módulo antes de alimentar. Conector correcto + continuidad verificada + backup total: con esas tres condiciones, la lectura por BDM es de lo más confiable que existe en banco.</p>
+<h2>Conclusión</h2>
+<p>El BDM es la puerta de entrada a las ECU que no quieren abrirse por OBD. El equipo correcto y el método correcto convierten un trabajo de alto riesgo en una rutina. Este KTAG V7.020 en nuestro catálogo lleva 4,9/5 de calificación; consultanos por WhatsApp tu ECU y te confirmamos los adaptadores BDM que necesitás.</p>
+<h2>📚 KTAG: IMMO OFF paso a paso por boot (Kia/Hyundai ME17.9) y el protocolo 339</h2>
+<p>Conexión boot soldando un cable, el error de protocolo que arruina el trabajo, y el flujo completo de IMMO OFF con repetición hasta verificar. Guía basada en un video con 96 mil vistas.</p>
+<h2>El caso real</h2>
+<p>Trabajo documentado sobre una ME17.9.12.1 (Tricore) de Kia/Hyundai: IMMO OFF por conexión boot directa. El primer paso en el software es buscar la ECU (sección Kia Hyundai, familia ME17.9) y memorizar el sufijo de protocolo que aparece — en este caso &quot;339&quot;. Ese número va a ser la clave de todo el trabajo.</p>
+<figure style="margin:18px 0;text-align:center;"><img src="https://market4py.com/img/p17/03-Sa9b09659b1924571b48231b7c9e53ef8J.png" alt="KTAG V7.020 conectado para lectura por boot: alimentación 12V, CAN y pin de boot" style="max-width:100%;border:1px solid #e5e7eb;border-radius:10px;background:#fff;" loading="lazy"><figcaption style="font-size:13px;color:#6b7280;margin-top:6px;">KTAG V7.020 conectado para lectura por boot: alimentación 12V, CAN y pin de boot</figcaption></figure>
+<h2>Conexión boot directa</h2>
+<p>En &quot;Connect to ECU&quot; aparece el diagrama de cableado del modelo elegido — verificá que coincida con tu placa. Para boot directo: el pin de boot se identifica con el cable gris marcado en el diagrama (a veces requiere soldadura); los pines 5, 18 y 30 llevan B+ 12V; se conectan CAN high, CAN low y GND. El KTAG se alimenta con 12V estables. Si la alimentación parpadea durante cualquier lectura o escritura, la ECU queda inservible: fuente estable y conexiones firmes antes de pulsar OK.</p>
+<h2>El error de protocolo que confunde a todos</h2>
+<p>Al pulsar OK aparece la lista de protocolos disponibles. El punto crítico: tenés que elegir un ECU con el MISMO ID de protocolo (339) aunque el nombre no coincida exactamente — es la misma arquitectura interna. El video muestra el error clásico: al elegir un protocolo 46, el KTAG avisa que el plugin correcto es el 339. Regla: el ID de protocolo manda sobre el nombre del archivo.</p>
+<h2>Leer y preparar el IMMO OFF</h2>
+<p>Para IMMO OFF se leen solo los mapas y la flash (desmarcando &quot;backup&quot;); para clonar una ECU se leen mapas y EEPROM. Con los archivos leídos, se usa software externo gratuito (del canal del video, para EDC17/MED17) con la función &quot;flash IMMO off&quot;, que genera un archivo .bin modificado. Se recarga en el KTAG y se repite el proceso hasta que el software responde &quot;no immo data is found&quot; — siempre trabajando sobre el archivo más reciente.</p>
+<h2>Escribir: el paso sin vuelta atrás</h2>
+<p>Para escribir, se desmarca &quot;restore&quot; y se escribe solo el archivo de mapas modificado. Acá aplica la advertencia más dura del video: con una interrupción de energía o un contacto flojo en plena escritura, la ECU queda destruida. Alimentación 12V estable, conexiones revisadas dos veces, y nunca toques cables durante el proceso.</p>
+<h2>Conclusión</h2>
+<p>El IMMO OFF es uno de los trabajos más rentables del KTAG y también uno de los que más errores de protocolo ve en la comunidad. Con el ID correcto, conexión boot limpia y alimentación estable, el flujo es perfectamente replicable. En Market4.py el KTAG V7.020 tiene 4,9/5 de calificación — escribinos por WhatsApp con tu ECU y te confirmamos el protocolo antes de comprar.</p>
+
+            
+        <div class="prod-card">
+            <img src="https://ae-pic-a1.aliexpress-media.com/kf/Sf1f123a2e85740f6915009b98d6e81c7i.png" alt="Red KTAG V7.020 Online versión ilimitada de la UE, programador de chip tuning y reprogramación de ECU por OBD2 y BDM" loading="lazy">
+            <div>
+                <div class="prod-tag">Producto del catálogo</div>
+                <h3>Red KTAG V7.020 Online versión ilimitada de la UE, programador de chip tuning y reprograma…</h3>
+                <div class="prod-price">Gs 1.205.390</div>
+                <a class="prod-btn" href="https://market4py.com/p17/">Ver ficha completa →</a>
+            </div>
+        </div>
+            <a class="wa" href="https://wa.me/595976588626?text=%C2%A1Hola%20Market4.py!%20Le%C3%AD%20el%20art%C3%ADculo%20%22KTAG%20V7.020%3A%20primeros%20pasos%20leyendo%20una%20ECU%20en%20banco%20(gu%C3%ADa%20desde%20cero)%22%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n.">💬 Consultanos por WhatsApp</a>
+        </article>
+    </main>
+    <footer>© 2026 <strong>Market4.py</strong> — Asunción, Paraguay 🇵🇾 · <a href="https://market4py.com/">Tienda</a> · <a href="https://market4py.com/#blog">Blog</a></footer>
+</body>
+</html>

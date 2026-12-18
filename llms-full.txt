@@ -220,7 +220,7 @@
 
 ### JDiag M100 Pro: escáner OBD2 para motos, probado a fondo
 - Tipo: artículo "Análisis" · fecha: 2026-12-14 · producto relacionado: Escáner de diagnóstico para motocicletas JDiag M100 Pro OBD2 (Gs 2.500.000)
-- URL: https://market4py.com/#articulo-rv-m100
+- URL: https://market4py.com/blog/rv-m100/ (también en https://market4py.com/#articulo-rv-m100)
 - Resumen: Pantalla a color, prueba de actuadores, inmovilizador y cobertura BMW/KTM/Honda: el veredicto del JDiag M100 Pro después de analizar su ficha técnica y reseñas reales de compradores.
 - Secciones: Qué es el JDiag M100 Pro; Puntos fuertes (según ficha técnica y reseñas de compradores); Puntos flojos (lo que dicen los compradores reales); Qué incluye el kit que vendemos; Veredicto
 
@@ -232,7 +232,7 @@
 
 ### Thinkdiag 2: guía para sacar provecho de cada función (y no pagar de más)
 - Tipo: artículo "Análisis" · fecha: 2026-12-14 · producto relacionado: Escáner de diagnóstico THINKCAR Thinkdiag 2 / Ediag Plus, bidireccional con CAN FD y codificación ECU en línea (Gs 1.476.892)
-- URL: https://market4py.com/#articulo-uso-thinkdiag2
+- URL: https://market4py.com/blog/uso-thinkdiag2/ (también en https://market4py.com/#articulo-uso-thinkdiag2)
 - Resumen: Qué hace de verdad este dongle Bluetooth: los 15 reinicios, el Active Test bidireccional, la codificación de ECU y la diferencia entre lo que es gratis de por vida y lo que dura un año.
 - Secciones: Qué es y cómo funciona; Lo primero que tenés que entender: dos capas de software; Los 15 reinicios: cuándo se usa cada uno; Active Test: la función que más se subestima; Codificación de ECU: qué cambia y qué no; Qué NO podés esperar de este dongle; Al llegar: primer encendido en 4 pasos; Thinkdiag 2 en Paraguay: precio, garantía y soporte
 
@@ -256,7 +256,7 @@
 
 ### Scanmatik 2 Pro (J2534 + Pcmflash): guía de uso, qué podés y qué no podés programar
 - Tipo: artículo "Análisis" · fecha: 2026-12-14 · producto relacionado: Interfaz VCI J2534 SM2 ProMax v2.21.22 con Pcmflash para reprogramar ECU Toyota (Scanmatik 2 Pro) (Gs 1.200.000)
-- URL: https://market4py.com/#articulo-uso-sm2-j2534
+- URL: https://market4py.com/blog/uso-sm2-j2534/ (también en https://market4py.com/#articulo-uso-sm2-j2534)
 - Resumen: Qué es un passthrough J2534, con qué programas trabaja de verdad (PCMFlash, FORScan, Vediamo, Xentry, ISTA), y las reglas de oro para reprogramar ECU sin quemar nada.
 - Secciones: Qué es, en una frase; Con qué programas trabaja; Capacidades de hardware (verificadas); Qué NO podés (ni nadie) hacer con esta interfaz sola; Reglas de oro antes de escribir en una ECU; Errores comunes reportados por la comunidad
 
@@ -268,7 +268,7 @@
 
 ### MB Star C4 con DOIP: el escáner que usa el concesionario Mercedes
 - Tipo: artículo "Análisis" · fecha: 2026-12-14 · producto relacionado: MB Star C4 SD Connect DOIP con WiFi, escáner multiplexor para Mercedes-Benz (Gs 6.500.000)
-- URL: https://market4py.com/#articulo-mb-star
+- URL: https://market4py.com/blog/mb-star/ (también en https://market4py.com/#articulo-mb-star)
 - Resumen: Qué cubre el SD Connect C4 con DOIP, qué necesitas en la notebook y los errores clásicos al instalar Xentry OpenShell: guía verificada para el taller Mercedes.
 - Secciones: Qué es; Qué cobertura tiene el C4 con DOIP; Qué podés hacer; Requisitos de la notebook (verificado); Errores clásicos al instalar Xentry OpenShell; Veredicto; MB Star C4 en Paraguay: precio, garantía y soporte
 
@@ -280,7 +280,7 @@
 
 ### KTAG V7.020: primeros pasos leyendo una ECU en banco (guía desde cero)
 - Tipo: artículo "Guía" · fecha: 2026-12-20 · producto relacionado: Red KTAG V7.020 Online versión ilimitada de la UE, programador de chip tuning y reprogramación de ECU por OBD2 y BDM (Gs 1.205.390)
-- URL: https://market4py.com/#articulo-ktag-primeros-pasos
+- URL: https://market4py.com/blog/ktag-primeros-pasos/ (también en https://market4py.com/#articulo-ktag-primeros-pasos)
 - Resumen: Por qué NO debés usar el regulador de voltaje que trae el equipo, cómo elegir el protocolo correcto cuando el software "recomienda otro", y cómo organizar los backups como un profesional.
 - Secciones: Qué es este equipo; La advertencia que salva tu ECU; Elegí la entrada correcta (no te fíes de la primera); Cuando el plugin detectado no coincide con el recomendado; Backup total y carpeta por trabajo; Conclusión
 
@@ -298,7 +298,7 @@
 
 ### KESS V2: cómo usarlo de verdad — modos OBD2 y por pines, y el caso del reemplazo de ECU
 - Tipo: artículo "Guía" · fecha: 2026-12-20 · producto relacionado: KESS V2 V5.017 (EU Red) + KTAG V7.020 4 LED, programador OBD2 para chip tuning y reprogramación de ECU de coches, camiones, tractores y motos (Gs 1.200.000)
-- URL: https://market4py.com/#articulo-kess-como-usar
+- URL: https://market4py.com/blog/kess-como-usar/ (también en https://market4py.com/#articulo-kess-como-usar)
 - Resumen: Qué trae la caja, cuándo alcanza el puerto OBD2 y cuándo no queda otra que abrir la ECU, y la "pregunta del millón": por qué la computadora nueva no prende el auto hasta que copiás la vieja.
 - Secciones: Qué viene en la caja; Primeros pasos en Ksuite; OBD2 o pines: cómo saber cuál te toca; El modelo exacto de la ECU no es un trámite; La pregunta del millón: la ECU nueva que no prende; Y el backup, como siempre; Conclusión
 
@@ -334,7 +334,7 @@
 
 ### Tech Tool sin VOCOM: cómo usar cualquier interfaz J2534 y el mito de la "activación"
 - Tipo: artículo "Análisis" · fecha: 2026-12-17 · producto relacionado: Interfaz de diagnóstico VOCOM 2 II 88890400 con SSD, cable OBD2 para camiones, autobuses y excavadoras Volvo (Gs 5.000.000)
-- URL: https://market4py.com/#articulo-techtool-otra-interfaz
+- URL: https://market4py.com/blog/techtool-otra-interfaz/ (también en https://market4py.com/#articulo-techtool-otra-interfaz)
 - Resumen: El Tech Tool acepta cualquier interfaz pass-through — se elige en Settings en 3 clics. La guía con el detalle que casi nadie configura bien, y la verdad sobre pagar por "activar" otra interface.
 - Secciones: 1. La buena noticia: no necesitás el VOCOM para que Tech Tool reconozca tu interfaz; 2. El procedimiento real, en 3 pasos; 3. El detalle fino: el configurador J2534/RP1210; 4. Bonus: la misma interfaz sirve para Scania; 5. Entonces, ¿vale la pena el VOCOM original?; 6. Nuestra lectura Market4.py; Fuente
 
@@ -346,7 +346,7 @@
 
 ### SDP3 + VCI-3 a fondo: exposición técnica completa y conexión paso a paso con Scania
 - Tipo: artículo "Análisis" · fecha: 2026-12-14 · producto relacionado: Interfaz de diagnóstico VCI-3 Full Chip para camiones, autobuses y motores pesados (SDP3, WiFi + USB) (Gs 1.600.000)
-- URL: https://market4py.com/#articulo-exposicion-sdp3-vci3
+- URL: https://market4py.com/blog/exposicion-sdp3-vci3/ (también en https://market4py.com/#articulo-exposicion-sdp3-vci3)
 - Resumen: La exposición técnica real: qué cubre cada sistema de las ECU Scania (EMS2-EMS10, GMS, RET, AC), los 14 pasos exactos de conexión del manual, el árbol Electrical system hasta el nivel del cilindro, menús con sus rutas exactas, casos reales con código de falla y las trampas que comete todo el mundo.
 - Secciones: 1. Para quién y para qué es este documento; 2. El ecosistema Scania, pieza por pieza; 2.1 La interfaz física y sus cuatro luces; 3. Qué sistemas cubre: el mapa de ECU que vas a encontrar; 4. Qué pasa por dentro cuando conectás: los 14 pasos del manual; 5. Antes de girar la llave: los dos detalles que salpican conexiones; 6. Las cinco opciones de trabajo y cuándo usar cada una; 7. Diagnóstico paso a paso de verdad: el flujo oficial y un caso real; 8. Casos reales resueltos con wizards (con sus rutas exactas); 9. Datos operacionales: el superpoder silencioso; 10. Funciones de programación y sus reglas de oro; 11. Troubleshooting de la conexión: la tabla de la vergüenza; 12. Antes de comprar: la combinación correcta y los errores clásicos; 13. Fuentes y honestidad
 
@@ -382,7 +382,7 @@
 
 ### El camión que no consume AdBlue y no da falla: el diagnóstico con XCOM que ahorra el dosificador
 - Tipo: artículo "Guía" · fecha: 2026-12-17 · producto relacionado: XCOM 2.30 (2024) con bases de datos BD09, BD05, BD04 y BD03, compatible con Windows 11 (Gs 219.284)
-- URL: https://market4py.com/#articulo-xcom-adblue-islado
+- URL: https://market4py.com/blog/xcom-adblue-islado/ (también en https://market4py.com/#articulo-xcom-adblue-islado)
 - Resumen: Un Scania R480 llega al taller: el cliente dice que no consume AdBlue pero no marca ninguna falla. Antes de cambiar el dosificador, XCOM lee los parámetros de la DCU y en dos datos está el problema: el sistema de AdBlue está en 0 — aislado por configuración, no por pieza quemada.
 - Secciones: 1. El caso: "no consume AdBlue" sin falla es sospecha, no pieza muerta; 2. Por qué XCOM y no SDP3 para este caso; 3. La conexión: bitrate y lectura de la DCU; 4. Los tres parámetros que resuelven el caso; 5. El truco de la norma: Euro 4 consume menos AdBlue; 6. Si aislado DEBERÍA dar falla… y no la da; 7. Para tu taller
 
@@ -406,7 +406,7 @@
 
 ### XCOM analizado a fondo: menús reales, funciones verificadas y lo que dicen los talleres
 - Tipo: artículo "Análisis" · fecha: 2026-12-14 · producto relacionado: Software SDP3 2.71 o 2.69 con keygen + XCOM 2.54 + SOPS, programador de diagnóstico para motores de camiones y autobuses Scania (funciona con más PC ilimitados) (Gs 250.000)
-- URL: https://market4py.com/#articulo-analisis-xcom-sdp3
+- URL: https://market4py.com/blog/analisis-xcom-sdp3/ (también en https://market4py.com/#articulo-analisis-xcom-sdp3)
 - Resumen: Análisis profesional de XCOM con fotos reales: el recorrido completo de principio a fin — conexión VCI-3, los seis menús explicados uno por uno, freeze frames, ciclos de validación, programación de parámetros y verificación cruzada con SDP3 (Function View y Electrical system). Cada afirmación con su fuente.
 - Secciones: 1. La interfaz real: seis funciones, ni una más; 2. Recorrido por los seis menús de XCOM, con su caso de uso real; Cada menú, explicado; 3. El recorrido completo: todas las funciones de principio a fin; Paso 1 — Conexión: VCI-3 al OBD-16, PC a la VCI por USB o WiFi; Paso 2 — Trouble code: qué registró el módulo; Paso 3 — Freeze frame: la fotografía del instante de la falla; Paso 4 — Working cycle: el reloj de los intermitentes; Paso 5 — Internal variable: medir lo que no tiene sensor de libro; Paso 6 — Measure & save: la medición como evidencia; Paso 7 — Program parameter: la escritura responsable; Paso 8 — Verificación cruzada con SDP3; Paso 0 (el que muchos saltean) — Function View: el mapa antes de tocar nada; Paso 9 — Electrical system: cuando la falla es eléctrica; Paso 10 — Fallos primarios y secundarios: leer la causa, no el eco; El sistema de marcas: el atajo visual del profesional; Timestamps, área 2 y la letra chica que importa; 4. Freeze frames y ciclos de trabajo: el detalle que separa al profesional del improvisado; 5. Programación de parámetros: lo que antes obligaba a bajar la ECU al banco; Qué se puede programar y con qué responsabilidad; 6. Qué dice el taller: reseñas de compradores verificados; Citas textuales de compradores verificados; 7. SDP3 vs XCOM: la decisión que todo taller quiere; Qué herramienta usar en cada tarea; 8. Flujo de trabajo profesional, de menos a más intrusivo; El flujo completo, paso a paso; 9. Conexión con VCI-3 y los límites honestos; 10. Preguntas frecuentes (respuestas verificadas, sin humo); Lo bueno (puntos fuertes); Lo flojo (a tener en cuenta); Veredicto; 11. Fuentes y transparencia
 
@@ -418,19 +418,19 @@
 
 ### Anillo detector de inmovilizador: cómo se usa en 5 minutos (y qué te dice realmente)
 - Tipo: artículo "Análisis" · fecha: 2026-12-14 · producto relacionado: Anillo detector de inmovilizador y bobina de inducción, prueba de llave, señal de encendido, ECU y dispositivos antirrobo (Gs 80.000)
-- URL: https://market4py.com/#articulo-uso-anillo-inmo
+- URL: https://market4py.com/blog/uso-anillo-inmo/ (también en https://market4py.com/#articulo-uso-anillo-inmo)
 - Resumen: Una herramienta de 68 mil guaraníes que resuelve el 80% de los diagnósticos de "no arranca": el método correcto de uso y sus límites.
 - Secciones: Qué es; El método de diagnóstico en 3 pasos; Para qué más sirve; Límites honestos
 
 ### Cables adaptadores de diagnóstico: el error de 250 mil que arruina un escáner de 20 millones
 - Tipo: artículo "Análisis" · fecha: 2026-12-14 · producto relacionado: Cable adaptador de diagnóstico BMW 20 pines a OBD2 de 16 pines (Gs 250.000)
-- URL: https://market4py.com/#articulo-uso-cables-adaptadores
+- URL: https://market4py.com/blog/uso-cables-adaptadores/ (también en https://market4py.com/#articulo-uso-cables-adaptadores)
 - Resumen: 24V en un escáner de 12V, el conector equivocado en un Sprinter y por qué el adaptador correcto es la parte más barata (y más importante) del equipo.
 - Secciones: Por qué existe este artículo; AUTOOL 24V→12V (camiones): el escudo; BMW 20 pines → OBD2 16 pines; Mercedes 38 pines → OBD2 16 pines; Mercedes Sprinter 14 pines → OBD2 16 pines; Regla de oro
 
 ### Endoscopio 4.3": las 8 inspecciones que vale la pena hacer antes de comprar un auto usado
 - Tipo: artículo "Análisis" · fecha: 2026-12-14 · producto relacionado: Cámara endoscópica industrial 1080P lente 8 mm, pantalla IPS 4.3″, sonda IP67 con 8 LED (Gs 399.664)
-- URL: https://market4py.com/#articulo-uso-endoscopio
+- URL: https://market4py.com/blog/uso-endoscopio/ (también en https://market4py.com/#articulo-uso-endoscopio)
 - Resumen: Más allá del cilindro del motor: el boroscopio con pantalla muestra carbonilla, agua, golpes y reparaciones caseras que el vendedor no te cuenta.
 - Secciones: Qué es y qué trae; Las 8 inspecciones que recomendamos; Trucos de uso que marcan diferencia; Límites
 

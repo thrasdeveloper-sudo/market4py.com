@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Tool sin VOCOM: cómo usar cualquier interfaz J2534 y el mito de la &quot;activación&quot; | Market4.py Blog</title>
+    <meta name="description" content="El Tech Tool acepta cualquier interfaz pass-through — se elige en Settings en 3 clics. La guía con el detalle que casi nadie configura bien, y la verdad sobre pagar por &quot;activar&quot; otra interface. Incluye además: Tech Tool 2.8 no lee el vehículo: los 2 errores clásicos y cómo repararlos sin reinstalar · Programar parámetros en Tech Tool: qué son los ~27.000 parámetros y cómo crear plantillas que ahorran horas · Programar el número de chasis (VIN) de un Volvo FH: el paso a paso completo · VOCOM 2 88890400: el escáner de camiones Volvo que sí vale la pena · VOCOM 2 (88890400): guía del equipo de camiones Volvo — qué entra y qué conviene confirmar">
+    <link rel="canonical" href="https://market4py.com/blog/techtool-otra-interfaz/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Market4.py">
+    <meta property="og:title" content="Tech Tool sin VOCOM: cómo usar cualquier interfaz J2534 y el mito de la &quot;activación&quot;">
+    <meta property="og:description" content="El Tech Tool acepta cualquier interfaz pass-through — se elige en Settings en 3 clics. La guía con el detalle que casi nadie configura bien, y la verdad sobre pagar por &quot;activar&quot; otra interface. Incluye además: Tech Tool 2.8 no lee el vehículo: los 2 errores clásicos y cómo repararlos sin reinstalar · Programar parámetros en Tech Tool: qué son los ~27.000 parámetros y cómo crear plantillas que ahorran horas · Programar el número de chasis (VIN) de un Volvo FH: el paso a paso completo · VOCOM 2 88890400: el escáner de camiones Volvo que sí vale la pena · VOCOM 2 (88890400): guía del equipo de camiones Volvo — qué entra y qué conviene confirmar">
+    <meta property="og:image" content="https://market4py.com/img/p13/vocom2-techtool-settings.jpg">
+    <meta property="og:url" content="https://market4py.com/blog/techtool-otra-interfaz/">
+    <meta property="og:locale" content="es_PY">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Tool sin VOCOM: cómo usar cualquier interfaz J2534 y el mito de la &quot;activación&quot;">
+    <meta name="twitter:description" content="El Tech Tool acepta cualquier interfaz pass-through — se elige en Settings en 3 clics. La guía con el detalle que casi nadie configura bien, y la verdad sobre pagar por &quot;activar&quot; otra interface. Incluye además: Tech Tool 2.8 no lee el vehículo: los 2 errores clásicos y cómo repararlos sin reinstalar · Programar parámetros en Tech Tool: qué son los ~27.000 parámetros y cómo crear plantillas que ahorran horas · Programar el número de chasis (VIN) de un Volvo FH: el paso a paso completo · VOCOM 2 88890400: el escáner de camiones Volvo que sí vale la pena · VOCOM 2 (88890400): guía del equipo de camiones Volvo — qué entra y qué conviene confirmar">
+    <meta name="twitter:image" content="https://market4py.com/img/p13/vocom2-techtool-settings.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Tech Tool sin VOCOM: cómo usar cualquier interfaz J2534 y el mito de la \"activación\"","description":"El Tech Tool acepta cualquier interfaz pass-through — se elige en Settings en 3 clics. La guía con el detalle que casi nadie configura bien, y la verdad sobre pagar por \"activar\" otra interface. Incluye además: Tech Tool 2.8 no lee el vehículo: los 2 errores clásicos y cómo repararlos sin reinstalar · Programar parámetros en Tech Tool: qué son los ~27.000 parámetros y cómo crear plantillas que ahorran horas · Programar el número de chasis (VIN) de un Volvo FH: el paso a paso completo · VOCOM 2 88890400: el escáner de camiones Volvo que sí vale la pena · VOCOM 2 (88890400): guía del equipo de camiones Volvo — qué entra y qué conviene confirmar","image":"https://market4py.com/img/p13/vocom2-techtool-settings.jpg","datePublished":"2026-12-17","inLanguage":"es-PY","author":{"@type":"Organization","name":"Equipo Market4.py","url":"https://market4py.com/"},"publisher":{"@type":"Organization","name":"Market4.py","url":"https://market4py.com/","logo":{"@type":"ImageObject","url":"https://market4py.com/og-image.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://market4py.com/blog/techtool-otra-interfaz/"},"wordCount":3284,"articleSection":"Análisis"}</script>
+    <style>
+        :root { --negro:#0a0a0a; --texto:#2b2b2b; --texto-suave:#6b7280; --borde:#e5e7eb; --gris-fondo:#f5f6f8; --acento:#ff4d1c; --acento-osc:#c93305; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:var(--gris-fondo); color:var(--texto); line-height:1.6; }
+        a { text-decoration:none; color:inherit; }
+        .top-bar { background:var(--negro); color:#fff; padding:8px 16px; font-size:13.5px; text-align:center; }
+        .top-bar a { color:#fff; font-weight:700; }
+        .container { max-width:900px; margin:auto; padding:24px 16px 40px; }
+        .crumbs { font-size:14px; color:var(--texto-suave); margin-bottom:18px; }
+        .crumbs a { color:var(--acento-osc); font-weight:700; }
+        .blog-article { background:#fff; border-radius:12px; padding:34px 38px; box-shadow:0 2px 6px rgba(0,0,0,.05); }
+        .bc-tag { display:inline-block; background:rgba(255,77,28,.08); color:var(--acento-osc); font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px; margin-bottom:10px; }
+        h1 { font-size:26px; margin-bottom:6px; color:var(--negro); }
+        .ba-meta { font-size:13px; color:#9ca3af; margin-bottom:22px; }
+        .ba-img { width:100%; max-height:300px; object-fit:contain; background:#fafafa; border-radius:10px; padding:10px; margin-bottom:18px; }
+        .blog-article h2 { font-size:19px; margin:26px 0 10px; color:var(--negro); }
+        .blog-article p { margin-bottom:14px; }
+        .blog-article ul { margin:0 0 14px 22px; }
+        .blog-article li { margin-bottom:6px; }
+        .prod-card { margin-top:30px; padding:20px; border:2px solid rgba(255,77,28,.35); border-radius:12px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; background:rgba(255,77,28,.05); }
+        .prod-card img { width:110px; height:110px; object-fit:contain; background:#fff; border-radius:8px; border:1px solid #eee; }
+        .prod-tag { font-size:12px; font-weight:700; color:var(--acento); text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+        .prod-card h3 { font-size:15px; line-height:1.4; margin-bottom:8px; color:#1a1a1a; }
+        .prod-price { font-size:19px; font-weight:800; color:var(--acento-osc); margin-bottom:10px; }
+        .prod-btn { display:inline-block; background:#0a0a0a; color:#fff !important; font-weight:700; font-size:14px; padding:10px 22px; border-radius:22px; }
+        .wa { display:inline-block; margin-top:22px; background:#25d366; color:#04341a !important; font-weight:700; padding:12px 24px; border-radius:24px; font-size:15px; }
+        footer { text-align:center; color:var(--texto-suave); font-size:13px; padding:26px 16px; }
+        footer a { color:var(--acento-osc); font-weight:700; }
+        @media (max-width:700px){ .blog-article{padding:20px 16px;} h1{font-size:22px;} .blog-article h2{font-size:17px;} }
+    </style>
+</head>
+<body>
+    <div class="top-bar">Market4.py — Herramientas de diagnóstico automotriz en Paraguay · <a href="https://market4py.com/">Ir a la tienda</a></div>
+    <main class="container">
+        <nav class="crumbs"><a href="https://market4py.com/">Inicio</a> › <a href="https://market4py.com/#blog">Blog</a> › <strong>Tech Tool sin VOCOM: cómo usar cualquier interfaz …</strong></nav>
+        <article class="blog-article">
+            <span class="bc-tag">Análisis</span>
+            <h1>Tech Tool sin VOCOM: cómo usar cualquier interfaz J2534 y el mito de la &quot;activación&quot;</h1>
+            <div class="ba-meta">📅 2026-12-17 · ✍️ Equipo Market4.py</div>
+            <img class="ba-img" src="https://market4py.com/img/p13/vocom2-techtool-settings.jpg" alt="Tech Tool sin VOCOM: cómo usar cualquier interfaz J2534 y el mito de la &quot;activación&quot;">
+            <h2>1. La buena noticia: no necesitás el VOCOM para que Tech Tool reconozca tu interfaz</h2>
+<p>El Tech Tool (VCADS) acepta cualquier interfaz que cumpla el estándar pass-through — las que trabajan con RP1210 o J2534 certificados oficialmente. Entre las compatibles oficiales que menciona el canal Tom trucks (fuente de este artículo): Nexiq (la &quot;Nex&quot; de todos), DPA5 y DLA (muy usada en Estados Unidos). Con el driver instalado, la interfaz aparece listada en Tech Tool → Settings sola, sin configuración extra.</p>
+<figure style="margin:18px 0;text-align:center;"><img src="https://market4py.com/img/p13/vocom2-techtool-settings.jpg" alt="Volvo Tech Tool con la ventana Settings abierta: el selector muestra VOCOM 2, VOCOM 1, la interfaz Cametric del video y otra que figura como &quot;no device&quot;" style="max-width:100%;border:1px solid #e5e7eb;border-radius:10px;background:#fff;" loading="lazy"><figcaption style="font-size:13px;color:#6b7280;margin-top:6px;">Volvo Tech Tool con la ventana Settings abierta: el selector muestra VOCOM 2, VOCOM 1, la interfaz Cametric del video y otra que figura como &quot;no device&quot;</figcaption></figure>
+<h2>2. El procedimiento real, en 3 pasos</h2>
+<p>(1) Instalá el driver de tu interfaz — es el requisito único: si el driver está, el hardware aparece en la lista. (2) Abrí Tech Tool → Configuraciones (Settings): vas a ver listadas todas las unidades detectadas — VOCOM 1, VOCOM 2, la del InSite por defecto, la tuya. (3) Clic en la interface que quieras usar, OK, y cerrá y volvé a abrir el Tech Tool (a veces pide reiniciar; en la práctica, cerrar y abrir alcanza). Si tu Tech Tool te pide contraseña al abrir, no es problema: se configura en la base de datos al activar, pero funciona igual con o sin ella.</p>
+<h2>3. El detalle fino: el configurador J2534/RP1210</h2>
+<p>Si instalaste el driver y la interfaz aparece pero Tech Tool no la usa (o marca &quot;no device&quot;), casi siempre es este switch: abrí el configurador J2534/RP1210 de tu interfaz → Options → cambiá el modo de &quot;for us only apps&quot; a &quot;for all applications&quot;. Ese es el ajuste que en Mercado Libre mucha gente cobra entre R$ 200 y R$ 300 como &quot;activación&quot;. Son dos clics — no tiene sentido pagarlo.</p>
+<h2>4. Bonus: la misma interfaz sirve para Scania</h2>
+<p>El truco cruza ecosistemas: cualquier interfaz con driver pass-through también aparece en SDP3. Con el driver Kavabo, incluso interfaces pensadas para Scania se ven en Tech Tool — el driver original de Scania no sirve para esto porque no expone pass-through, el de Kavabo sí. El autor nunca probó si con eso se lee un Volvo FH4 (protocolo ISO), pero el camino existe.</p>
+<h2>5. Entonces, ¿vale la pena el VOCOM original?</h2>
+<p>La respuesta del canal — que trabaja en concesionario y programó con varias interfaces — es dura pero honesta: fuera del concesionario, una J2534 decente y el VOCOM se comportan casi igual. El mito de &quot;el VOCOM programa más rápido&quot; no resiste: la velocidad real de programación depende más de acciones como quitar un fusible durante el flasheo, y casi nadie lo hace. La única ventaja concreta del hardware original es la confiabilidad: programar con hardware dudoso y que se caiga a mitad del proceso puede arruinar la ECU. Si tu J2534 es de marca conocida y estable, gastala en otra cosa.</p>
+<h2>6. Nuestra lectura Market4.py</h2>
+<p>Esto no cambia para qué existe el VOCOM 2: para trabajar en concesionario (funciones en línea contra servidores Volvo) y para tranquilidad de hardware en programaciones largas. Pero si ya tenés una J2534 que cumple, Tech Tool la va a usar hoy mismo — y el ahorro es el precio completo de la interface. Escribinos por WhatsApp con tu modelo de interfaz y te confirmamos si es pass-through compatible.</p>
+<h2>Fuente</h2>
+<p>Análisis basado en el video &quot;Como configurar outras interfaces no volvo tech tool&quot; del canal Tom trucks (youtube.com/watch?v=47NVu5kwKKY). Los pasos citados son los que el autor muestra en su propia instalación; probalos en tu equipo y consultanos si algo no coincide.</p>
+<h2>📚 Tech Tool 2.8 no lee el vehículo: los 2 errores clásicos y cómo repararlos sin reinstalar</h2>
+<p>La VCI desaparece de la lista o la carga arranca y se congela: son dos fallas distintas con dos utilidades que el Tech Tool ya trae. La guía con el respaldo previo que salva tu instalación.</p>
+<h2>1. Los dos síntomas (y no son el mismo problema)</h2>
+<p>El canal Tom trucks —fuente de esta guía— documenta los dos errores más sufridos de Tech Tool 2.8 con VOCOM: (a) la VCI desaparece de la lista de interfaces o solo conecta camiones antiguos — la información del perfil &quot;se desvanece&quot;; (b) el software empieza a cargar el vehículo y la barra arranca y se detiene, sin llegar nunca, con la interfaz conectada o no. La causa de (a) es una sincronización periódica del perfil: cada ~3 meses un archivo DLL acumula información y el perfil hay que re-sincronizarlo — es la misma maniobra que fuerza el concesionario. Un mito que desmiente: no hace falta actualizar la VCI a otra versión para que la licencia vuelva; se reactiva con la tuya como está.</p>
+<h2>2. El paso que salva tu instalación: el respaldo</h2>
+<p>Antes de tocar nada, cerrá Tech Tool y hacé dos cosas: (1) activá Ver → elementos ocultos y entrá a C:\ProgramData\Tech Tool; (2) copiá al escritorio el archivo de perfil de usuario (UserProfile) y la base de datos local — los dos. Copiar, no mover. Este tutorial es &quot;algo arriesgado&quot; si no tenés experiencia con la PC, y el respaldo es lo que te devuelve a funciona si algo sale mal: el propio Troubleshooter a veces borra esos archivos y sin copia el Tech Tool no vuelve a arrancar.</p>
+<h2>3. Detener los 3 servicios (obligatorio en ambos casos)</h2>
+<p>Abrí el Log Manager — la aplicación de control de registros que viene con Tech Tool — y pará los tres servicios: el principal (el que hace funcionar el software), el de actualización (client) y el feed. El feed tarda un poco. Para verificar que quedaron detenidos: revisá la carpeta de logs de ejecución — debe quedar casi todo limpio (un archivo puede quedar, es normal). Si aparecen logs nuevos, algún servicio sigue vivo y las utilidades no van a poder trabajar.</p>
+<h2>4. Caso A — la VCI desapareció: Troubleshooter</h2>
+<p>Con los servicios detenidos, ejecutá la utilidad Troubleshooter que trae el propio Tech Tool (está en la carpeta de instalación; no la excuses a mano desde el explorador — se ejecuta como herramienta). Hace el fix de sincronización de usuario (&quot;user synchronize&quot;) y la VCI vuelve a aparecer con su fecha de última actualización. Justo después, revisá C:\ProgramData\Tech Tool: si el Troubleshooter borró el perfil o la base local, restaurá tu copia del escritorio al mismo lugar antes de seguir.</p>
+<h2>5. Caso B — la carga se congela: License editor</h2>
+<p>Si el problema es la barra que carga y se detiene (o si acabás de hacer el Caso A, que también conviene), abrí el License editor desde las utilidades: muestra el ID de la máquina. Hacé el volcado (dump) de la base de datos — limpia el &quot;local DB&quot; completo, por eso el respaldo del paso 2 es preventivo — y limpiá también las bases de datos del software. Después creá un usuario developer nuevo con la llave que ya existe, establecé la fecha y aplicá el parche de inicio de sesión (login patch). Si tu VCADS tiene la opción de activar el historial del producto, activála; en algunas instalaciones pasa directo.</p>
+<h2>6. Verificación</h2>
+<p>Cerrá todo y reabrir el VCADS — va a tardar más de lo normal porque está leyendo la base de datos nueva. Si todo salió bien: la VCI aparece en su lista con fecha, el vehículo carga completo y las funciones responden. El autor lo prueba en su propia máquina (VOCOM 2 de 2023, base 0.5) y muestra exactamente ese resultado. Moraleja: antes de reinstalar TODO el Tech Tool —el error clásico cuando esto pasa— probá las dos utilidades que ya vienen en el paquete con el respaldo hecho. Son las que resuelven el 90% de estos casos.</p>
+<h2>Nuestra lectura Market4.py</h2>
+<p>Estos dos arreglos son los que más vemos en clientes que ya compraron el kit y se topan con el primer &quot;Cannot connect to vehicle&quot;. Si te pasa, escribinos por WhatsApp con una foto del error y la versión de tu software: te guiamos por el procedimiento (o lo hacemos con vos) antes de que reinstales nada. Y si todavía estás eligiendo interfaz, mirá también nuestro artículo sobre usar cualquier J2534 en Tech Tool.</p>
+<h2>Fuente</h2>
+<p>Guía basada en el video &quot;Corrigindo erros no Tech Tool 2.8, não lê o veículo&quot; del canal Tom trucks (youtube.com/watch?v=bixyPymd-Lo). Los nombres exactos de menús pueden variar por versión e idioma; los pasos son los que el autor muestra en su instalación. Respondénos si tu caso se ve distinto.</p>
+<h2>📚 Programar parámetros en Tech Tool: qué son los ~27.000 parámetros y cómo crear plantillas que ahorran horas</h2>
+<p>La demo real de parametrización con Tech Tool: qué define un parámetro, cómo se prueba en vivo con las luces del camión, y el truco de las plantillas (&quot;modelo&quot;) para aplicar los cambios de cada día en un clic.</p>
+<h2>1. Qué es un parámetro de programación (la definición que aclara todo)</h2>
+<p>El canal Reparador Volvo —fuente de esta guía— lo explica con una analogía directa: el parámetro es &quot;la ley&quot; del camión. Cuántas toneladas puede llevar cada eje, a qué velocidad circula, y dentro de cada módulo, los umbrales que definen una falla: por ejemplo, si la presión de aceite baja de cierto valor (kPa), el módulo lo interpreta como falla y activa el código — puede cortar potencia o apagar el motor, según cómo esté parametrizado. Parametrizar es definir esas reglas.</p>
+<h2>2. La configuración del trabajo diario</h2>
+<ul><li>Trabajá SIN internet: si la notebook está conectada, Tech Tool ofrece &quot;conectar a los sistemas centrales&quot; y estorba; al desconectarte, esa opción desaparece sola — así debe ser en el día a día</li><li>Cable adaptador entre la interfaz y el cable OBD: el cable de adaptación (~R$ 600 en Brasil) es barato de reemplazar; sin él, cuando se rompen los pines se daña el cable caro de la interfaz. Es un seguro de R$ 600</li><li>Conectá primero la interfaz (OBD al camión, USB a la notebook) y recién ahí abrí Programación de parámetros</li><li>La pantalla inicial pide el voltaje (12/24 V): en la práctica no hace falta tocar nada — el camión lo resuelve solo y todo se pone verde</li></ul>
+<h2>3. Cuántos parámetros hay y el famoso Dev Tool</h2>
+<p>Según la configuración de tu instalación, el menú lista entre miles y ~27.000 parámetros — pero los que realmente aparecen habilitados dependen de tu paquete (el autor trabaja con ~970 habilitados vía Dev Tool). Y acá está el error que más frustra: si buscás un parámetro y no aparece, puede estar en el camión pero NO habilitado en tu software. La solución: abrir el Dev Tool, buscar el parámetro (aparece en rojo), habilitarlo con Set program (pasa a negrita) y recién ahí se deja leer/cambiar. Sin ese paso, &quot;no existe&quot;.</p>
+<h2>4. Demostración real: luces diurnas y luces laterales</h2>
+<p>El video hace la prueba completa en vivo, y es el mejor ejemplo de por qué hay que verificar en el camión y no solo en la pantalla: (1) en Control lights apaga la luz diurna y confirma que faros y luces laterales quedan apagados; (2) entra al parámetro P1 EWB (luz diurna/DRL) y lo pasa de falso a verdadero; (3) en el camión, la DRL enciende junto con el faro y la iluminación lateral del tractor; (4) como NO quiere que el remolque encienda la posición con la DRL, pasa P1 GP7 a falso; (5) verifica de nuevo: DRL prendida, laterales del remolque apagadas. Dos detalles de oficio: durante la programación, mové un poquito el mouse arriba del botón para ver el circulito de actividad — si no, la tentación es clickear de nuevo y bloquear el equipo; y en una plantilla, si un parámetro no aparece al aplicar, casi siempre es porque ya tenía el valor correcto.</p>
+<h2>5. El truco estrella: crear plantillas (&quot;modelos&quot;)</h2>
+<p>Si cambiás siempre los mismos 5 parámetros, no los busques uno por uno cada día: Programación → iniciar/continuar → Modelo → nuevo modelo, nombralo (el suyo: &quot;diurna&quot;), agregá los parámetros con su valor (P1 EWB = verdadero, P1 GP7 = falso...) y guardalo. Al llegar el camión: abrís el modelo, Aplicar, Continuar — y el camión sale. Se acabó el cuaderno de anotaciones, el celular y el riesgo de tomar el valor equivocado. El tiempo es plata: la plantilla se paga sola con el segundo camión.</p>
+<h2>6. Nuestra lectura Market4.py</h2>
+<p>La parametrización es de las funciones que más diferencia hace en el día a día — y la que más se subestima cuando uno recién empieza con Tech Tool. Si tenés el kit VOCOM 2 con el software del SSD, ya tenés todo lo que muestra esta demo. Escribinos por WhatsApp con qué parámetros cambiás siempre y te ayudamos a armar tu primera plantilla; y si te falta habilitar parámetros con el Dev Tool, te guiamos.</p>
+<h2>Fuente</h2>
+<p>Guía basada en el video &quot;PROGAMAR PARÂMETROS DO VOLVO&quot; del canal Reparador Volvo (youtube.com/watch?v=8tujwh64qLw). Los nombres de menús pueden variar por versión e idioma; los pasos y los ejemplos de parámetros son los que el autor muestra en su propia instalación.</p>
+<h2>📚 Programar el número de chasis (VIN) de un Volvo FH: el paso a paso completo</h2>
+<p>Compraste el camión, le cambiaste la ECU o el tablero quedó sin VIN y el escáner genérico no lo deja programar. El paso a paso con Tech Tool: qué leer antes, qué NO borrar del campo de chasis y cómo verificar que quedó grabado.</p>
+<h2>1. Cuándo tenés que programar el chasis</h2>
+<p>El número de chasis (VIN) no es solo un adorno del documento: vive grabado en los módulos del camión y de eso depende que Tech Tool, el radio, el sistema de tracción y las cajas automáticas identifiquen el vehículo correcto. Se programa cuando: compraste el camión y el VIN del documento no coincide con el que está en los módulos; reemplazaste una ECU o un tablero y quedó &quot;sin identidad&quot;; o hiciste una reparación mayor y el módulo nuevo llega de fábrica en blanco. En todos esos casos la función es la misma: Service → programación del chasis. (La demo de referencia de este artículo es un FH con cualquier interfaz J2534 — exactamente lo que hace el VOCOM 2 — basada en el video del canal Diogo030.)</p>
+<h2>2. Las condiciones de seguridad que pide Tech Tool (no son un trámite)</h2>
+<ul><li>Llave en contacto ON, motor APAGADO: el programa lo verifica antes de dejar continuar (&quot;the engine must be stopped&quot;)</li><li>Freno de mano puesto: también es requisito confirmado por el programa</li><li>Notebook conectada a la interfaz J2534 y esta al OBD del camión; la lectura inicial de unidades puede tardar un rato — dejala terminar</li><li>Si la notebook está con internet, ignorá la oferta de &quot;conectar a los sistemas centrales&quot;: en programación de chasis se trabaja offline</li></ul>
+<h2>3. El paso a paso (menús de Tech Tool)</h2>
+<ul><li>Abrir Service → Servicio de mantenimiento (Service / Service maintenance) y doble clic para iniciar</li><li>Aceptar los términos y condiciones — esa pantalla repite las dos advertencias: motor apagado y freno de mano aplicado</li><li>Esperar la lectura: Tech Tool lista las unidades de control conectadas (&quot;leyendo los datos de la unidad... los módulos conectados&quot;)</li><li>Doble clic sobre la función de chasis (VIN / chassi) y esperar la pantalla de programación</li><li>Borrar SOLO el VIN actual y escribir el del documento, dígito por dígito</li><li>Clic afuera del campo y Continuar — aparece el confirmar &quot;listo, programado&quot;</li><li>Cerrar el programa y encender: el camión queda operativo con el VIN nuevo</li></ul>
+<h2>4. El error que arruina la programación</h2>
+<p>La cautela que marca la demo y que vale oro: cuando borres el VIN para escribir el nuevo, NO borres todo el campo — dejá los primeros caracteres del número de serie de fábrica. El campo del chasis tiene partes fijas (identificador de fabricante y serie) y las variables; si borrás de más, la escritura no toma o el módulo rechaza el valor. La regla del autor: leé el documento, borrá hasta donde corresponde y escribí todo certito; clic afuera para que el campo valide y recién ahí Continuar.</p>
+<h2>5. Verificar que quedó bien grabado</h2>
+<ul><li>Volver a leer los módulos: el VIN listado debe coincidir con el documento</li><li>Que el escáner muestre la versión y configuración correctas del camión (eso confirma que la ECU &quot;sabe&quot; qué es)</li><li>Si un módulo sigue en blanco o con el VIN viejo: ese módulo no estaba conectado durante la escritura — conectalo y repetí la función</li></ul>
+<h2>6. Nuestra lectura Market4.py</h2>
+<p>Programar el chasis es de esas funciones que dividen a los que tienen una interfaz J2534 de verdad de los que tienen un escáner de repuesto: sin acceso real a las unidades de control, el VIN de un FH no se mueve. Con el kit VOCOM 2 más el software que venís usando, esta función queda habilitada como cualquier otra. Escribinos por WhatsApp antes de tocarlo si es tu primera vez — un VIN mal grabado se corrige, pero con paciencia.</p>
+<h2>Fuente</h2>
+<p>Guía basada en el video &quot;Como Programar volvo fh, numero de chassis&quot; del canal Diogo030 (youtube.com/watch?v=jAx4XNLWAvk). Nombres de menús traducidos del portugués; pueden variar por versión e idioma de Tech Tool.</p>
+<h2>📚 VOCOM 2 88890400: el escáner de camiones Volvo que sí vale la pena</h2>
+<p>Interface VOCOM II con SSD para Volvo, Renault y sistemas pesados: nuestra experiencia con camiones y excavadoras.</p>
+<h2>Qué es</h2>
+<p>El VOCOM 2 es la interface original de Volvo que reemplazó a la VOCOM 1 (muerta por soporte). Con el 88890400 y su SSD corre Premium Technology (PT) y soporta camiones, autobuses y maquinaria fuera de ruta: Volvo, Renault Trucks, y con adaptadores otros pesados.</p>
+<h2>Puntos fuertes</h2>
+<ul><li>Diagnóstico completo de camiones Volvo: motor, ABS/EBS, i-Shift, cabin</li><li>Con software adecuado cubre también marcas del grupo Renault</li><li>Formato con SSD: el software va en el propio equipo, no depende de la notebook</li><li>Ideal para flotas: un solo equipo para toda la gama</li></ul>
+<h2>A tener en cuenta</h2>
+<ul><li>La licencia de PT se compra aparte y no es barata</li><li>Interfaz pensada para trabajo pesado: pesada para uso casual</li><li>Verificar compatibilidad de la versión de software con el modelo del camión</li></ul>
+<h2>Veredicto</h2>
+<p>Para talleres de línea pesada es estándar de facto. Si tus camiones son Volvo, no hay alternativa seria.</p>
+<h2>VOCOM 2 en Paraguay: precio, garantía y soporte</h2>
+<p>En el catálogo lo encontrás con calificación 4,6/5 y las reseñas destacan la asistencia del vendedor para la configuración inicial con el SSD. Antes de comprar, consultanos por WhatsApp el modelo y año de tu camión: verificamos qué versión de software Premium Technology cubre tu equipo y qué adaptadores hacen falta para tu gama.</p>
+<h2>📚 VOCOM 2 (88890400): guía del equipo de camiones Volvo — qué entra y qué conviene confirmar</h2>
+<p>El kit que trae el software de Volvo desde el SSD: diagnóstico de camión y bus completo. Qué podés esperar, qué límites tienen las versiones y cómo usarlo sin errores.</p>
+<h2>Qué es, en una frase</h2>
+<p>Es la interfaz oficial de diagnóstico Volvo para línea pesada: el VOCOM 2 se enchufa al puerto OBD del camión y tu notebook corre el software desde el SSD incluido. Está pensado para camiones, autobuses y maquinaria pesada Volvo.</p>
+<h2>Qué podés hacer</h2>
+<ul><li>Diagnóstico completo de todos los sistemas del camión: motor, EMS, i-Shift, ABS/EBS, retarder, cabina, body builder</li><li>Lectura y borrado de códigos con descripción del fabricante, y datos en vivo</li><li>Pruebas de actuadores y adaptaciones según la versión del software del SSD</li><li>Trabajo en campo: kit completo con estuche rígido, adaptadores y cable de uso pesado</li></ul>
+<h2>Límites y variantes (sin humo)</h2>
+<ul><li>Las funciones exactas (incluido flashing de ECM) dependen de la versión del software grabado en el SSD — las fotos del producto muestran dos versiones (V2.8.150 y V2.8.241)</li><li>Es solo por cable: no tiene WiFi ni batería</li><li>La cobertura de maquinaria (excavadoras, motoniveladoras) y de años concretos varía por versión: consultanos con el modelo exacto antes de comprar</li><li>Las calibraciones y programación en línea de Volvo (contra servidores de la casa) son un mundo aparte, con licencias propias del concesionario</li></ul>
+<h2>Primeros pasos reales</h2>
+<ul><li>Instalá el software del SSD en la notebook (corren incluso en equipos viejos con Windows 10, según reseñas verificadas de clientes)</li><li>Conectá el VOCOM 2 antes de abrir el software y esperá que el driver se inicialice (luz de estado)</li><li>Elegí la unidad correcta por número de chasis: el software carga la configuración del vehículo automáticamente</li><li>Guardá los códigos antes de borrarlos: la foto del panel te ahorra una segunda vuelta</li></ul>
+<h2>Para quién es</h2>
+<p>Si reparás flota Volvo —camión, bus o maquinaria— es la forma más directa de trabajar como en concesionario. Si trabajás marcas mixtas de línea pesada, mirá también nuestras interfaces multimarca de camiones.</p>
+
+            
+        <div class="prod-card">
+            <img src="https://ae-pic-a1.aliexpress-media.com/kf/S4c952e33422742a6bed86fcd941a2194Y.jpg" alt="Interfaz de diagnóstico VOCOM 2 II 88890400 con SSD, cable OBD2 para camiones, autobuses y excavadoras Volvo" loading="lazy">
+            <div>
+                <div class="prod-tag">Producto del catálogo</div>
+                <h3>Interfaz de diagnóstico VOCOM 2 II 88890400 con SSD, cable OBD2 para camiones, autobuses y…</h3>
+                <div class="prod-price">Gs 5.000.000</div>
+                <a class="prod-btn" href="https://market4py.com/p13/">Ver ficha completa →</a>
+            </div>
+        </div>
+            <a class="wa" href="https://wa.me/595976588626?text=%C2%A1Hola%20Market4.py!%20Le%C3%AD%20el%20art%C3%ADculo%20%22Tech%20Tool%20sin%20VOCOM%3A%20c%C3%B3mo%20usar%20cualquier%20interfaz%20J2534%20y%20el%20mito%20de%20la%20%22activaci%C3%B3n%22%22%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n.">💬 Consultanos por WhatsApp</a>
+        </article>
+    </main>
+    <footer>© 2026 <strong>Market4.py</strong> — Asunción, Paraguay 🇵🇾 · <a href="https://market4py.com/">Tienda</a> · <a href="https://market4py.com/#blog">Blog</a></footer>
+</body>
+</html>
