@@ -417,6 +417,7 @@
         <div style="position:relative;margin:0 0 18px;"><input type="text" id="blogSearch" placeholder="Buscar en guías y reseñas..." aria-label="Buscar en el blog" style="width:100%;max-width:420px;background:#f3f4f6;border:1.5px solid var(--borde);padding:11px 14px 11px 40px;font-size:14.5px;color:var(--texto);border-radius:8px;outline:none;" oninput="onBlogSearch(this.value)"><span aria-hidden="true" style="position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;background:var(--texto-suave);-webkit-mask:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20.5 20.5-4.5-4.5'/%3E%3C/svg%3E&quot;) center/contain no-repeat;mask:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20.5 20.5-4.5-4.5'/%3E%3C/svg%3E&quot;) center/contain no-repeat;pointer-events:none;"></span></div>
         <p style="color:var(--texto-suave);font-size:14.5px;margin-bottom:20px;max-width:720px;">Guías prácticas y reseñas escritas por nosotros: probamos cada herramienta antes de recomendarla. Sin copiar y pegar de fabrica — opinión real y datos que podes verificar.</p>
         <div class="blog-grid" id="blogGrid"></div>
+        <div id="blogPaginationControls" style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:28px 0 8px;"></div>
     </div>
 
     <!-- ARTÍCULO DEL BLOG -->
@@ -1126,7 +1127,9 @@ function showCategory(catId) {
 // ====== BLOG & REVIEWS ======
 let activeBlogTag = "Todos";
 let blogSearchTerm = "";
-function onBlogSearch(v) { blogSearchTerm = v.trim().toLowerCase(); renderBlog(); }
+let blogPage = 1;
+const BLOG_PER_PAGE = 12;
+function onBlogSearch(v) { blogSearchTerm = v.trim().toLowerCase(); blogPage = 1; renderBlog(); }
 
 function showBlog(tag) {
     if (tag) activeBlogTag = tag;
@@ -1139,6 +1142,7 @@ function showBlog(tag) {
     setActiveNav("navBlog");
     document.getElementById("breadcrumb").innerHTML = '<strong>Blog &amp; Reviews</strong>';
     blogSearchTerm = ""; var bs = document.getElementById("blogSearch"); if (bs) bs.value = "";
+    blogPage = 1;
     renderBlog();
     try { history.replaceState(null, "", "#blog"); } catch(e) { location.hash = "#blog"; }
     window.scrollTo({top:0,behavior:"smooth"});
@@ -1147,8 +1151,11 @@ function showBlog(tag) {
 function renderBlog() {
     
     const list = ARTICLES.filter(a => (!blogSearchTerm || (a.title + " " + a.teaser + " " + a.body.map(s => (s.h || "") + " " + (s.p || "") + " " + (s.ul || []).join(" ")).join(" ")).toLowerCase().includes(blogSearchTerm)));
+    const totalPages = Math.max(1, Math.ceil(list.length / BLOG_PER_PAGE));
+    blogPage = Math.min(Math.max(1, blogPage), totalPages);
+    const pageList = list.slice((blogPage - 1) * BLOG_PER_PAGE, blogPage * BLOG_PER_PAGE);
     const grid = document.getElementById("blogGrid");
-    grid.innerHTML = list.length ? list.map(function(a){
+    grid.innerHTML = list.length ? pageList.map(function(a){
         return '<div class="blog-card" onclick="showArticle(\'' + a.id + '\')">' +
             '<img src="' + a.img + '" alt="' + escapeHtml(a.title) + '" loading="lazy">' +
             '<div class="bc-body">' +
@@ -1159,6 +1166,29 @@ function renderBlog() {
             '</div>' +
         '</div>';
     }).join("") : '<div style="grid-column:1/-1;text-align:center;padding:48px 20px;color:#6b7280;">📭 <strong>Sin resultados</strong> para "' + escapeHtml(blogSearchTerm) + '"<br><span style="font-size:14px;">Probá con otro término o revisá los chips de categoría.</span></div>';
+    renderBlogPagination(totalPages);
+}
+
+function setBlogPage(page) {
+    blogPage = page;
+    renderBlog();
+    const bp = document.getElementById("blogPage");
+    if (bp) bp.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderBlogPagination(totalPages) {
+    const ctrl = document.getElementById("blogPaginationControls");
+    if (!ctrl) return;
+    if (totalPages <= 1) { ctrl.innerHTML = ""; return; }
+    let html = '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;">';
+    if (blogPage > 1) html += `<button onclick="setBlogPage(${blogPage - 1})" style="padding:8px 16px;border-radius:8px;border:1.5px solid #d1d5db;background:#fff;cursor:pointer;font-size:14px;">← Anterior</button>`;
+    for (let i = 1; i <= totalPages; i++) {
+        if (i === blogPage) html += `<span style="padding:8px 14px;border-radius:8px;background:var(--acento-osc);color:#fff;font-weight:700;font-size:14px;">${i}</span>`;
+        else html += `<button onclick="setBlogPage(${i})" style="padding:8px 14px;border-radius:8px;border:1.5px solid #d1d5db;background:#fff;cursor:pointer;font-size:14px;">${i}</button>`;
+    }
+    if (blogPage < totalPages) html += `<button onclick="setBlogPage(${blogPage + 1})" style="padding:8px 16px;border-radius:8px;border:1.5px solid #d1d5db;background:#fff;cursor:pointer;font-size:14px;">Siguiente →</button>`;
+    html += '</div>';
+    ctrl.innerHTML = html;
 }
 
 function showArticle(id) {
