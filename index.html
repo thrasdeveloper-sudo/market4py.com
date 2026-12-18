@@ -22,6 +22,10 @@
     <meta property="og:locale" content="es_PY">
     <meta property="og:url" content="https://market4py.com/">
     <link rel="canonical" href="https://market4py.com/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Market4.py — Herramientas de diagnóstico OBD2 y electrónica automotriz en Paraguay">
+    <meta name="twitter:description" content="Escáneres OBD2, programadores ECU, cámaras y drones. Pedís por WhatsApp, envíos a todo Paraguay.">
+    <meta name="twitter:image" content="https://market4py.com/og-image.png">
     <!-- Datos abiertos para buscadores e IA (llms.txt, sitemap y JSON-LD en el cuerpo) -->
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Datos abiertos del sitio para IA">
     <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -2601,6 +2605,44 @@ function routeFromHash() {
     showHome();
 }
 window.addEventListener("hashchange", routeFromHash);
+
+// ====== SEO: JSON-LD del catálogo (ItemList + Product) ======
+// Se genera desde PRODUCTS para que se actualice solo con cada alta de producto.
+(function injectCatalogJsonLd() {
+    const items = PRODUCTS.map(function(p, i) {
+        const img = p.img.indexOf("http") === 0 ? p.img : "https://market4py.com/" + p.img;
+        return {
+            "@type": "ListItem",
+            "position": i + 1,
+            "item": {
+                "@type": "Product",
+                "name": p.name,
+                "category": p.category,
+                "image": img,
+                "description": (p.desc || "").split("\n")[0].replace(/^[•\s]+/, "").slice(0, 300),
+                "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "PYG",
+                    "price": p.price,
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://market4py.com/#producto-" + p.id
+                }
+            }
+        };
+    });
+    const data = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Catálogo Market4.py — herramientas de diagnóstico automotriz en Paraguay",
+        "url": "https://market4py.com/",
+        "numberOfItems": items.length,
+        "itemListElement": items
+    };
+    const s = document.createElement("script");
+    s.type = "application/ld+json";
+    s.textContent = JSON.stringify(data);
+    document.head.appendChild(s);
+})();
 
 // ====== INIT ======
 renderFilters(); renderSkeleton(); updateCart();
