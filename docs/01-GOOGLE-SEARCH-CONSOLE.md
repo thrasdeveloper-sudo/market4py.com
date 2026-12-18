@@ -1,7 +1,7 @@
 # Google Search Console — Market4.py
 
-> Documento de contexto. Fecha del avance: 2026-12-18.
-> Estado: ✅ **PROPIEDAD VERIFICADA** y ✅ **SITEMAP ENVIADO**.
+> Documento de contexto. Fecha del avance: 2026-12-18 (actualizado tras forzar la indexación).
+> Estado: ✅ **PROPIEDAD VERIFICADA** · ✅ **SITEMAP ENVIADO** · ✅ **INDEXACIÓN SOLICITADA**.
 
 ## Qué se hizo
 
@@ -45,8 +45,32 @@ Regla simple: **GSC = Gmail de Stefi. GitHub = thrasdeveloper-sudo.** Nunca mezc
   - **Ojo:** sin `resource_id`, GSC redirige a la pantalla `not-verified`.
 - **Verificación de publicación:** `curl https://market4py.com/...` desde PowerShell. GitHub Pages (CDN) tarda ~10 min; esperar `Start-Sleep -Seconds 150+` antes de dar por publicado algo.
 
+## 2026-12-18 — Primera indexación de la home (hecho ✅)
+
+| Paso | Método | Resultado |
+|------|--------|-----------|
+| 1. Inspección de URL | `https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fmarket4py.com%2F` | URL inspeccionada |
+| 2. Prueba en vivo ("Probar URL publicada") | Clic en el botón desde la inspección | **"La URL está disponible para Google, pero tiene problemas"** — pasó de "no está en Google" a indexable. Última prueba: 18 dic 2026, 18:05 |
+| 3. Solicitar indexación | Clic en "Solicitar indexación" tras la prueba exitosa | ✅ **"Se ha solicitado la indexación — Se ha añadido la URL a una cola de rastreo prioritaria"** |
+
+Notas:
+- Rastreo confirmado: Robot de Google para smartphones — rastreo permitido, obtención correcta.
+- La URL quedó indexable pero con "problemas" (ver abajo); la indexación puede tardar horas o días.
+- Truco de automatización: el clic en "Solicitar indexación" solo respondió después de refrescar la página (F5) y usar el índice AX fresco; el diálogo de confirmación se cierra con Escape.
+
+## ⚠️ Advertencias de datos estructurales detectadas (opcionales, no bloquean indexación)
+
+La inspección reportó problemas menores de datos estructurales (JSON-LD) en la home:
+
+- **Fragmentos de productos:** 94 elementos detectados, algunos no son válidos.
+- **Fichas de comerciantes (Merchant listings):** 50 elementos válidos, problemas no críticos.
+- **Fragmentos de reseñas:** 20 elementos detectados, algunos no son válidos.
+
+No impiden que Google indexe la página, pero arreglarlos puede mejorar las "mejoras" (rich results) en los resultados de búsqueda. Para depurar: `https://search.google.com/search-console/inspect/r/product?resource_id=https%3A%2F%2Fmarket4py.com%2F` y la herramienta oficial https://validator.schema.org/
+
 ## Pendientes sugeridos (próximos pasos)
 
-1. Forzar primera indexación de la home con *Inspección de URL* (barra superior de GSC).
+1. ~~Forzar primera indexación de la home~~ ✅ Hecho (solicitud enviada a la cola prioritaria de rastreo).
 2. En 1–2 semanas revisar *Rendimiento* para ver consultas y clics reales.
-3. Cada post nuevo del blog → tras el push, opcionalmente inspeccionar su URL nueva en GSC.
+3. Cada post nuevo del blog → tras el push, opcionalmente inspeccionar su URL nueva en GSC y solicitar indexación.
+4. (Opcional) Corregir los JSON-LD inválidos de productos/resesñas para conseguir rich results.
