@@ -48,7 +48,8 @@ PROYECTO.md                ← (sin trackear) notas del proyecto
 - ✅ JSON-LD `ItemList` (27 productos, precios PYG) + `twitter:card` en el home.
 - ✅ `sitemap.xml` con 114 URLs, enviado a Google Search Console.
 - ✅ `llms.txt` / `llms-full.txt` para descubrimiento por IA.
-- Pendiente opcional: Inspección de URL manual en GSC para páginas nuevas.
+- ✅ Home indexable: prueba en vivo de GSC OK + **solicitud de indexación enviada** (18 dic 2026).
+- Pendiente opcional: inspeccionar/solicitar indexación de páginas nuevas y corregir JSON-LD inválido de productos/resesñas (ver `04-SELFTEST-PROYECTO.md`).
 
 ## Documentos relacionados
 

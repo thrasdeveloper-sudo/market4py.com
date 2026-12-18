@@ -1,0 +1,97 @@
+# 04 — Selftest / Selfie del Proyecto — Market4.py
+
+> 📸 **Documento de auto-diagnóstico extenso.** Cada vez que se completa un avance importante, el agente agrega una entrada nueva (la más nueva ARRIBA). Sirve como "selfie" del proyecto: estado real, verificado, de todo lo que importa.
+>
+> Última selfie: **2026-12-18 18:09 (PY)** — ver entrada más nueva abajo.
+
+---
+
+## Regla de actualización (para el agente)
+
+Cuando se concrete un avance importante (nuevo producto, post del blog, cambio de SEO, verificación de Google, deploy, etc.):
+
+1. Agregar una entrada `## 📸 Selfie — AAAA-MM-DD HH:MM` al **inicio** de la sección "Historial de selftests".
+2. Completar el checklist de esa entrada (estructura, contenido, SEO, publicación, Google, cuentas).
+3. Verificar con `curl` que lo publicado está live ANTES de dar el avance por cerrado.
+4. Si el avance toca un documento hermano (`01`, `02`, `03`), actualizarlo en la misma tanda.
+
+---
+
+# Historial de selftests
+
+## 📸 Selfie — 2026-12-18 18:09 (PY) · "Primera indexación solicitada" ✅
+
+### Qué se concretó
+- **Prueba en vivo de GSC** ("Probar URL publicada") sobre `https://market4py.com/` → resultado: **"La URL está disponible para Google, pero tiene problemas"** (antes: "La URL no está en Google"). Última prueba: 18 dic 2026, 18:05.
+- **Solicitud de indexación enviada** a Google → confirmación oficial: *"Se ha añadido la URL a una cola de rastreo prioritaria"*.
+- Doc `01-GOOGLE-SEARCH-CONSOLE.md` actualizado con todo el avance; commit `fcd561e` pusheado a `main`.
+
+### Estado verificado (selftest)
+
+| Ítem | Estado | Detalle |
+|------|--------|---------|
+| Propiedad GSC | ✅ Verificada | Método archivo HTML; propiedad `https://market4py.com/` |
+| Cuenta Google (GSC) | ✅ Correcta | Stefi belen — `xxxstefibelenxxx@gmail.com` en Edge (ventana `1050320`) |
+| Sitemap | ✅ Enviado | `sitemap.xml`, 114 URLs, aceptado por GSC |
+| Rastreo de la home | ✅ OK | Robot de Google para smartphones: rastreo permitido, obtención correcta |
+| Indexabilidad de la home | ✅ Disponible | "La página se puede indexar" (con problemas menores de mejoras) |
+| Solicitud de indexación | ✅ Enviada | Cola de rastreo prioritaria de Google |
+| Aparición en búsqueda | ⏳ Pendiente | Puede tardar horas o días; verificar en 1–2 semanas |
+| Repo / deploy | ✅ Sincronizado | `main` en `fcd561e`, push exitoso a `thrasdeveloper-sudo/market4py.com` |
+| Archivos críticos | ✅ Intactos | `google37ed9d5d06a73500.html` presente en raíz (NUNCA borrar) |
+
+### ⚠️ Hallazgos (no bloqueantes) — datos estructurales
+La inspección de GSC detectó en la home:
+- **Fragmentos de productos:** 94 elementos, algunos no válidos.
+- **Fragmentos de reseñas:** 20 elementos, algunos no válidos.
+- **Fichas de comerciantes:** 50 elementos válidos, problemas no críticos.
+
+No impiden la indexación. Arreglarlos desbloquearía *rich results* (estrellas, precios en el buscador). Detalle y enlaces de depuración en `01-GOOGLE-SEARCH-CONSOLE.md`.
+
+### Lecciones técnicas (Computer Use + GSC)
+- El clic en "Solicitar indexación" de GSC solo respondió tras refrescar con F5 y usar el índice AX **fresco** (el árbol AX cambia tras cada acción).
+- El diálogo de confirmación se cierra con `Escape`.
+- `getAXState()` devuelve un string formateado; no acepta opciones. Sin capturas de pantalla en esta ventana de Edge → clics solo por índice AX.
+
+---
+
+## 📸 Selfie — 2026-12-18 (mañana) · "GSC verificado + sitemap + docs de contexto" ✅
+
+### Qué se concretó
+- Archivo de verificación `google37ed9d5d06a73500.html` publicado (commit `08eba4c`).
+- Propiedad verificada en Google Search Console y **sitemap enviado** (114 URLs).
+- Blog migrado a **17 páginas HTML independientes** (`blog/<slug>/index.html`) — commit `18236a9`.
+- SEO del home mejorado: JSON-LD `ItemList` (27 productos) + `twitter:card` — commit `39c5b29`.
+- Docs de contexto creados en `docs/` (01, 02, 03) + skill global `market4py-pages` — commit `9ea49d5`.
+
+### Estado verificado
+
+| Ítem | Estado | Detalle |
+|------|--------|---------|
+| Blog SEO | ✅ | 17 posts como HTML independiente, en `sitemap.xml` |
+| Catálogo | ✅ | 27 productos (`p1/`…`p27/`), precios en PYG |
+| Datos estructurales home | ✅ con avisos | JSON-LD ItemList + Product; ver hallazgos del selftest siguiente |
+| GSC | ✅ | Verificado + sitemap aceptado; en ese momento: 2 clics desde Google |
+| Deploy | ✅ | Todo pusheado a `main` y live en market4py.com |
+| Documentación | ✅ | `docs/01`, `docs/02`, `docs/03` + skill `market4py-pages` |
+
+---
+
+# Estado general del proyecto (resumen vivo)
+
+*(Actualizado en cada selfie. Última: 2026-12-18 18:09 PY)*
+
+| Área | Estado |
+|------|--------|
+| Sitio | market4py.com live en GitHub Pages (repo `thrasdeveloper-sudo/market4py.com`, rama `main`) |
+| Arquitectura | 100% estático: SPA `index.html` + 27 landings `pN/` + 17 posts `blog/<slug>/`. Sin backend ni build |
+| Catálogo | 27 productos de diagnóstico automotor, precios en Guaraníes |
+| SEO | Blog HTML independiente, sitemap 114 URLs, JSON-LD, `llms.txt`, home con indexación solicitada |
+| Google Search Console | Verificado (cuenta Gmail de Stefi), sitemap enviado, indexación de la home en cola prioritaria |
+| Pendientes activos | 1) Esperar indexación/aparición en Google. 2) (Opcional) corregir JSON-LD de productos/resesñas. 3) (Opcional) inspeccionar URLs nuevas del blog en GSC |
+| Cuentas | GSC = Gmail Stefi (Edge) · GitHub = `thrasdeveloper-sudo`. NUNCA mezclar |
+
+# Documentos relacionados
+- `01-GOOGLE-SEARCH-CONSOLE.md` — verificación, cuenta, sitemap, indexación, hallazgos de datos estructurales.
+- `02-CREACION-PAGINAS.md` — workflow de páginas/blog + git/deploy.
+- `03-HERRAMIENTAS-Y-CONTEXTO.md` — contexto rápido y herramientas del agente.

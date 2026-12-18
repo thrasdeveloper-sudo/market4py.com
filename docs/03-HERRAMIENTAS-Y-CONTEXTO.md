@@ -35,3 +35,5 @@
 ## Última actualización de contexto
 
 - 2026-12-18: GSC verificado (archivo HTML) + sitemap enviado a Google. Blog ya migrado a HTML independiente. Documentación de contexto creada en `docs/`.
+- 2026-12-18 (tarde): prueba en vivo de GSC exitosa ("La URL está disponible para Google") y **solicitud de indexación de la home enviada a la cola prioritaria**. Pendiente opcional: JSON-LD de productos/resesñas con elementos inválidos.
+- 📸 Cada avance importante se registra en `docs/04-SELFTEST-PROYECTO.md` (documento extenso tipo "selfie del proyecto"). Leerlo primero para el estado más reciente.
