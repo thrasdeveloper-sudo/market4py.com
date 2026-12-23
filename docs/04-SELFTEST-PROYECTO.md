@@ -2,7 +2,7 @@
 
 > 📸 **Documento de auto-diagnóstico extenso.** Cada vez que se completa un avance importante, el agente agrega una entrada nueva (la más nueva ARRIBA). Sirve como "selfie" del proyecto: estado real, verificado, de todo lo que importa.
 >
-> Última selfie: **2026-12-23 20:20 (PY)** — ver entrada más nueva abajo.
+> Última selfie: **2026-12-23 20:35 (PY)** — ver entrada más nueva abajo.
 
 ---
 
@@ -18,6 +18,29 @@ Cuando se concrete un avance importante (nuevo producto, post del blog, cambio d
 ---
 
 # Historial de selftests
+
+## 📸 Selfie — 2026-12-23 20:35 (PY) · "Indexación solicitada en GSC para /tienda/pagina-inicio-principal/" ✅
+
+### Qué se concretó
+- Inspección de URLs de GSC (cuenta Stefi belen, Edge del PC) sobre la nueva landing `https://market4py.com/tienda/pagina-inicio-principal/` → GSC confirmó que la página **responde 200 y se puede indexar** (prueba en vivo OK) pero aún no estaba en el índice de Google ("Google no reconoce esta URL", esperado: página creada el mismo día).
+- **"Solicitar indexación" enviada con éxito** → confirmación oficial de Google: *"Se ha añadido la URL a una cola de rastreo prioritaria. El hecho de enviar una página varias veces no implicará ningún cambio en su posición dentro de la cola ni en su prioridad."*
+- Todo el flujo se hizo desde la UI de GSC vía automatización del navegador (Edge, cuenta Stefi — cuentas no mezcladas con GitHub).
+
+### Estado verificado (selftest)
+
+| Ítem | Estado | Detalle |
+|------|--------|---------|
+| Prueba en vivo GSC | ✅ OK | La URL publicada responde y se puede indexar |
+| Solicitud de indexación | ✅ Enviada | Cola de rastreo prioritaria, 20:33 PY |
+| Sitemap con la URL | ✅ (previo) | `sitemap.xml` en vivo incluye la URL (115) |
+| google37ed9d5d06a73500.html | ✅ Intacto | No se tocó |
+
+### Lecciones
+- En la UI actual de GSC, el campo de inspección es el combobox "Inspeccionar cualquier URL en <propiedad>": click → setValue con la URL → Enter; la prueba en vivo corre sola (~15 s) y luego aparece "Solicitar indexación".
+- "Solicitar indexación" funciona directo en esta sesión sin necesidad de F5; el diálogo de confirmación se cierra con el botón "Cerrar".
+- La página NO se indexa de inmediato: esperar días/semanas; re-verificar en GSC o con `site:market4py.com/tienda/pagina-inicio-principal` en Google.
+
+---
 
 ## 📸 Selfie — 2026-12-23 20:20 (PY) · "URL fantasma de Google aprovechada: landing real en /tienda/pagina-inicio-principal/" ✅
 
