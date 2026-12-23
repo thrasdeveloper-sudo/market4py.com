@@ -2,7 +2,7 @@
 
 > 📸 **Documento de auto-diagnóstico extenso.** Cada vez que se completa un avance importante, el agente agrega una entrada nueva (la más nueva ARRIBA). Sirve como "selfie" del proyecto: estado real, verificado, de todo lo que importa.
 >
-> Última selfie: **2026-12-23 20:35 (PY)** — ver entrada más nueva abajo.
+> Última selfie: **2026-12-23 20:55 (PY)** — ver entrada más nueva abajo.
 
 ---
 
@@ -18,6 +18,27 @@ Cuando se concrete un avance importante (nuevo producto, post del blog, cambio d
 ---
 
 # Historial de selftests
+
+## 📸 Selfie — 2026-12-23 20:55 (PY) · "Landing /tienda/pagina-inicio-principal/ unificada con la identidad del sitio" ✅
+
+### Qué se concretó
+- La usuaria pidió que la nueva landing **no se viera distinta** al resto del sitio: mismos colores, tipografía, logo y footer. La versión inicial había quedado con tema oscuro propio.
+- Reescrita la landing con la identidad oficial de la SPA: mismas variables `:root` (fondo `#f5f6f8`, acento racing `#ff4d1c`, Segoe UI), top-bar negro, header blanco con el **logo oficial** (`logo_market4.png`), tarjetas de producto idénticas a la grilla principal (blanco, radio 12, hover elevado, precio `--acento-osc`, chips de categoría) y el **footer oficial** (`site-footer` negro, 3 columnas, botón WhatsApp).
+- Commit `4606c91` pusheado; verificado en vivo con curl + screenshot local: logo carga (2289 px), estilos y footer presentes en la versión publicada.
+
+### Estado verificado (selftest)
+
+| Ítem | Estado | Detalle |
+|------|--------|---------|
+| Identidad visual | ✅ | Mismos colores/fuentes/logo que la home |
+| Logo | ✅ Carga | `https://market4py.com/logo_market4.png` |
+| JSON-LD + canonical | ✅ Intactos | No se tocaron los datos SEO |
+| Publicación | ✅ Live | curl confirma estilos nuevos en la URL pública |
+
+### Lecciones
+- Toda página nueva del sitio debe partir del CSS/identidad de la SPA (top-bar + header con logo + tarjetas blancas + footer negro), no de un tema propio.
+
+---
 
 ## 📸 Selfie — 2026-12-23 20:35 (PY) · "Indexación solicitada en GSC para /tienda/pagina-inicio-principal/" ✅
 
