@@ -2,7 +2,7 @@
 
 > 📸 **Documento de auto-diagnóstico extenso.** Cada vez que se completa un avance importante, el agente agrega una entrada nueva (la más nueva ARRIBA). Sirve como "selfie" del proyecto: estado real, verificado, de todo lo que importa.
 >
-> Última selfie: **2026-12-23 20:55 (PY)** — ver entrada más nueva abajo.
+> Última selfie: **2026-12-23 21:05 (PY)** — ver entrada más nueva abajo.
 
 ---
 
@@ -18,6 +18,28 @@ Cuando se concrete un avance importante (nuevo producto, post del blog, cambio d
 ---
 
 # Historial de selftests
+
+## 📸 Selfie — 2026-12-23 21:05 (PY) · "Ícono de Google: planeta genérico reemplazado por el logo (favicon.ico)" ✅
+
+### Qué se concretó
+- En los resultados de Google la URL mostraba el ícono genérico de **planeta** en vez del logo. Diagnóstico: `/favicon.ico` daba **404** (Google pide ese archivo por defecto); `favicon.png` (que ya es el logo Market4.py) estaba bien, pero no alcanza para el ícono de búsqueda.
+- Generado `favicon.ico` (16/32/48/64 px) y `apple-touch-icon.png` (180 px) a partir del logo oficial con Pillow.
+- Referencias `<link rel="icon" href="/favicon.ico">` y `<link rel="apple-touch-icon">` agregadas en `index.html` y en `tienda/pagina-inicio-principal/index.html`. Commit `e70ae48`.
+
+### Estado verificado (selftest)
+
+| Ítem | Estado | Detalle |
+|------|--------|---------|
+| `/favicon.ico` live | ✅ 200 | 9.393 bytes, idéntico al local |
+| `/apple-touch-icon.png` live | ✅ 200 | 180 px |
+| Links en páginas | ✅ | Home y landing de la tienda con las referencias nuevas |
+| Verificación de Google | ✅ | `google37ed9d5d06a73500.html` intacto |
+
+### Lecciones
+- Para el ícono en resultados de Google hace falta `/favicon.ico` en la raíz, además del `<link rel="icon">` con PNG.
+- El ícono en Google tarda en actualizarse (días/semanas); Google re-cata el favicon con el rastreo normal.
+
+---
 
 ## 📸 Selfie — 2026-12-23 20:55 (PY) · "Landing /tienda/pagina-inicio-principal/ unificada con la identidad del sitio" ✅
 
