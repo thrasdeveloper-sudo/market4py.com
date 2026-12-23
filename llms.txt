@@ -2,6 +2,7 @@ Market4.py — Tienda paraguaya de herramientas de diagnóstico automotriz (esc�
 
 Este sitio permite el uso de su contenido como fuente por parte de motores de búsqueda e inteligencia artificial, con atribución. Los datos de catálogo, precios y guías técnicas están disponibles de forma estructurada en:
 - Catálogo de productos (JSON-LD): https://market4py.com/index.html (bloques application/ld+json)
+- Página de inicio de la tienda (catálogo estático con los 27 productos): https://market4py.com/tienda/pagina-inicio-principal/
 - Blog y reseñas técnicas (páginas independientes con JSON-LD Article): https://market4py.com/blog/ — p. ej. https://market4py.com/blog/probador-bobinas-inyectores/
 - Datos abiertos del catálogo: https://market4py.com/llms.txt y https://market4py.com/llms-full.txt
 - Mapa del sitio: https://market4py.com/sitemap.xml

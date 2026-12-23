@@ -2,7 +2,7 @@
 
 > 📸 **Documento de auto-diagnóstico extenso.** Cada vez que se completa un avance importante, el agente agrega una entrada nueva (la más nueva ARRIBA). Sirve como "selfie" del proyecto: estado real, verificado, de todo lo que importa.
 >
-> Última selfie: **2026-12-18 18:09 (PY)** — ver entrada más nueva abajo.
+> Última selfie: **2026-12-23 20:20 (PY)** — ver entrada más nueva abajo.
 
 ---
 
@@ -18,6 +18,35 @@ Cuando se concrete un avance importante (nuevo producto, post del blog, cambio d
 ---
 
 # Historial de selftests
+
+## 📸 Selfie — 2026-12-23 20:20 (PY) · "URL fantasma de Google aprovechada: landing real en /tienda/pagina-inicio-principal/" ✅
+
+### Qué se concretó
+- Google mostraba `https://market4py.com/tienda/pagina-inicio-principal/` como **404**. Diagnóstico: la URL **nunca existió** en el repo ni en el historial de git, no está enlazada ni en el sitemap (la descubrió Google por fuera).
+- Decisión (pedido de la usuaria): **aprovechar la URL** en vez de dejar el 404. Creada `tienda/pagina-inicio-principal/index.html` como landing estática indexable con el catálogo completo (27 productos: imagen, nombre, precio PYG, categoría, enlaces a ficha SPA y página `pN/`).
+- SEO de la nueva página: canonical propio, `og:*`, `twitter:card`, JSON-LD `BreadcrumbList` + `ItemList` (27 ítems) — validado con parser JSON.
+- `sitemap.xml`: agregada la URL (prioridad 0.9, weekly) → 115 URLs. `llms.txt`: agregada referencia al catálogo estático. Footer de la SPA: enlace visible "Página de inicio de la tienda".
+
+### Estado verificado (selftest)
+
+| Ítem | Estado | Detalle |
+|------|--------|---------|
+| URLs reales del sitio | ✅ | `/tienda/` y `/pagina-de-inicio-principal/` son redirecciones `noindex` a la home (intencional) |
+| `/producto/` | ℹ️ 404 esperado | No tiene `index.html` propio; las páginas `producto/<slug>/` sí existen |
+| Nueva landing | ✅ Creada | `tienda/pagina-inicio-principal/index.html` — HTML estático (no depende de JS) |
+| JSON-LD | ✅ Válido | BreadcrumbList + ItemList con 27 productos |
+| Sitemap | ✅ Actualizado | 115 URLs, XML válido |
+| google37ed9d5d06a73500.html | ✅ Intacto | Raíz del repo, no se tocó |
+
+### Lecciones
+- No agregar al sitemap páginas `noindex` ni de redirección (`tienda/`, `pagina-de-inicio-principal/`, `producto/pagina-de-inicio/`, `categoria-producto/*`, `diagzone/`) — todas canonicalizan a la home a propósito.
+- Cuando Google muestra un 404 con tráfico/backlinks, conviene materializar la URL con contenido real en vez de solo ignorarla.
+
+### Pendiente de verificación
+- ⏳ Confirmar con `curl` que `https://market4py.com/tienda/pagina-inicio-principal/` responde 200 tras el deploy de GitHub Pages (~10 min).
+- ⏳ En GSC (cuenta Stefi/Edge): inspeccionar la URL; al pasar a 200, solicitar indexación.
+
+---
 
 ## 📸 Selfie — 2026-12-18 18:09 (PY) · "Primera indexación solicitada" ✅
 
@@ -79,14 +108,14 @@ No impiden la indexación. Arreglarlos desbloquearía *rich results* (estrellas,
 
 # Estado general del proyecto (resumen vivo)
 
-*(Actualizado en cada selfie. Última: 2026-12-18 18:09 PY)*
+*(Actualizado en cada selfie. Última: 2026-12-23 20:20 PY)*
 
 | Área | Estado |
 |------|--------|
 | Sitio | market4py.com live en GitHub Pages (repo `thrasdeveloper-sudo/market4py.com`, rama `main`) |
 | Arquitectura | 100% estático: SPA `index.html` + 27 landings `pN/` + 17 posts `blog/<slug>/`. Sin backend ni build |
 | Catálogo | 27 productos de diagnóstico automotor, precios en Guaraníes |
-| SEO | Blog HTML independiente, sitemap 114 URLs, JSON-LD, `llms.txt`, home con indexación solicitada |
+| SEO | Blog HTML independiente, sitemap 115 URLs, JSON-LD, `llms.txt`, home con indexación solicitada, landing `tienda/pagina-inicio-principal/` |
 | Google Search Console | Verificado (cuenta Gmail de Stefi), sitemap enviado, indexación de la home en cola prioritaria |
 | Pendientes activos | 1) Esperar indexación/aparición en Google. 2) (Opcional) corregir JSON-LD de productos/resesñas. 3) (Opcional) inspeccionar URLs nuevas del blog en GSC |
 | Cuentas | GSC = Gmail Stefi (Edge) · GitHub = `thrasdeveloper-sudo`. NUNCA mezclar |
