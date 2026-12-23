@@ -70,43 +70,93 @@
       ]
     }
     </script>
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="icon" type="image/png" href="https://market4py.com/favicon.png">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
     <style>
-        *{box-sizing:border-box}
-        body{font-family:system-ui,-apple-system,sans-serif;background:#0d0d0d;color:#eee;margin:0}
-        header{max-width:1100px;margin:0 auto;padding:36px 20px 8px;text-align:center}
-        h1{font-size:1.5rem;line-height:1.3;margin:0 0 8px}
-        .sub{color:#aaa;font-size:.95rem;max-width:640px;margin:0 auto}
-        .cta{display:inline-block;margin:18px 8px 0;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700}
-        .cta.wa{background:#25d366;color:#04341a}
-        .cta.home{background:#ff4d1c;color:#fff}
-        .grid{max-width:1100px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-        .card{background:#161616;border:1px solid #262626;border-radius:14px;padding:14px;display:flex;flex-direction:column}
-        .card img{width:100%;height:180px;object-fit:contain;background:#fff;border-radius:10px}
-        .cat{display:inline-block;align-self:flex-start;margin-top:10px;font-size:.72rem;font-weight:700;color:#ff8866;background:#2a150c;border-radius:999px;padding:3px 10px}
-        h2{font-size:.92rem;line-height:1.35;margin:8px 0 6px;font-weight:600}
-        h2 a{color:#eee;text-decoration:none}
-        h2 a:hover{color:#ff8866}
-        .price{font-size:1.15rem;font-weight:800;color:#ff4d1c;margin:2px 0 10px}
-        .links{margin-top:auto;font-size:.82rem}
-        .links a{color:#4caf50;text-decoration:none;margin-right:6px}
-        .links a:hover{text-decoration:underline}
-        nav.crumbs{max-width:1100px;margin:0 auto;padding:14px 20px 0;font-size:.82rem;color:#888}
-        nav.crumbs a{color:#aaa;text-decoration:none}
-        footer{max-width:1100px;margin:30px auto 0;padding:20px;border-top:1px solid #262626;text-align:center;color:#888;font-size:.85rem}
-        footer a{color:#4caf50;text-decoration:none}
+        :root { --negro:#0a0a0a; --rojo:var(--acento-osc); --gris-fondo:#f5f6f8; --blanco:#fff; --texto:#2b2b2b; --texto-suave:#6b7280; --borde:#e5e7eb; --exito:#16a34a;
+            /* Identidad de marca: rojo racing + verde WhatsApp */
+            --acento:#ff4d1c; --acento-osc:#c93305;
+            --grad-acento:linear-gradient(135deg,#ff6a26 0%,#ff4d1c 45%,#e02a00 100%);
+            --sombra-acento:0 6px 18px rgba(255,77,28,.32);
+            --sombra-suave:0 2px 10px rgba(15,15,20,.07); }
+        ::selection { background:#ffd9cb; color:#7a1500; }
+        :focus-visible { outline:2.5px solid var(--acento); outline-offset:2px; border-radius:4px; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:var(--gris-fondo); color:var(--texto); line-height:1.5; }
+        a { text-decoration:none; color:inherit; }
+
+        .top-bar { background:var(--negro); color:#fff; padding:8px 16px; font-size:13.5px; letter-spacing:.4px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+        .header { background:var(--blanco); padding:16px 30px; display:flex; align-items:center; gap:24px; box-shadow:0 2px 8px rgba(0,0,0,.05); }
+        .logo-container { display:flex; align-items:center; white-space:nowrap; }
+        .logo-container img { height:85px; width:auto; object-fit:contain; }
+        .header-actions { margin-left:auto; display:flex; gap:10px; flex-wrap:wrap; }
+        .header-cta { padding:10px 18px; border-radius:10px; font-weight:700; font-size:14px; transition:transform .15s, box-shadow .2s; display:inline-block; }
+        .header-cta.home { background:var(--grad-acento); color:#fff; box-shadow:var(--sombra-acento); }
+        .header-cta.home:hover { transform:translateY(-2px); }
+        .header-cta.wa { background:linear-gradient(135deg,#2ae06f,#16a34a); color:#fff; box-shadow:0 4px 12px rgba(22,163,74,.35); }
+        .header-cta.wa:hover { transform:translateY(-2px); }
+
+        .container { max-width:1240px; margin:28px auto; padding:0 16px; }
+        nav.crumbs { font-size:13px; color:var(--texto-suave); margin-bottom:14px; }
+        nav.crumbs a { color:var(--texto-suave); transition:color .15s; }
+        nav.crumbs a:hover { color:var(--acento-osc); }
+        .page-head { text-align:center; margin-bottom:26px; }
+        h1 { font-size:24px; color:#222; margin-bottom:10px; }
+        .sub { color:var(--texto-suave); font-size:15px; max-width:720px; margin:0 auto; }
+
+        .product-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:20px; }
+        @media (max-width:760px){ .product-grid{grid-template-columns:repeat(2,1fr);gap:14px;} .header{flex-wrap:wrap;padding:12px 16px;gap:12px;} .logo-container{flex:1;} .logo-container img{height:44px;} }
+        @media (max-width:480px){ .product-grid{grid-template-columns:1fr;gap:14px;} }
+        .card { background:var(--blanco); border-radius:12px; padding:14px; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,.05); transition:transform .3s ease, box-shadow .3s ease; position:relative; display:flex; flex-direction:column; border:1.5px solid transparent; }
+        .card:hover { transform:translateY(-6px); box-shadow:0 14px 28px rgba(0,0,0,.14); border-color:#eee; }
+        .card img { width:100%; aspect-ratio:1/1; height:auto; object-fit:contain; margin-bottom:14px; background:#fafafa; border-radius:8px; padding:8px; }
+        .chip { align-self:flex-start; display:inline-block; background:var(--blanco); border:1.5px solid var(--borde); padding:5px 14px; border-radius:999px; font-size:12.5px; color:var(--texto-suave); font-weight:600; }
+        h2 { font-size:14px; line-height:1.4; margin:10px 0 8px; font-weight:600; text-align:left; }
+        h2 a { color:var(--texto); transition:color .15s; }
+        h2 a:hover { color:var(--acento-osc); }
+        .price { font-size:20px; font-weight:800; color:var(--acento-osc); letter-spacing:-.5px; display:block; text-align:left; }
+        .links { margin-top:12px; font-size:13px; text-align:left; display:flex; gap:12px; flex-wrap:wrap; }
+        .links a { color:var(--acento-osc); font-weight:600; }
+        .links a:hover { text-decoration:underline; }
+        .links a.ficha::before { content:"→ "; }
+
+        .site-footer { background:var(--negro); color:#9ca3af; margin-top:56px; font-size:14px; }
+        .sf-grid { max-width:1240px; margin:0 auto; padding:40px 20px 28px; display:grid; grid-template-columns:2fr 1fr 1.4fr; gap:32px; }
+        .sf-grid h3 { color:#fff; font-size:15px; margin-bottom:14px; letter-spacing:.4px; }
+        .sf-grid p { line-height:1.65; }
+        .sf-grid a { color:#9ca3af; display:block; padding:3px 0; transition:color .15s; }
+        .sf-grid a:hover { color:#fff; }
+        .sf-wa { display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,#2ae06f,#16a34a); color:#fff !important; padding:10px 20px; border-radius:999px; font-weight:700; margin-top:10px; box-shadow:0 4px 12px rgba(22,163,74,.35); transition:transform .18s, box-shadow .2s; }
+        .sf-wa:hover { transform:translateY(-2px); box-shadow:0 7px 18px rgba(22,163,74,.45); }
+        .sf-bottom { border-top:1px solid #27272a; padding:16px; text-align:center; font-size:12.5px; }
+        @media (max-width:760px){ .sf-grid{grid-template-columns:1fr;} }
     </style>
 </head>
 <body>
-    <nav class="crumbs" aria-label="breadcrumb">
-        <a href="https://market4py.com/">Market4.py</a> › <a href="https://market4py.com/tienda/">Tienda</a> › Página de inicio principal
-    </nav>
-    <header>
-        <h1>Tienda Market4.py — Página de inicio principal</h1>
-        <p class="sub">Escáneres OBD2, interfaces de concesionario, programadores ECU, cámaras endoscópicas, osciloscopios y drones para diagnóstico automotriz. Precios en guaraníes (PYG), asesoría real antes y después de la compra, y envíos a todo Paraguay.</p>
-        <a class="cta home" href="https://market4py.com/">Ir a la tienda completa</a>
-        <a class="cta wa" href="https://wa.me/595976588626?text=Hola! Quiero consultar por un producto de Market4.py">Pedir por WhatsApp</a>
+    <div class="top-bar">
+        <span>Bienvenido a <strong>Market4.py</strong></span>
+        <span>Envíos a todo Paraguay · Pedidos por WhatsApp</span>
+    </div>
+    <header class="header">
+        <a href="https://market4py.com/" class="logo-container" aria-label="Market4.py inicio">
+            <img src="https://market4py.com/logo_market4.png" alt="Market4.py Logo">
+        </a>
+        <div class="header-actions">
+            <a class="header-cta home" href="https://market4py.com/">Ir a la tienda</a>
+            <a class="header-cta wa" href="https://wa.me/595976588626?text=Hola! Quiero consultar por un producto de Market4.py" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
     </header>
-    <main class="grid">
+    <div class="container">
+        <nav class="crumbs" aria-label="breadcrumb">
+            <a href="https://market4py.com/">Market4.py</a> › <a href="https://market4py.com/tienda/">Tienda</a> › Página de inicio principal
+        </nav>
+        <div class="page-head">
+            <h1>Tienda Market4.py — Página de inicio principal</h1>
+            <p class="sub">Escáneres OBD2, interfaces de concesionario, programadores ECU, cámaras endoscópicas, osciloscopios y drones para diagnóstico automotriz. Precios en guaraníes (PYG), asesoría real antes y después de la compra, y envíos a todo Paraguay.</p>
+        </div>
+        <main class="product-grid">
         <article class="card">
             <a href="https://market4py.com/#producto-1"><img src="https://market4py.com/img/p1/01-S94c85f27b4224c229e4ed67ba7700d227.webp" alt="Escáner de diagnóstico para motocicletas JDiag M100 Pro OBD2" loading="lazy"></a>
             <span class="cat">Automotriz</span>
@@ -296,10 +346,26 @@
             <div class="price">Gs 900.000</div>
             <div class="links"><a href="https://market4py.com/#producto-27">Ver ficha completa</a> · <a href="https://market4py.com/p27/">Página del producto</a></div>
         </article>
-    </main>
-    <footer>
-        <p>Market4.py — diagnóstico automotriz en Paraguay 🇵🇾 · Asunción, Paraguay</p>
-        <p><a href="https://market4py.com/">Ir a la tienda completa</a> · <a href="https://wa.me/595976588626?text=Hola! Quiero consultar por un producto de Market4.py">WhatsApp +595 976 588 626</a> · <a href="https://market4py.com/blog/">Blog &amp; reviews técnicas</a></p>
+        </main>
+    </div>
+    <footer class="site-footer">
+        <div class="sf-grid">
+            <div>
+                <h3>Market4.py</h3>
+                <p>Equipos de diagnóstico automotriz y electrónica al mejor precio, con asesoría real antes y después de la compra. Desde Asunción, para todo Paraguay.</p>
+                <a class="sf-wa" href="https://wa.me/595976588626?text=Hola! Quiero consultar por un producto de Market4.py" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+            </div>
+            <div>
+                <h3>Categorías</h3>
+                <a href="https://market4py.com/">Nuestros productos</a>
+                <a href="https://market4py.com/blog/">Blog &amp; Reviews</a>
+            </div>
+            <div>
+                <h3>Cómo comprar</h3>
+                <p>1. Elegí el producto.<br>2. Tocá <strong style="color:#fff;">Pedir por WhatsApp</strong>.<br>3. Confirmamos stock, precio final y envío.<br><br>💳 Aceptamos transferencias y pagos en efectivo. Coordinamos envío por encomienda a todo el país.</p>
+            </div>
+        </div>
+        <div class="sf-bottom">© 2026 <strong>Market4.py</strong> — Tienda de productos electrónicos · Asunción, Paraguay 🇵🇾</div>
     </footer>
 </body>
 </html>
