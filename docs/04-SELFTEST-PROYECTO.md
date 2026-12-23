@@ -42,9 +42,10 @@ Cuando se concrete un avance importante (nuevo producto, post del blog, cambio d
 - No agregar al sitemap páginas `noindex` ni de redirección (`tienda/`, `pagina-de-inicio-principal/`, `producto/pagina-de-inicio/`, `categoria-producto/*`, `diagzone/`) — todas canonicalizan a la home a propósito.
 - Cuando Google muestra un 404 con tráfico/backlinks, conviene materializar la URL con contenido real en vez de solo ignorarla.
 
-### Pendiente de verificación
-- ⏳ Confirmar con `curl` que `https://market4py.com/tienda/pagina-inicio-principal/` responde 200 tras el deploy de GitHub Pages (~10 min).
-- ⏳ En GSC (cuenta Stefi/Edge): inspeccionar la URL; al pasar a 200, solicitar indexación.
+### Verificación de publicación (curl, 20:27 PY)
+- ✅ `https://market4py.com/tienda/pagina-inicio-principal/` → **200**, título y canonical correctos, 27 productos en el HTML.
+- ✅ `sitemap.xml` en vivo incluye la nueva URL (115 URLs).
+- ⏳ Pendiente manual (GSC, cuenta Stefi/Edge): inspeccionar la URL y solicitar indexación ahora que responde 200.
 
 ---
 
