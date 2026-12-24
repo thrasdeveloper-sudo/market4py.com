@@ -2,7 +2,7 @@
 
 > 📸 **Documento de auto-diagnóstico extenso.** Cada vez que se completa un avance importante, el agente agrega una entrada nueva (la más nueva ARRIBA). Sirve como "selfie" del proyecto: estado real, verificado, de todo lo que importa.
 >
-> Última selfie: **2026-12-23 21:05 (PY)** — ver entrada más nueva abajo.
+> Última selfie: **2026-12-23 21:40 (PY)** — ver entrada más nueva abajo.
 
 ---
 
@@ -18,6 +18,36 @@ Cuando se concrete un avance importante (nuevo producto, post del blog, cambio d
 ---
 
 # Historial de selftests
+
+## 📸 Selfie — 2026-12-23 21:40 (PY) · "GSC: fragmentos de productos no válidos corregidos (94 elementos → 50 válidos)" ✅
+
+### Qué se concretó
+- GSC marcaba la home con "La URL está en Google, pero tiene problemas": **Fragmentos de productos — 94 elementos, algunos no válidos** (la indexación y HTTPS estaban OK).
+- Diagnóstico local: la home inyecta 3 bloques JSON-LD con productos — 27 (catálogo de `index.html`) + 23 (`AI_SCHEMA_PRODUCTS` en `ai-data.js`) + **44 Product "huérfanos"** dentro del bloque Blog (solo nombre+url, sin `image` ni `offers` en el campo `about` de los TechArticle). 27+23+44 = **94** = lo que detectó Google. Los 44 huérfanos eran los inválidos.
+- Correcciones (commit `2e4daba`):
+  - Los 44 `about` pasaron de `@type: Product` a `@type: Thing` (Google deja de validarlos como productos).
+  - `offers.url` ya no usa fragmentos `#producto-N` (Google no los indexa): ahora la home apunta a la página de blog si existe, si no a la ficha `/pN/`; y las 27 fichas `p1`–`p27` apuntan a su propia URL canónica.
+  - 20 productos usaban imágenes externas de `aliexpress-media.com` (algunas daban 404/timeout): se localizaron en `img/pN/` (14 ya existían con el mismo hash, 6 se descargaron y se redimensionaron a ≤900 px).
+- Validado con Playwright sobre la home local: 50 productos Product, **0 problemas, 0 URLs con fragmento**.
+
+### Estado verificado (selftest)
+
+| Ítem | Estado | Detalle |
+|------|--------|---------|
+| `ai-data.js` live | ✅ | 44 `about:Thing`, 0 `about:Product`, 0 externas, 0 fragmentos |
+| Imágenes localizadas | ✅ 200 | `img/p22/...jpg` 582 KB, `img/p3/01-aliexpress.webp` 54 KB |
+| Ficha `/p22/` live | ✅ | JSON-LD con `offers.url` canónico `/p22/` |
+| Validación JSON-LD | ✅ | 4 bloques parsean, 50 Products completos (name+image+offers) |
+
+### Lecciones
+- Google cuenta TODOS los nodos `@type: Product` de la página, incluso los anidados dentro de otros esquemas (acá, `about` de TechArticle): un Product sin `image` ni `offers` ensucia el informe de mejoras.
+- Nunca usar URLs con fragmento (`/#producto-N`) como `offers.url` ni como URL de item: Google no las indexa.
+- Las imágenes de productos deben servirse desde el propio dominio: el CDN de Aliexpress devuelve 404 intermitente y bloquea rastreadores.
+
+### Pendiente Google
+- El informe de GSC se actualiza en el próximo rastreo de Google (días). Se puede acelerar con "Solicitar indexación" de la home o revalidar con la [Prueba de resultados enriquecidos](https://search.google.com/test/rich-results).
+
+---
 
 ## 📸 Selfie — 2026-12-23 21:05 (PY) · "Ícono de Google: planeta genérico reemplazado por el logo (favicon.ico)" ✅
 
