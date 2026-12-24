@@ -19,6 +19,30 @@ Cuando se concrete un avance importante (nuevo producto, post del blog, cambio d
 
 # Historial de selftests
 
+## 📸 Selfie — 2026-12-23 22:50 (PY) · "Prueba de resultados enriquecidos en vivo: TODO válido (50 productos, 20 reseñas, 44 artículos)" ✅
+
+### Qué se concretó
+- Prueba oficial de Google (search.google.com/test/rich-results) sobre la home **live**, tras los fixes de fragmentos y sitemap:
+  - **Product snippets: 50 válidos** (antes: "94 elementos, algunos no válidos" — el problema de GSC quedó resuelto en la fuente).
+  - Merchant listings: 50 válidos · Articles: 44 válidos · Organization/LocalBusiness: válidos.
+- Hallazgo en la prueba: Review Snippets marcaba 1 error crítico — "Either ratingCount or reviewCount should be specified" en el producto 7 (m4py-7, Adaptador OBD2 reductor 24V→12V) dentro de `ai-data.js`. Corregido con `reviewCount: 27` (consistente con el catálogo de index.html), commit `72e0917`.
+- Re-test final (crawl 21:44): **Review snippets: 20 válidos, 0 errores**. Único reporte restante: "Carousels: 2 inválidos" — son los bloques `ItemList` (catálogo 27 + IA 23); Google ya no otorga carruseles para productos, es informativo y **no** aparece como error en GSC ni afecta el enriquecimiento.
+
+### Estado verificado (selftest)
+
+| Ítem | Estado | Detalle |
+|------|--------|---------|
+| Product snippets live | ✅ 50/50 | 0 inválidos (antes 94 con 44 inválidos) |
+| Review snippets live | ✅ 20/20 | tras agregar reviewCount a m4py-7 |
+| Articles live | ✅ 44/44 | blog TechArticle |
+| AggregateRating sin count | ✅ 0 | scan completo del repo: ninguno |
+
+### Lecciones
+- El informe de GSC se refresca con el próximo rastreo de Google; la Prueba de resultados enriquecidos es la forma inmediata de verificar los datos estructurados sin login.
+- `aggregateRating` exige `reviewCount` o `ratingCount`; si falta, ensucia el reporte de Review Snippets.
+
+---
+
 ## 📸 Selfie — 2026-12-23 22:30 (PY) · "Auditoría completa del código: sitemap limpio y 18MB de imágenes recortadas" ✅
 
 ### Qué se concretó
