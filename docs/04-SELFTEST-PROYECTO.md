@@ -19,6 +19,31 @@ Cuando se concrete un avance importante (nuevo producto, post del blog, cambio d
 
 # Historial de selftests
 
+## 📸 Selfie — 2026-12-23 22:30 (PY) · "Auditoría completa del código: sitemap limpio y 18MB de imágenes recortadas" ✅
+
+### Qué se concretó
+- Auditoría integral del sitio (94 HTML, sitemap, robots, enlaces, JSON-LD, pesos).
+- **Sitemap**: tenía 67 URLs con fragmento `/#producto-N` (basura para Google: las ignora y ensucian el informe). Sitemap pasó de **115 a 48 URLs válidas** (commit `8e95745`).
+- **Imágenes**: `img/p21/` tenía 6 JPG de 1.7–3.5 MB (16 MB en total) → recomprimidos a ~1600 px (1.9 MB). PNG de 2.7 MB del producto 21 → WebP de 214 KB con referencias actualizadas (`index.html`, `ai-data.js`). `og-14/18/21/22.png` reoptimizados.
+- Escaneos sin problemas detectados: 0 enlaces internos rotos, 0 indexables fuera del sitemap, páginas legacy `producto/`, `categoria-producto/`, `diagzone/` correctamente con `noindex`, robots.txt bien configurado, todas las páginas reales tienen title/description/canonical/OG/H1.
+
+### Estado verificado (selftest)
+
+| Ítem | Estado | Detalle |
+|------|--------|---------|
+| Sitemap | ✅ 48 URLs | 0 fragmentos, todas con archivo local |
+| Imágenes p21 | ✅ | 6 JPG recomprimidos + PNG→WebP (2734→214 KB) |
+| Referencias WebP | ✅ | 3 referencias actualizadas, PNG viejo eliminado del repo |
+| Enlaces rotos | ✅ 0 | único "falso positivo": plantillas JS de index.html |
+| legacy noindex | ✅ | producto/, categoria-producto/, diagzone/, pagina-de-inicio-principal/ |
+
+### Pendientes recomendados (no bloqueantes)
+- Crear una `404.html` personalizada con la identidad del sitio (GitHub Pages hoy muestra su 404 genérico).
+- `logo_market4.png` (366 KB) y los `og-*.png` restantes (500 KB–1 MB) podrían optimizarse, pero solo se usan al compartir, no en la carga.
+- Tras el push, GSC tardará días en reflejar el sitemap limpio; se puede reenviar el sitemap manualmente en GSC.
+
+---
+
 ## 📸 Selfie — 2026-12-23 21:40 (PY) · "GSC: fragmentos de productos no válidos corregidos (94 elementos → 50 válidos)" ✅
 
 ### Qué se concretó
@@ -205,16 +230,17 @@ No impiden la indexación. Arreglarlos desbloquearía *rich results* (estrellas,
 
 # Estado general del proyecto (resumen vivo)
 
-*(Actualizado en cada selfie. Última: 2026-12-23 20:20 PY)*
+*(Actualizado en cada selfie. Última: 2026-12-23 22:30 PY)*
 
 | Área | Estado |
 |------|--------|
 | Sitio | market4py.com live en GitHub Pages (repo `thrasdeveloper-sudo/market4py.com`, rama `main`) |
 | Arquitectura | 100% estático: SPA `index.html` + 27 landings `pN/` + 17 posts `blog/<slug>/`. Sin backend ni build |
 | Catálogo | 27 productos de diagnóstico automotor, precios en Guaraníes |
-| SEO | Blog HTML independiente, sitemap 115 URLs, JSON-LD, `llms.txt`, home con indexación solicitada, landing `tienda/pagina-inicio-principal/` |
-| Google Search Console | Verificado (cuenta Gmail de Stefi), sitemap enviado, indexación de la home en cola prioritaria |
-| Pendientes activos | 1) Esperar indexación/aparición en Google. 2) (Opcional) corregir JSON-LD de productos/resesñas. 3) (Opcional) inspeccionar URLs nuevas del blog en GSC |
+| SEO | Blog HTML independiente, sitemap **48 URLs válidas** (limpio de fragmentos), JSON-LD válido (50 Products, 0 problemas), `llms.txt`, landing `tienda/pagina-inicio-principal/` |
+| Rendimiento | Imágenes de p21 optimizadas (18MB → 2.1MB), PNG→WebP; pendiente opcional: `404.html` personalizada y `og-*.png` restantes |
+| Google Search Console | Verificado (cuenta Gmail de Stefi), sitemap enviado, corrección de fragmentos en espera de re-rastreo |
+| Pendientes activos | 1) Esperar re-rastreo de Google (informe GSC limpio). 2) (Opcional) `404.html` con identidad del sitio. 3) (Opcional) reenviar sitemap en GSC |
 | Cuentas | GSC = Gmail Stefi (Edge) · GitHub = `thrasdeveloper-sudo`. NUNCA mezclar |
 
 # Documentos relacionados
